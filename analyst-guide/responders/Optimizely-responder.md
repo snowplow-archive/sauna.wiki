@@ -8,15 +8,21 @@ This Sauna responder lets you export user-level data from your event warehouse a
 
 Currently this responder only supports one action:
 
-| Responder path               | Optimizely action                |
-|------------------------------|----------------------------------|
-| `com.optimizely/targeting_lists` | Create/update Targeting List |
+| Responder path                   | Optimizely action                                               |
+|----------------------------------|-----------------------------------------------------------------|
+| `com.optimizely/targeting_lists` | [Create/update Targeting List] [optimizely-targeting-lists-api] |
 
 ### 2.1 Create/update Targeting List
 
 #### 2.1.1 Overview
 
-This responder path lets you export cookie IDs from your event warehouse and submit these to Optimizely via XXX.
+This responder path lets you export user-level data from your event warehouse and upload these to Optimizely as a [targeting list] [optimizely-targeting-lists-tutorial] for A/B testing.
+
+Optimizely supports lists which identify users for targeting based on:
+
+1. A cookie
+2. A query string
+3. A zip code
 
 #### 2.1.2 Path format
 
@@ -35,7 +41,34 @@ Notes on this:
 
 At the responder path, you must upload files which take the following format:
 
-    "<list-name>"TAB"<cookie-name>"TAB"<cookie-value>"NEWLINE
+    "<project-id>"\t"<list-name>"\t"<list-description>""<cookie-name>"\t"<cookie-value>"\n
+
+Where:
+
+*
+*
+*
+*
+
+#### 2.1.4 Response algorithm
+
+Sauna will take the file(s) found at the responder path and convert them into call(s) to the Optimizely XXX API. All lines which relate to a given `project-id` `list-name` and `cookie-name` pair will translate into a single API call.
+
+
+
+
+
+#### 2.1.5 Troubleshooting
+
+If you attempt to use more than one `<cookie name>` against the same `<xxx>`, the response will fail and trigger an incident. All rows will be checked, so in this case *no* lists will have been created in Optimizely.
+
+If you attempt to send more than XXX bytes against a single list, the response will fail and trigger an incident for each list which failed. In other words, some lists may process through fine.
+
+#### 2.1.6 Usage examples
+
+##### 2.1.6.1 Local folder
+
+Assuming that your Sauna root is set to ``: 
 
 File example:
 
@@ -46,15 +79,17 @@ File example:
     jan_ab_group    acme_user_cookie    456
     jan_ab_group    acme_user_cookie    def
 
+##### 2.1.6.2 Redshift UNLOAD
+
 Redshift example:
 
 ```sql
 UNLOAD FROM xxx BLAH
 ```
 
-#### 2.1.4 Response algorithm
+##### 2.1.6.3 Implementation
 
-Sauna will take the file(s) found at the responder path and convert them into call(s) to the Optimizely XXX API. All lines which relate to a given `list-name` and `cookie-name` pair will translate into a single API call.
+To come.
 
 From the file example above, the following calls to Optimizely would be made:
 
@@ -62,15 +97,6 @@ From the file example above, the following calls to Optimizely would be made:
 $ curl xxx
 ```
 
-#### 2.1.5 Troubleshooting
-
-If you attempt to use more than one `<cookie name>` against the same `<xxx>`, the response will fail and trigger an incident. All rows will be checked, so in this case *no* lists will have been created in Optimizely.
-
-If you attempt to send more than XXX bytes against a single list, the response will fail and trigger an incident for each list which failed. In other words, some lists may process through fine.
-
-#### 2.1.6 Example with Redshift
-
-To come.
 
 [optimizely]: https://www.optimizely.com/
 [optimizely-targeting-lists-tutorial]: https://help.optimizely.com/hc/en-us/articles/206197347-Uploaded-Audience-Targeting-Create-audiences-based-on-lists-of-data
