@@ -7,7 +7,7 @@ _See also:_ [Optimizely responder setup guide](Optimizely responder setup guide)
 ## Contents
 
 - 1. [Overview](#overview)
-- 2. [Integration options](#integration-options)
+- 2. [Responder actions](#responder-actions)
   - 2.1 [Tracker compatibility](#compatibility)  
   - 2.2 [Dependencies](#dependencies)
 - 3. [Setup](#setup)
@@ -19,6 +19,7 @@ _See also:_ [Optimizely responder setup guide](Optimizely responder setup guide)
 
 This Sauna responder lets you export user-level data from your event warehouse and upload these to [Optimizely] [optimizely] as a [targeting list] [optimizely-targeting-lists-tutorial] for A/B testing.
 
+<a name="responder-actions" />
 ## 2. Responder actions
 
 Currently this responder only supports one action:
