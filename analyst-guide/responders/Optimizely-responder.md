@@ -97,6 +97,7 @@ Here is an example:
 
 ```
 <your root>
+```
 
 [optimizely]: https://www.optimizely.com/
 [optimizely-targeting-lists-tutorial]: https://help.optimizely.com/hc/en-us/articles/206197347-Uploaded-Audience-Targeting-Create-audiences-based-on-lists-of-data
