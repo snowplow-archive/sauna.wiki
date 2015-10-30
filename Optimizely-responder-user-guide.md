@@ -24,7 +24,7 @@ This Sauna responder lets you export user-level data from your event warehouse a
 
 Currently this responder only supports one action:
 
-| Responder path                   | Optimizely action                                               |
+| File landing path                | Optimizely action                                               |
 |----------------------------------|-----------------------------------------------------------------|
 | `com.optimizely/targeting_lists` | [Create/update Targeting List] [optimizely-targeting-lists-api] |
 
@@ -40,9 +40,9 @@ Optimizely supports lists which identify users for targeting based on:
 2. A query string
 3. A zip code
 
-#### 2.1.2 Path format
+#### 2.1.2 File landing path format
 
-The path format is:
+The format for the path where files should land is:
 
     <sauna root>/com.optimizely/targeting_lists/tsv:*/<sub-folders/..>
 
