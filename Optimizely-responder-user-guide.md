@@ -2,7 +2,7 @@
 
 [**HOME**](Home) > [**GUIDE FOR ANALYSTS**](Setting-up-Snowplow) > [**Responders**](Responders-for-analysts) > [**Optimizely responder user guide**](Optimizely responder user guide)
 
-See also: [**Optimizely responder setup guide**](Optimizely responder setup guide)
+See also: [Optimizely responder setup guide](Optimizely responder setup guide)
 
 ## Contents
 
