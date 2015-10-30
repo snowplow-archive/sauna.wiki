@@ -8,11 +8,11 @@ This Sauna responder lets you export cookie IDs from your event warehouse and up
 
 Currently this responder only supports one path:
 
-| Response                     | Sauna path                       |
+| Action                       | Sauna path                       |
 |------------------------------|----------------------------------|
 | Create/update Targeting List | `com.optimizely/targeting_lists` |
 
-### 1. XXX
+### 1. Create/update Targeting List
 
 #### 1.1 Overview
 
@@ -22,7 +22,7 @@ This responder path lets you export cookie IDs from your event warehouse and sub
 
 The path format is:
 
-    <sauna root>/com.optimizely/xxx/tsv:*/<sub-folders/..>
+    <sauna root>/com.optimizely/targeting_lists/tsv:*/<sub-folders/..>
 
 Notes on this:
 
