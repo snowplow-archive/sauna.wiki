@@ -2,7 +2,7 @@
 
 ## 1. Overview
 
-This Sauna responder lets you export cookie IDs from your event warehouse and upload these to [Optimizely] [optimizely] as a [targeting list] [optimizely-targeting-lists-tutorial] for A/B testing.
+This Sauna responder lets you export user-level data from your event warehouse and upload these to [Optimizely] [optimizely] as a [targeting list] [optimizely-targeting-lists-tutorial] for A/B testing.
 
 ## 2. Responder actions
 
