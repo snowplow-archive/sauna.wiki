@@ -8,9 +8,9 @@ This Sauna responder lets you export user-level data from your event warehouse a
 
 Currently this responder only supports one action:
 
-| Action                       | Sauna path                       |
+| Responder path               | Optimizely action                |
 |------------------------------|----------------------------------|
-| Create/update Targeting List | `com.optimizely/targeting_lists` |
+| `com.optimizely/targeting_lists` | Create/update Targeting List |
 
 ### 2.1 Create/update Targeting List
 
