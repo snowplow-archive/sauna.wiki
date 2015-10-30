@@ -1,6 +1,6 @@
 <a name="top" />
 
-[**HOME**](Home) > [**Guide for Analysts**](Setting-up-Snowplow) > [**Responders**](Responders-for-analysts) > [**Optimizely responder user guide**](Optimizely responder user guide)
+[**HOME**](Home) > [**GUIDE FOR ANALYSTS**](Setting-up-Snowplow) > [**Responders**](Responders-for-analysts) > [**Optimizely responder user guide**](Optimizely responder user guide)
 
 ## Contents
 
