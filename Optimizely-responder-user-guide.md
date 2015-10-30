@@ -57,7 +57,7 @@ Notes on this:
 
 At the responder path, you must upload files which take the following format:
 
-    "<project-id>"\t"<list-name>"\t"<list-description>""<cookie-name>"\t"<cookie-value>"\n
+    "<project_id>"\t"<name>"\t"<description>"\t"<list_type>"\t"<key_fields>"\t"<list_contents>"\n
 
 Where:
 
