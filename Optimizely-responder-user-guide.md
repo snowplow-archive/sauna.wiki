@@ -40,7 +40,7 @@ Optimizely supports lists which identify users for targeting based on:
 2. A query string
 3. A zip code
 
-#### 2.1.2 File landing path format
+#### 2.1.2 File landing path
 
 The format for the path where files should land is:
 
@@ -53,7 +53,7 @@ Notes on this:
 * Currently you must specify all fields in the TSV, per the `:*`
 * You can add as many sub-folders as required to prevent clashes with other Sauna users
 
-#### 2.1.3 Input format
+#### 2.1.3 File input format
 
 At the responder path, you must upload files which take the following format:
 
@@ -68,7 +68,9 @@ Where:
 
 #### 2.1.4 Response algorithm
 
-Sauna will take the file(s) found at the responder path and convert them into call(s) to the Optimizely XXX API. All lines which relate to a given `project-id` `list-name` and `cookie-name` pair will translate into a single API call.
+Sauna will take the file(s) found at the file landing path and convert them into call(s) to the Optimizely XXX API.
+
+All lines which relate to a given `project-id` `list-name` and `cookie-name` pair will translate into a single API call.
 
 
 
