@@ -8,9 +8,9 @@ This Sauna responder lets you export cookie IDs from your event warehouse and ad
 
 Currently this responder only supports one path:
 
-Path name Path stub
-
-Blah `com.optimizely/xxx`
+| Response                     | Sauna path                       |
+|------------------------------|----------------------------------|
+| Create/update Targeting List | `com.optimizely/targeting_lists` |
 
 ### 1. XXX
 
