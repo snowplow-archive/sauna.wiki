@@ -2,7 +2,7 @@
 
 ## Overview
 
-This Sauna responder lets you export cookie IDs from your event warehouse and add these to Optimizely as a XXX.
+This Sauna responder lets you export cookie IDs from your event warehouse and upload these to [Optimizely] [optimizely] as a [targeting list] [optimizely-targeting-lists-tutorial] for A/B testing.
 
 ## Responder paths
 
@@ -97,3 +97,7 @@ Here is an example:
 
 ```
 <your root>
+
+[optimizely]: https://www.optimizely.com/
+[optimizely-targeting-lists-tutorial]: https://help.optimizely.com/hc/en-us/articles/206197347-Uploaded-Audience-Targeting-Create-audiences-based-on-lists-of-data
+[optimizely-targeting-lists-api]: http://developers.optimizely.com/rest/reference/index.html#create-list
