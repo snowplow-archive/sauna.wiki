@@ -1,1 +1,1 @@
-https://sendgrid.com/docs/API_Reference/Marketing_Emails_API/emails.html
+https://sendgrid.com/docs/API_Reference/Web_API_v3/Marketing_Campaigns/contactdb.html
