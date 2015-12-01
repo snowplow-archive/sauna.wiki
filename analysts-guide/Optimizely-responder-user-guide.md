@@ -153,6 +153,8 @@ UNLOAD ('select * from targeting_lists')
   ADDQUOTES;
 ```
 
+Again, this will export Mary's two marketing lists to Amazon S3, where Sauna is waiting to detect this file landing and upload to Optimizely. 
+
 <a name="implementation" />
 ##### 2.1.6.3 Implementation
 
