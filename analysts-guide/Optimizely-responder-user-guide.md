@@ -64,9 +64,14 @@ Notes on this:
 <a name="file-input-format" />
 #### 2.1.3 File input format
 
-At the responder path, you must upload tab-separated files which take the following format:
+At the responder path, you must upload files which contain:
 
-    <project_id>\t<list_name>\t<list_description>\t<list_type>\t<key_fields>\t<value>\n
+* Tab (`\t`)-separated values encoded in double quotation marks (`"`s)
+* Rows separated by newlines (`\n`)
+
+Fields should be as follows:
+
+    "<project_id>"\t"<list_name>"\t"<list_description>"\t"<list_type>"\t"<key_fields>"\t"<value>"\n
 
 Where:
 
@@ -90,8 +95,6 @@ All lines which relate to a given `<project_id>` and `<list_name>` pair will tra
 For a given `<project_id>` and `<list_name>` pair, the `<list_description>`, `<list_type>` and `<key_fields>` **must** be identical across all rows. Otherwise the creation of this list will fail and an incident will be triggered. Other lists will be created okay.
 
 If you attempt to upload a single list larger than 5MB bytes, the creation of this list will fail and trigger an incident. Other lists will be created okay.
-
-For obvious reasons, don't allow tabs or newlines in your values.
 
 <a name="usage-examples" />
 #### 2.1.6 Usage examples
