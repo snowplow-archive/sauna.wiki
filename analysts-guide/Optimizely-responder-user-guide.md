@@ -66,7 +66,7 @@ Notes on this:
 
 At the responder path, you must upload files which contain:
 
-* Tab (`\t`)-separated values encoded in double quotation marks (`"`s)
+* Tab (`\t`)-separated values encoded in double quotation marks (`"`)
 * Rows separated by newlines (`\n`)
 
 Fields should be as follows:
