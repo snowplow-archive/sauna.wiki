@@ -124,7 +124,7 @@ Here we can see that Mary in the Marketing Department wants to create two new li
 <a name="redshift-unload" />
 ##### 2.1.6.2 Redshift UNLOAD
 
-[UNLOAD] [unload] is a Redshift SQL command which lets you export the contents of a `SELECT` statement to Amazon S3 for further processing.
+[`UNLOAD`] [unload] is a Redshift SQL command which lets you export the contents of a `SELECT` statement to Amazon S3 for further processing.
 
 Assuming that your Sauna root is set to S3 folder `s3://my-sauna-bucket/prod` and you run the following SQL:
 
