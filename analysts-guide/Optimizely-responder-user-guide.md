@@ -45,7 +45,7 @@ Optimizely supports lists which identify users for targeting based on:
 
 1. A cookie
 2. A query string
-3. A zip code
+3. A zip/postal code
 
 <a name="file-landing-path" />
 #### 2.1.2 File landing path
@@ -99,28 +99,53 @@ For obvious reasons, don't allow tabs or newlines in your values.
 <a name="local-folder" />
 ##### 2.1.6.1 Local folder
 
-Assuming that your Sauna root is set to `/opt/sauna`, file lands in:
+Assuming that your Sauna root is set to local folder `/opt/sauna`, and the file lands in:
 
     /opt/sauna/com.optimizely/targeting_lists/tsv:*/marketing-team/mary/new-lists.tsv
 
-Contents of `new-lists.tsv`
+Contents of `new-lists.tsv` are as follows:
 
-    456    dec_ab_group    December 2015 A/B group    1    login,signup    38071d80-1f03-4c50-ba94-f3daafd5a8c0
-    456    dec_ab_group    December 2015 A/B group    1    login,signup    d6cf1245-352c-4fa6-acf3-f985e7c4d785
-    456    dec_ab_group    December 2015 A/B group    1    login,signup    8b2e5bd6-05cf-47b9-a26c-940e9b2345ba
-    456    jan_ab_group    January 2016 A/B group    3        90210
-    456    jan_ab_group    January 2016 A/B group    3        10065
-    456    jan_ab_group    January 2016 A/B group    3        07620
+    "456"    "dec_ab_group"    "December 2015 A/B group"    "1"    "login,signup"    "38071d80-1f03-4c50-ba94-f3daafd5a8c0"
+    "456"    "dec_ab_group"    "December 2015 A/B group"    "1"    "login,signup"    "d6cf1245-352c-4fa6-acf3-f985e7c4d785"
+    "456"    "dec_ab_group"    "December 2015 A/B group"    "1"    "login,signup"    "8b2e5bd6-05cf-47b9-a26c-940e9b2345ba"
+    "456"    "jan_ab_group"    "January 2016 A/B group"    "3"        "90210"
+    "456"    "jan_ab_group"    "January 2016 A/B group"    "3"        "10065"
+    "456"    "jan_ab_group"    "January 2016 A/B group"    "3"        "07620"
 
 <a name="redshift-unload" />
 ##### 2.1.6.2 Redshift UNLOAD
 
-To come.
+Assuming that your Sauna root is set to S3 folder `s3://my-sauna-bucket/prod` and you run the following SQL:
+
+```sql
+CREATE TABLE targeting_lists (
+  project_id       varchar(256) NOT NULL,
+  list_name        varchar(256) NOT NULL,
+  list_description varchar(256) NOT NULL,
+  list_type        smallint     NOT NULL,
+  key_fields       varchar(256)     NULL,
+  value            varchar(256) NOT NULL
+);
+
+INSERT INTO targeting_lists VALUES
+  ('456', 'dec_ab_group', 'December 2015 A/B group', 1, 'login,signup', '38071d80-1f03-4c50-ba94-f3daafd5a8c0'),
+  ('456', 'dec_ab_group', 'December 2015 A/B group', 1, 'login,signup', 'd6cf1245-352c-4fa6-acf3-f985e7c4d785'),
+  ('456', 'dec_ab_group', 'December 2015 A/B group', 1, 'login,signup', '8b2e5bd6-05cf-47b9-a26c-940e9b2345ba'),
+  ('456', 'jan_ab_group', 'January 2016 A/B group', 3, null, '90210'),
+  ('456', 'jan_ab_group', 'January 2016 A/B group', 3, null, '10065'),
+  ('456', 'jan_ab_group', 'January 2016 A/B group', 3, null, '07620');
+
+UNLOAD ('select * from targeting_lists')
+  TO 's3://my-sauna-bucket/prod/com.optimizely/targeting_lists/tsv:*/marketing-team/mary'
+  CREDENTIALS 'aws_access_key_id=<access-key-id>;aws_secret_access_key=<secret-access-key>'
+  DELIMITER AS '\t'
+  ADDQUOTES;
+```
 
 <a name="implementation" />
 ##### 2.1.6.3 Implementation
 
-From the example above, the following calls to Optimizely would be made:
+From the example above, the following calls to Optimizely would be made to create two new targeting lists:
 
 ```
 $ curl \
