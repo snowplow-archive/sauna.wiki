@@ -57,6 +57,7 @@ The format for the path where files should land is:
 Notes on this:
 
 * Your `<sauna root>` will be an S3 bucket/path or local folder as appropriate
+* `com.optimizely/targeting_lists` specifies our responder action
 * Currently `tsv` (for tab-separated values) is the only supported input format
 * Currently you must specify all fields in the TSV, per the `:*`
 * You can add as many sub-folders as required to prevent clashes with other Sauna users in your organization
