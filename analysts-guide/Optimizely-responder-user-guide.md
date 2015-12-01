@@ -95,7 +95,7 @@ All lines which relate to a given `<project_id>` and `<list_name>` pair will tra
 
 For a given `<project_id>` and `<list_name>` pair, the `<list_description>`, `<list_type>` and `<key_fields>` **must** be identical across all rows. Otherwise the creation of this list will fail and an incident will be triggered. Other lists will be created okay.
 
-If you attempt to upload a single list larger than 5MB bytes, the creation of this list will fail and trigger an incident. Other lists will be created okay.
+If you attempt to upload a single list larger than 5MB, the creation of this list will fail and trigger an incident. Other lists will be created okay.
 
 <a name="usage-examples" />
 #### 2.1.6 Usage examples
