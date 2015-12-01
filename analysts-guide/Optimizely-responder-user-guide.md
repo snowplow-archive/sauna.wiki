@@ -121,7 +121,7 @@ Here we can see that Mary in the Marketing Department wants to create two new li
 1. Mary has 3 users identified by cookies holding UUIDs to add to her `dec_ab_group` targeting list
 2. Mary has 3 users identified by US zip codes to add to her `jan_ab_group` targeting list
 
-a name="redshift-unload" />
+<a name="redshift-unload" />
 ##### 2.1.6.2 Redshift UNLOAD
 
 [UNLOAD] [unload] is a Redshift SQL command which lets you export the contents of a `SELECT` statement to Amazon S3 for further processing.
