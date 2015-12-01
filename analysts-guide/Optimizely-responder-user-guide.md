@@ -124,6 +124,8 @@ Here we can see that Mary in the Marketing Department wants to create two new li
 a name="redshift-unload" />
 ##### 2.1.6.2 Redshift UNLOAD
 
+[UNLOAD] [unload] is a Redshift SQL command which lets you export the contents of a `SELECT` statement to Amazon S3 for further processing.
+
 Assuming that your Sauna root is set to S3 folder `s3://my-sauna-bucket/prod` and you run the following SQL:
 
 ```sql
@@ -172,3 +174,4 @@ $ curl \
 [optimizely]: https://www.optimizely.com/
 [optimizely-targeting-lists-tutorial]: https://help.optimizely.com/hc/en-us/articles/206197347-Uploaded-Audience-Targeting-Create-audiences-based-on-lists-of-data
 [optimizely-targeting-lists-api]: http://developers.optimizely.com/rest/reference/index.html#create-list
+[unload]: http://docs.aws.amazon.com/redshift/latest/dg/r_UNLOAD.html
