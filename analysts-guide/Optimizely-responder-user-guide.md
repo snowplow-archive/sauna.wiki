@@ -148,9 +148,9 @@ UNLOAD ('select * from targeting_lists')
 <a name="implementation" />
 ##### 2.1.6.3 Implementation
 
-From the example above, the following calls to Optimizely would be made to create two new targeting lists:
+From the example above, the following calls to Optimizely would be made, create two new targeting lists:
 
-```
+```json
 $ curl \
   -H "Token: abcdefghijklmnopqrstuvwxyz:123456" \
   -H "Content-Type: application/json" \
