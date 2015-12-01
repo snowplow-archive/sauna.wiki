@@ -116,7 +116,12 @@ Contents of `new-lists.tsv` are as follows:
     "456"    "jan_ab_group"    "January 2016 A/B group"    "3"        "10065"
     "456"    "jan_ab_group"    "January 2016 A/B group"    "3"        "07620"
 
-<a name="redshift-unload" />
+Here we can see that Mary in the Marketing Department wants to create two new lists both in project `456`:
+
+1. Mary has 3 users identified by cookies holding UUIDs to add to her `dec_ab_group` targeting list
+2. Mary has 3 users identified by US zip codes to add to her `jan_ab_group` targeting list
+
+a name="redshift-unload" />
 ##### 2.1.6.2 Redshift UNLOAD
 
 Assuming that your Sauna root is set to S3 folder `s3://my-sauna-bucket/prod` and you run the following SQL:
