@@ -77,7 +77,7 @@ Fields should be as follows:
 Where:
 
 * `<project_id>` is your Optimizely project ID, e.g. `456`
-* `<list_name>` is the name of your list (must be unique within this project), e.g. `List_1`
+* `<list_name>` is the name of your targeting list (must be unique within this project), e.g. `List_1`
 * `<list_description>` is the description for your list, e.g. `Description of List_1`
 * `<list_type>` must be `1` for a cookie, `2` for a query string, `3` for a zip/postal code
 * `<key_fields>` is a comma-separated list of cookie names (if `<list_type>` is `1`), or query parameters (if `<list_type>` is `2`) to target on. Leave empty if `<list_type>` is `3`
