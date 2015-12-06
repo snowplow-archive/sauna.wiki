@@ -169,7 +169,7 @@ $ curl \
 $ curl \
   -H "Token: abcdefghijklmnopqrstuvwxyz:123456" \
   -H "Content-Type: application/json" \
-  -d '{"name":"jan_ab_group","description":"December 2015 A/B group","list_type":3,"key_fields":null,"list_content":"90210,10065,07620","format":"csv"}' \
+  -d '{"name":"jan_ab_group","description":"January 2016 A/B group","list_type":3,"key_fields":null,"list_content":"90210,10065,07620","format":"csv"}' \
   -X PUT "https://www.optimizelyapis.com/experiment/v1/targeting_lists/456/"
 ```
 
