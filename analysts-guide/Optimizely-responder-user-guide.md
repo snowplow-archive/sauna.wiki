@@ -8,35 +8,42 @@ _See also:_ [Optimizely responder setup guide](Optimizely responder setup guide)
 
 - 1. [Overview](#overview)
 - 2. [Responder actions](#responder-actions)
-  - 2.1 [Create/update Targeting List](#targeting-list)  
-    - 2.1.1 [Overview](#overview)
-    - 2.1.2 [File landing path](#file-landing-path)
-    - 2.1.3 [File input format](#file-input-format)
-    - 2.1.4 [Response algorithm](#response-algorithm)
-    - 2.1.5 [Troubleshooting](#troubleshooting)
-    - 2.1.6 [Usage examples](#usage-examples)
-      - 2.1.6.1 [Local folder](#local-folder)
-      - 2.1.6.2 [Redshift UNLOAD](#redshift-unload)
-      - 2.1.6.3 [Implementation](#implementation)
+  - 2.1 [Upload one or more targeting lists (batch)](#targeting-list)
+    - 2.1.1 [Overview](#2-1-overview)
+    - 2.1.2 [File landing path](#2-1-file-landing-path)
+    - 2.1.3 [File input format](#2-1-file-input-format)
+    - 2.1.4 [Response algorithm](#2-1-response-algorithm)
+    - 2.1.5 [Troubleshooting](#2-1-troubleshooting)
+    - 2.1.6 [Usage examples](#2-1-usage-examples)
+      - 2.1.6.1 [Local folder](#2-1-local-folder)
+      - 2.1.6.2 [Redshift UNLOAD](#2-1-redshift-unload)
+      - 2.1.6.3 [Implementation](#2-1-implementation)
+  - 2.2 [Load DCP datasource (batch)](#dcp-batch)
+    - 2.2.1 [Overview](#2-2-overview)
+    - 2.2.2 [File landing path](#2-2-file-landing-path)
+    - 2.2.3 [File input format](#2-2-file-input-format)
+  - 2.3 [Load DCP datasource (streaming)](#dcp-streaming)
+  - 2.4 [Alias DCP customer IDs](#dcp-alias)
 
 <a name="overview" />
 ## 1. Overview
 
-This Sauna responder lets you export user-level data from your event warehouse and upload this data to [Optimizely] [optimizely] as a [targeting list] [optimizely-targeting-lists-tutorial] for A/B testing.
+This Sauna responder lets you export user-level data from your event warehouse and upload this data to [Optimizely] [optimizely] in various formats for A/B testing.
 
 <a name="responder-actions" />
 ## 2. Responder actions
 
-Currently this responder only supports one action:
+Currently this responder only supports two actions:
 
-| File landing path for Sauna      | Action performed in Optimizely                                  |
-|----------------------------------|-----------------------------------------------------------------|
-| `com.optimizely/targeting_lists` | [Create/update Targeting List] [optimizely-targeting-lists-api] |
+| File landing path for Sauna      | Action performed in Optimizely             |
+|----------------------------------|--------------------------------------------|
+| `com.optimizely/targeting_lists` | Upload one or more targeting lists (batch) |
+| `com.optimizely/dcp_datasource`  | Upload a DCP datasource (batch)            |
 
 <a name="targeting-list" />
-### 2.1 Create/update Targeting List
+### 2.1 Upload one or more targeting lists (batch)
 
-<a name="overview" />
+<a name="2-1-overview" />
 #### 2.1.1 Overview
 
 This responder path lets you export user-level data from your event warehouse and upload these to Optimizely as a [targeting list] [optimizely-targeting-lists-tutorial] for A/B testing.
@@ -47,22 +54,22 @@ Optimizely supports lists which identify users for targeting based on:
 2. A query string
 3. A zip/postal code
 
-<a name="file-landing-path" />
+<a name="2-1-file-landing-path" />
 #### 2.1.2 File landing path
 
 The format for the path where files should land is:
 
-    <sauna root>/com.optimizely/targeting_lists/tsv:*/<sub-folders/..>
+    <sauna_root>/com.optimizely/targeting_lists/tsv:*/<sub_folders/...>
 
 Notes on this:
 
-* Your `<sauna root>` will be an S3 bucket/path or local folder as appropriate
+* Your `<sauna_root>` will be an S3 bucket/path or local folder as appropriate
 * `com.optimizely/targeting_lists` specifies our responder action
 * Currently `tsv` (for tab-separated values) is the only supported input format
-* Currently you must specify all fields in the TSV, per the `:*`
+* Currently your files must all the fields required by the [Targeting List API] [optimizely-targeting-lists-api], hence the `tsv:*`
 * You can add as many sub-folders as required to prevent clashes with other Sauna users in your organization
 
-<a name="file-input-format" />
+<a name="2-1-file-input-format" />
 #### 2.1.3 File input format
 
 At the responder path, you must upload files which contain:
@@ -83,24 +90,24 @@ Where:
 * `<key_fields>` is a comma-separated list of cookie names (if `<list_type>` is `1`), or query parameters (if `<list_type>` is `2`) to target on. Leave empty if `<list_type>` is `3`
 * `<value>` should contain a single element to add to the list
 
-<a name="response-algorithm" />
+<a name="2-1-response-algorithm" />
 #### 2.1.4 Response algorithm
 
 Sauna will take the file(s) found at the file landing path and convert them into [Create/update Targeting List] [optimizely-targeting-lists-api] call(s) to the Optimizely API.
 
 All lines which relate to a given `<project_id>` and `<list_name>` pair will translate into a single API call (with all `<values>` concatenated with commas into the underlying API's `list_content` property).
 
-<a name="troubleshooting" />
+<a name="2-1-troubleshooting" />
 #### 2.1.5 Troubleshooting
 
 For a given `<project_id>` and `<list_name>` pair, the `<list_description>`, `<list_type>` and `<key_fields>` **must** be identical across all rows. Otherwise the creation of this list will fail and an incident will be triggered. Other lists will be created okay.
 
 If you attempt to upload a single list larger than 5MB, the creation of this list will fail and trigger an incident. Other lists will be created okay.
 
-<a name="usage-examples" />
+<a name="2-1-usage-examples" />
 #### 2.1.6 Usage examples
 
-<a name="local-folder" />
+<a name="2-1-local-folder" />
 ##### 2.1.6.1 Local folder
 
 Assuming that your Sauna root is set to local folder `/opt/sauna`, and the file lands in:
@@ -121,7 +128,7 @@ Here we can see that Mary in the Marketing Department wants to create two new li
 1. Mary has 3 users identified by cookies holding UUIDs to add to her `dec_ab_group` targeting list
 2. Mary has 3 users identified by US zip codes to add to her `jan_ab_group` targeting list
 
-<a name="redshift-unload" />
+<a name="2-1-redshift-unload" />
 ##### 2.1.6.2 Redshift UNLOAD
 
 [`UNLOAD`] [unload] is a Redshift SQL command which lets you export the contents of a `SELECT` statement to Amazon S3 for further processing.
@@ -155,7 +162,7 @@ UNLOAD ('select * from targeting_lists')
 
 Again, this will export Mary's two marketing lists to Amazon S3, where Sauna is waiting to detect this file landing and upload to Optimizely. 
 
-<a name="implementation" />
+<a name="2-1-implementation" />
 ##### 2.1.6.3 Implementation
 
 From the example above, the following two `PUT` calls to Optimizely would be made, creating two new targeting lists:
@@ -173,7 +180,90 @@ $ curl \
   -X PUT "https://www.optimizelyapis.com/experiment/v1/targeting_lists/456/"
 ```
 
+<a name="dcp-batch" />
+### 2.2 Upload a DCP datasource (batch)
+
+<a name="2-2-overview" />
+#### 2.2.1 Overview
+
+**Please note that Dynamic Customer Profiles are currently in Beta and are only available for whitelisted accounts. The APIs are subject to change based on feedback from early customers.**
+
+This Sauna responder path lets you export customer-level attributes into a datasource defined within Optimizely [Dynamic Customer Profiles] [dcp] (DCP). This responder uses the [Bulk Upload API] [bulk-upload] to load these customer profiles.
+
+<a name="2-2-file-landing-path" />
+#### 2.2.1 File landing path
+
+The format for the path where files should land is:
+
+    <sauna_root>/com.optimizely/dcp_datasource/<dcp_service>/<dcp_datasource>/tsv:<attribute_1>,<attribute_2>,<attribute_3>,.../<sub_folders/...>
+
+Notes on this:
+
+* Your `<sauna_root>` will be an S3 bucket/path or local folder as appropriate
+* `com.optimizely/dcp_datasource` specifies our responder action
+* `<dcp_service>` is the ID of the [DCP Service] [dcp-service] that this datasource belongs to
+* `<dcp_datasource>` is the ID of the [Datasource] [dcp-datasource] that these files should be loaded into
+* Currently `tsv` (for tab-separated values) is the only supported input format
+* Because the [Bulk Upload API] [bulk-upload] a) lets you upload files with a subset of the datasource's defined attributes, and b) has no inherent ordering to the attributes, you must list each of the attributes after the `tsv:` prefix. You must include the `customerId` attribute
+* You can add as many sub-folders as required to prevent clashes with other Sauna users in your organization
+
+<a name="2-2-file-input-format" />
+#### 2.2.3 File input format
+
+At the responder path, you must upload files which contain:
+
+* Tab (`\t`)-separated values encoded in double quotation marks (`"`)
+* Rows separated by newlines (`\n`)
+
+Fields should be as follows:
+
+    "<attribute_1>"\t"<attribute_2>"\t"<attribute_3>"\t"<...>"\n
+
+Where:
+
+* The order of `<attribute>`s exactly matches the order given in your `tsv:` file landing path
+* The value for each `<attribute>` exactly matches the datatype and format (if date) specified in your datasource configuration
+* One of the columns must be for the customerId (it doesn't have to be the first column however)
+
+<a name="2-2-response-algorithm" />
+#### 2.2.4 Response algorithm
+
+Sauna will take the file(s) found at the file landing path and:
+
+1. Re-format them to be compatible with the [Bulk Upload API] [bulk-upload]
+2. Upload them to the `optimizely-import` S3 bucket with the correct path for this DCP datasource and service
+3. Optimizely will then run the import
+
+TODO: add specific implementation details
+
+<a name="dcp-streaming" />
+### 2.3 Load DCP datasource (streaming)
+
+This Sauna responder agent will use the [DCP customer profiles API] [dcp-customer-profiles] to upload new customer profiles into DCP in a streaming manner.
+
+**This responder has not yet been implemented.** If you are interested in contributing this or sponsoring us to build this, please [get in touch] [talk-to-us]. You can read more about the proposed implementation, give feedback or `+1` the feature in [issue #xx] [issue-xx].
+
+<a name="dcp-alias" />
+### 2.4 Alias DCP customer ID (batch)
+
+This Sauna responder path will use the [DCP alias API] [dcp-alias] to alias the customer ID of the specified datasource with the customer ID of the Optimizely datasource.
+
+**This responder has not yet been implemented.** If you are interested in contributing this or sponsoring us to build this, please [get in touch] [talk-to-us]. You can read more about the proposed implementation, give feedback or `+1` the feature in [issue #xx] [issue-xx].
+
 [optimizely]: https://www.optimizely.com/
 [optimizely-targeting-lists-tutorial]: https://help.optimizely.com/hc/en-us/articles/206197347-Uploaded-Audience-Targeting-Create-audiences-based-on-lists-of-data
 [optimizely-targeting-lists-api]: http://developers.optimizely.com/rest/reference/index.html#create-list
 [unload]: http://docs.aws.amazon.com/redshift/latest/dg/r_UNLOAD.html
+
+[dcp]: http://developers.optimizely.com/rest/customer_profiles/
+[dcp-service]: http://developers.optimizely.com/rest/customer_profiles/#dcp_services
+[dcp-datsource]: http://developers.optimizely.com/rest/customer_profiles/#dcp_datasources
+[dcp-bulk-upload]: http://developers.optimizely.com/rest/customer_profiles/#bulk
+[dcp-customer-profiles-]: http://developers.optimizely.com/rest/customer_profiles#customer_profiles
+[dcp-alias]: http://developers.optimizely.com/rest/customer_profiles/#alias
+
+[issue-xx]: xxx
+[issue-xx]: xxx
+
+[talk-to-us]: xxx
+
