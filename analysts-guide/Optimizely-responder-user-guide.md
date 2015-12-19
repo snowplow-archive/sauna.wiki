@@ -22,6 +22,15 @@ _See also:_ [Optimizely responder setup guide](Optimizely responder setup guide)
     - 2.2.1 [Overview](#2-2-overview)
     - 2.2.2 [File landing path](#2-2-file-landing-path)
     - 2.2.3 [File input format](#2-2-file-input-format)
+    - 2.2.4 [Response algorithm](#2-2-response-algorithm)
+      - 2.2.4.1 [Reformatting for the Bulk Upload API](#2-2-reformatting-for-bulk-upload-api)
+      - 2.2.4.2 [Uploading to the Optimizely S3 bucket](#2-2-uploading-to-optimizely-s3)
+      - 2.2.4.3 [Optimizely importing the file](#2-2-optimizely-importing-the-file)
+    - 2.2.5 [Troubleshooting](#2-2-troubleshooting)
+    - 2.2.6 [Usage examples](#2-2-usage-examples)
+      - 2.2.6.1 [Local folder](#2-2-local-folder)
+      - 2.2.6.2 [Redshift UNLOAD](#2-2-redshift-unload)
+      - 2.2.6.3 [Implementation](#2-2-implementation)
   - 2.3 [Load DCP datasource (streaming)](#dcp-streaming)
   - 2.4 [Alias DCP customer IDs](#dcp-alias)
 
@@ -222,7 +231,7 @@ Fields should be as follows:
 Where:
 
 * The order of `<attribute>`s exactly matches the order given in your `tsv:` file landing path
-* The value for each `<attribute>` exactly matches the datatype and format (if date) specified in your datasource configuration
+* The value for each `<attribute>` exactly matches the datatype in your datasource configuration
 * One of the columns must be for the customerId (it doesn't have to be the first column however)
 
 <a name="2-2-response-algorithm" />
@@ -234,17 +243,81 @@ Sauna will take the file(s) found at the file landing path and:
 2. Upload them to the `optimizely-import` S3 bucket with the correct path for this DCP datasource and service
 3. Optimizely will then run the import
 
-TODO: add specific implementation details
+Let's go through each of these steps in turn:
+
+<a name="2-2-reformatting-for-bulk-upload-api" />
+##### 2.2.4.1 Reformatting for the Bulk Upload API
+
+To prepare the export for the DCP Bulk Upload API, Sauna will:
+
+* Change all tabs to commas
+* Remove all double quotation marks around values
+* Convert any timestamps in the data into the datetime format specified for this attribute in the DCP datasource configuration
+
+<a name="2-2-uploading-to-optimizely-s3" />
+##### 2.2.4.2 Uploading to the Optimizely S3 bucket
+
+Sauna will:
+
+* Query the DCP datasource using the `<dcp_service>` and the `<dcp_datasource>` in the file landing path
+* Retrieve the S3 path and AWS credentials required to perform the upload
+* Upload the file to that S3 path using those AWS credentials
+
+<a name="2-2-optimizely-importing-the-file" />
+##### 2.2.4.3 Optimizely importing the file
+
+TODO: Oleks to add a sentence here once we understand how Optimizely performs the upload (e.g. does Optimizely delete the file from the bucket afterwards? what if there are multiple files?).
+
+<a name="2-2-troubleshooting" />
+#### 2.2.5 Troubleshooting
+
+Make sure that your listing of attributes in your file landing path exactly matches the column order of your exported data.
+
+Bear in mind that Optimizely will validate your file against the attributes' datatypes and formats on a per-row basis, which can result in just *some* of your rows imported, rather than simply all or none.
+
+Don't attempt to reformat any timestamps you export into the format of the attribute's datetime; leave it as-is and Sauna will handle the conversion.
+
+<a name="2-2-usage-examples" />
+#### 2.2.6 Usage examples
+
+<a name="2-2-local-folder" />
+##### 2.2.6.1 Local folder
+
+Assuming that your Sauna root is set to local folder `/opt/sauna`, and the file lands in:
+
+    /opt/sauna/com.optimizely/xxx
+
+Contents of `new-profiles.tsv` are as follows:
+
+xxx
+
+<a name="2-1-redshift-unload" />
+##### 2.1.6.2 Redshift UNLOAD
+
+[`UNLOAD`] [unload] is a Redshift SQL command which lets you export the contents of a `SELECT` statement to Amazon S3 for further processing.
+
+Assuming that your Sauna root is set to S3 folder `s3://my-sauna-bucket/prod` and you run the following SQL:
+
+```sql
+xxx
+```
+
+Again, this will export Mary's two marketing lists to Amazon S3, where Sauna is waiting to detect this file landing and upload to Optimizely. 
+
+<a name="2-1-implementation" />
+##### 2.1.6.3 Implementation
+
+From the example above, xxx
 
 <a name="dcp-streaming" />
 ### 2.3 Load DCP datasource (streaming)
 
 This Sauna responder agent will use the [DCP customer profiles API] [dcp-customer-profiles] to upload new customer profiles into DCP in a streaming manner.
 
-**This responder has not yet been implemented.** If you are interested in contributing this or sponsoring us to build this, please [get in touch] [talk-to-us]. You can read more about the proposed implementation, give feedback or `+1` the feature in [issue #xx] [issue-xx].
+**This responder has not yet been implemented.** If you are interested in contributing this or sponsoring us to build this, please [get in touch] [talk-to-us]. You can read more about the proposed implementation, give feedback or `+1` the feature in [issue #6] [issue-6].
 
 <a name="dcp-alias" />
-### 2.4 Alias DCP customer ID (batch)
+### 2.4 Alias DCP customer IDs (batch)
 
 This Sauna responder path will use the [DCP alias API] [dcp-alias] to alias the customer ID of the specified datasource with the customer ID of the Optimizely datasource.
 
@@ -259,11 +332,11 @@ This Sauna responder path will use the [DCP alias API] [dcp-alias] to alias the 
 [dcp-service]: http://developers.optimizely.com/rest/customer_profiles/#dcp_services
 [dcp-datsource]: http://developers.optimizely.com/rest/customer_profiles/#dcp_datasources
 [dcp-bulk-upload]: http://developers.optimizely.com/rest/customer_profiles/#bulk
-[dcp-customer-profiles-]: http://developers.optimizely.com/rest/customer_profiles#customer_profiles
+[dcp-customer-profiles]: http://developers.optimizely.com/rest/customer_profiles#customer_profiles
 [dcp-alias]: http://developers.optimizely.com/rest/customer_profiles/#alias
 
-[issue-xx]: xxx
-[issue-xx]: xxx
+[issue-6]: https://github.com/snowplow/sauna/issues/6
+[issue-7]: https://github.com/snowplow/sauna/issues/7
 
 [talk-to-us]: xxx
 
