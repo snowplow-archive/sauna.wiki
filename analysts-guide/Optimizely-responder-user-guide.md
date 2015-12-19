@@ -195,7 +195,7 @@ $ curl \
 <a name="2-2-overview" />
 #### 2.2.1 Overview
 
-**Please note that Dynamic Customer Profiles are currently in Beta and are only available for whitelisted accounts. The APIs are subject to change based on feedback from early customers.**
+**Please note that Dynamic Customer Profiles are currently in Beta and are only available for whitelisted Optimizely accounts. The APIs are subject to change based on feedback from early customers.**
 
 This Sauna responder path lets you export customer-level attributes into a datasource defined within Optimizely [Dynamic Customer Profiles] [dcp] (DCP). This responder uses the [Bulk Upload API] [bulk-upload] to load these customer profiles.
 
@@ -275,7 +275,7 @@ Make sure that your listing of attributes in your file landing path exactly matc
 
 Bear in mind that Optimizely will validate your file against the attributes' datatypes and formats on a per-row basis, which can result in just *some* of your rows imported, rather than simply all or none.
 
-Don't attempt to reformat any timestamps you export into the format of the attribute's datetime; leave it as-is and Sauna will handle the conversion.
+Don't attempt to reformat your timestamps into the format of the attribute's datetime; leave it as-is and Sauna will handle the conversion.
 
 <a name="2-2-usage-examples" />
 #### 2.2.6 Usage examples
