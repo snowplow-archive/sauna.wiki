@@ -241,8 +241,9 @@ Where:
 Sauna will take the file(s) found at the file landing path and:
 
 1. Re-format them to be compatible with the [Bulk Upload API] [bulk-upload]
-2. Upload them to the `optimizely-import` S3 bucket with the correct path for this DCP datasource and service
-3. Optimizely will then run the import
+2. Add a header row containing each of the attributes present in this file
+3. Upload them to the `optimizely-import` S3 bucket with the correct path for this DCP datasource and service
+4. Optimizely will then run the import
 
 Let's go through each of these steps in turn:
 
