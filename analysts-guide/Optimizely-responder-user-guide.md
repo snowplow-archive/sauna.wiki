@@ -295,12 +295,12 @@ Let's imagine that we have a DCP datasource called "My Customer Warehouse" with 
 
 We have configured it with the following attributes:
 
-| Name          | Datatype | Format |
-|---------------|----------|--------|
-| isVip         | bool     | -      |
-| lifetimeValue | double   | -      |
-| spendSegment  | string   | -      |
-| whenCreated   | datetime | epoch  |
+| Name            | Datatype   | Format   |
+|-----------------|------------|----------|
+| `isVip`         | `bool`     | -        |
+| `lifetimeValue` | `double`   | -        |
+| `spendSegment`  | `string`   | -        |
+| `whenCreated`   | `datetime` | `epoch`  |
 
 Let's now populate this datasource using Sauna.
 
