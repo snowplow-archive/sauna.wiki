@@ -69,12 +69,13 @@ Optimizely supports lists which identify users for targeting based on:
 
 The format for the path where files should land is:
 
-    <sauna_root>/com.optimizely/targeting_lists/tsv:*/<sub_folders/...>
+    <sauna_root>/com.optimizely/targeting_lists/v1/tsv:*/<sub_folders/...>
 
 Notes on this:
 
 * Your `<sauna_root>` will be an S3 bucket/path or local folder as appropriate
 * `com.optimizely/targeting_lists` specifies our responder action
+* This is `v1`, version 1, of this responder path
 * Currently `tsv` (for tab-separated values) is the only supported input format
 * Currently your files must all the fields required by the [Targeting List API] [optimizely-targeting-lists-api], hence the `tsv:*`
 * You can add as many sub-folders as required to prevent clashes with other Sauna users in your organization
@@ -122,7 +123,7 @@ If you attempt to upload a single list larger than 5MB, the creation of this lis
 
 Assuming that your Sauna root is set to local folder `/opt/sauna`, and the file lands as:
 
-    /opt/sauna/com.optimizely/targeting_lists/tsv:*/marketing-team/mary/new-lists.tsv
+    /opt/sauna/com.optimizely/targeting_lists/v1/tsv:*/marketing-team/mary/new-lists.tsv
 
 The contents of `new-lists.tsv` are as follows:
 
@@ -164,7 +165,7 @@ INSERT INTO targeting_lists VALUES
   ('456', 'jan_ab_group', 'January 2016 A/B group', 3, null, '07620');
 
 UNLOAD ('select * from targeting_lists')
-  TO 's3://my-sauna-bucket/prod/com.optimizely/targeting_lists/tsv:*/marketing-team/mary/'
+  TO 's3://my-sauna-bucket/prod/com.optimizely/targeting_lists/v1/tsv:*/marketing-team/mary/'
   CREDENTIALS 'aws_access_key_id=<access-key-id>;aws_secret_access_key=<secret-access-key>'
   DELIMITER AS '\t'
   ADDQUOTES
@@ -206,12 +207,13 @@ This Sauna responder path lets you export customer-level attributes into a datas
 
 The format for the path where files should land is:
 
-    <sauna_root>/com.optimizely/dcp_datasource/<dcp_service>/<dcp_datasource>/tsv:<attribute_1>,<attribute_2>,<attribute_3>,.../<sub_folders/...>
+    <sauna_root>/com.optimizely/dcp_datasource/v1/<dcp_service>/<dcp_datasource>/tsv:<attribute_1>,<attribute_2>,<attribute_3>,.../<sub_folders/...>
 
 Notes on this:
 
 * Your `<sauna_root>` will be an S3 bucket/path or local folder as appropriate
 * `com.optimizely/dcp_datasource` specifies our responder action
+* This is `v1`, version 1, of this responder path
 * `<dcp_service>` is the ID of the [DCP Service] [dcp-service] that this datasource belongs to
 * `<dcp_datasource>` is the ID of the [Datasource] [dcp-datasource] that these files should be loaded into
 * Currently `tsv` (for tab-separated values) is the only supported input format
@@ -309,7 +311,7 @@ Let's now populate this datasource using Sauna.
 
 Assuming that your Sauna root is set to local folder `/opt/sauna`, and the file lands as:
 
-    /opt/sauna/com.optimizely/dcp_datasource/4083282827/4259602384/tsv:isVip,customerId,spendSegment,whenCreated/ua-team/joe/warehouse.tsv>
+    /opt/sauna/com.optimizely/dcp_datasource/v1/4083282827/4259602384/tsv:isVip,customerId,spendSegment,whenCreated/ua-team/joe/warehouse.tsv>
 
 The contents of `warehouse.tsv` are as follows:
 
@@ -349,7 +351,7 @@ INSERT INTO customer_profiles VALUES
   ('789', false, 21.01, 'omega', '20140610 21:48:32.712');
 
 UNLOAD ('select is_vip, customer_id, spend_segment, when_created from customer_profiles')
-  TO 's3://my-sauna-bucket/prod/com.optimizely/dcp_datasource/4083282827/4259602384/tsv:isVip,customerId,spendSegment,whenCreated/ua-team/joe/'
+  TO 's3://my-sauna-bucket/prod/com.optimizely/dcp_datasource/v1/4083282827/4259602384/tsv:isVip,customerId,spendSegment,whenCreated/ua-team/joe/'
   CREDENTIALS 'aws_access_key_id=<access-key-id>;aws_secret_access_key=<secret-access-key>'
   DELIMITER AS '\t'
   ADDQUOTES
