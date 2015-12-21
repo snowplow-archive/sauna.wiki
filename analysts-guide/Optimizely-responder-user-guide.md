@@ -163,7 +163,7 @@ INSERT INTO targeting_lists VALUES
   ('456', 'jan_ab_group', 'January 2016 A/B group', 3, null, '07620');
 
 UNLOAD ('select * from targeting_lists')
-  TO 's3://my-sauna-bucket/prod/com.optimizely/targeting_lists/tsv:*/marketing-team/mary'
+  TO 's3://my-sauna-bucket/prod/com.optimizely/targeting_lists/tsv:*/marketing-team/mary/'
   CREDENTIALS 'aws_access_key_id=<access-key-id>;aws_secret_access_key=<secret-access-key>'
   DELIMITER AS '\t'
   ADDQUOTES
@@ -255,6 +255,7 @@ To prepare the export for the DCP Bulk Upload API, Sauna will:
 * Change all tabs to commas
 * Remove all double quotation marks around values
 * Convert any timestamps in the data into the datetime format specified for this attribute in the DCP datasource configuration
+* Convert any `t` or `f` in the data into the values `true` or `false`
 
 <a name="2-2-uploading-to-optimizely-s3" />
 ##### 2.2.4.2 Uploading to the Optimizely S3 bucket
@@ -311,9 +312,14 @@ Assuming that your Sauna root is set to local folder `/opt/sauna`, and the file 
 
 The contents of `warehouse.tsv` are as follows:
 
-    "true"     "123"    "alpha"    "TBC"
-    "false"    "456"    "delta"    "TBC"
-    "false"    "789"    "omega"    "TBC"
+    "t"    "123"    "alpha"    "2013-12-15 14:05:06.789"
+    "f"    "456"    "delta"    "2014-06-10 21:48:32.712"
+    "f"    "789"    "omega"    "2015-01-28 07:32:16.329"
+
+Some notes on data formats:
+
+* Use `t` or `f` as flag values for `true` and `false` respectively
+* The timestamp format must be ISO 8601 with milliseconds but no timezone information
 
 Here we can see that Joe in the User Acquisition team wants to upload three customer profiles to the DCP datasource:
 
@@ -331,18 +337,18 @@ Assuming that your Sauna root is set to S3 folder `s3://my-sauna-bucket/prod` an
 CREATE TABLE customer_profiles (
   customer_id      varchar(256) NOT NULL,
   is_vip           boolean      NOT NULL,
-  lifetime_value   double       NOT NULL,
+  lifetime_value   float8       NOT NULL,
   spend_segment    varchar(256) NOT NULL,
   when_created     timestamp    NOT NULL
 );
 
 INSERT INTO customer_profiles VALUES
-  ('123', 'dec_ab_group', 'December 2015 A/B group', 1, 'login,signup', 'xxx'),
-  ('456', 'dec_ab_group', 'December 2015 A/B group', 1, 'login,signup', 'xxx'),
-  ('789', 'dec_ab_group', 'December 2015 A/B group', 1, 'login,signup', 'xxx');
+  ('123', true, 234.23, 'alpha', '20131215 14:05:06.789'),
+  ('456', false, 43.48, 'delta', '20150128 07:32:16.329'),
+  ('789', false, 21.01, 'omega', '20140610 21:48:32.712');
 
-UNLOAD ('select * from targeting_lists')
-  TO 's3://my-sauna-bucket/prod/com.optimizely/dcp_datasource/4083282827/4259602384/tsv:isVip,customerId,spendSegment,whenCreated/ua-team/joe'
+UNLOAD ('select is_vip, customer_id, spend_segment, when_created from customer_profiles')
+  TO 's3://my-sauna-bucket/prod/com.optimizely/dcp_datasource/4083282827/4259602384/tsv:isVip,customerId,spendSegment,whenCreated/ua-team/joe/'
   CREDENTIALS 'aws_access_key_id=<access-key-id>;aws_secret_access_key=<secret-access-key>'
   DELIMITER AS '\t'
   ADDQUOTES
@@ -362,9 +368,9 @@ From the example above (either local or S3 landing path), Sauna will generate a 
 
 ```
 isVip,customerId,spendSegment,whenCreated
-true,123,alpha,TBC
-false,456,delta,TBC
-false,789,omega,TBC
+true,123,alpha,1387109106
+false,456,delta,1402426112
+false,789,omega,1422423136
 ```
 
 Note that Sauna has:
@@ -408,5 +414,4 @@ This Sauna responder path will use the [DCP alias API] [dcp-alias] to alias the 
 [issue-6]: https://github.com/snowplow/sauna/issues/6
 [issue-7]: https://github.com/snowplow/sauna/issues/7
 
-[talk-to-us]: xxx
-
+[talk-to-us]: https://github.com/snowplow/snowplow/wiki/Talk-to-us
