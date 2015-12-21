@@ -119,11 +119,11 @@ If you attempt to upload a single list larger than 5MB, the creation of this lis
 <a name="2-1-local-folder" />
 ##### 2.1.6.1 Local folder
 
-Assuming that your Sauna root is set to local folder `/opt/sauna`, and the file lands in:
+Assuming that your Sauna root is set to local folder `/opt/sauna`, and the file lands as:
 
     /opt/sauna/com.optimizely/targeting_lists/tsv:*/marketing-team/mary/new-lists.tsv
 
-Contents of `new-lists.tsv` are as follows:
+The contents of `new-lists.tsv` are as follows:
 
     "456"    "dec_ab_group"    "December 2015 A/B group"    "1"    "login,signup"    "38071d80-1f03-4c50-ba94-f3daafd5a8c0"
     "456"    "dec_ab_group"    "December 2015 A/B group"    "1"    "login,signup"    "d6cf1245-352c-4fa6-acf3-f985e7c4d785"
@@ -166,7 +166,8 @@ UNLOAD ('select * from targeting_lists')
   TO 's3://my-sauna-bucket/prod/com.optimizely/targeting_lists/tsv:*/marketing-team/mary'
   CREDENTIALS 'aws_access_key_id=<access-key-id>;aws_secret_access_key=<secret-access-key>'
   DELIMITER AS '\t'
-  ADDQUOTES;
+  ADDQUOTES
+  PARALLEL OFF;
 ```
 
 Again, this will export Mary's two marketing lists to Amazon S3, where Sauna is waiting to detect this file landing and upload to Optimizely. 
@@ -280,34 +281,102 @@ Don't attempt to reformat your timestamps into the format of the attribute's dat
 <a name="2-2-usage-examples" />
 #### 2.2.6 Usage examples
 
+<a name="2-2-our-target-datasource" />
+##### 2.2.6.1 Our target datasource
+
+Let's imagine that we have a DCP datasource called "My Customer Warehouse" with the following attributes:
+
+* DCP Service ID: 4083282827
+* Datasource ID: 4259602384
+* Key Field Locator Type: uid 
+
+We have configured it with the following attributes:
+
+| Name          | Datatype | Format |
+|---------------|----------|--------|
+| isVip         | bool     | -      |
+| lifetimeValue | double   | -      |
+| spendSegment  | string   | -      |
+| whenCreated   | datetime | epoch  |
+
+Let's now populate this datasource using Sauna.
+
 <a name="2-2-local-folder" />
-##### 2.2.6.1 Local folder
+##### 2.2.6.2 Local folder
 
-Assuming that your Sauna root is set to local folder `/opt/sauna`, and the file lands in:
+Assuming that your Sauna root is set to local folder `/opt/sauna`, and the file lands as:
 
-    /opt/sauna/com.optimizely/xxx
+    /opt/sauna/com.optimizely/dcp_datasource/4083282827/4259602384/tsv:isVip,customerId,spendSegment,whenCreated/ua-team/joe/warehouse.tsv>
 
-Contents of `new-profiles.tsv` are as follows:
+The contents of `warehouse.tsv` are as follows:
 
-xxx
+    "true"     "123"    "alpha"    "TBC"
+    "false"    "456"    "delta"    "TBC"
+    "false"    "789"    "omega"    "TBC"
+
+Here we can see that Joe in the User Acquisition team wants to upload three customer profiles to the DCP datasource:
+
+1. The customer with `customerId` 123 is a VIP in the alpha spend category
+2. Customers 456 and 789 joined more recently and are not yet VIPs
 
 <a name="2-1-redshift-unload" />
-##### 2.1.6.2 Redshift UNLOAD
+##### 2.1.6.3 Redshift UNLOAD
 
 [`UNLOAD`] [unload] is a Redshift SQL command which lets you export the contents of a `SELECT` statement to Amazon S3 for further processing.
 
 Assuming that your Sauna root is set to S3 folder `s3://my-sauna-bucket/prod` and you run the following SQL:
 
 ```sql
-xxx
+CREATE TABLE customer_profiles (
+  customer_id      varchar(256) NOT NULL,
+  is_vip           boolean      NOT NULL,
+  lifetime_value   double       NOT NULL,
+  spend_segment    varchar(256) NOT NULL,
+  when_created     timestamp    NOT NULL
+);
+
+INSERT INTO customer_profiles VALUES
+  ('123', 'dec_ab_group', 'December 2015 A/B group', 1, 'login,signup', 'xxx'),
+  ('456', 'dec_ab_group', 'December 2015 A/B group', 1, 'login,signup', 'xxx'),
+  ('789', 'dec_ab_group', 'December 2015 A/B group', 1, 'login,signup', 'xxx');
+
+UNLOAD ('select * from targeting_lists')
+  TO 's3://my-sauna-bucket/prod/com.optimizely/dcp_datasource/4083282827/4259602384/tsv:isVip,customerId,spendSegment,whenCreated/ua-team/joe'
+  CREDENTIALS 'aws_access_key_id=<access-key-id>;aws_secret_access_key=<secret-access-key>'
+  DELIMITER AS '\t'
+  ADDQUOTES
+  PARALLEL OFF;
 ```
 
-Again, this will export Mary's two marketing lists to Amazon S3, where Sauna is waiting to detect this file landing and upload to Optimizely. 
+Again, this will export 3 customer profiles in a TSV to Amazon S3, where Sauna is waiting to detect this file landing and upload to Optimizely. Some notes:
+
+* The order of our fields in `UNLOAD ('select` must match the order given in the `tsv:...` file landing path 
+* Although we have the `lifetimeValue` column defined in our `profiles` table, as we do in our DCP datasource, we choose not to upload it to Optimizely
+* Don't confuse the AWS credentials provided in the `UNLOAD`, required to write to our my-sauna-bucket S3 bucket, with the AWS credentials which will be used to upload the data to Optimizely's S3 bucket
 
 <a name="2-1-implementation" />
-##### 2.1.6.3 Implementation
+##### 2.1.6.4 Implementation
 
-From the example above, xxx
+From the example above (either local or S3 landing path), Sauna will generate a CSV file in the following format:
+
+```
+isVip,customerId,spendSegment,whenCreated
+true,123,alpha,TBC
+false,456,delta,TBC
+false,789,omega,TBC
+```
+
+Note that Sauna has:
+
+* added a header row exactly matching the attributes from the file landing path
+* removed all double quotations and replace tabs with commas for Optimizely
+* reformatted the `whenCreated` timestamp values as epochs, because this is the format specified for the attribute in the DCP datasource 
+
+Sauna will then upload this file to:
+
+    s3://optimizely-import/dcp/4083282827/4259602384
+
+using the AWS credentials fetched by a `GET` to `/dcp_datasources/4259602384`.
 
 <a name="dcp-streaming" />
 ### 2.3 Load DCP datasource (streaming)
