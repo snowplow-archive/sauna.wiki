@@ -386,7 +386,7 @@ Sauna will then upload this file to:
 
     s3://optimizely-import/dcp/4083282827/4259602384
 
-using the AWS credentials fetched by a `GET` to `/dcp_datasources/4259602384`.
+using the AWS credentials fetched by a `GET` to Optimizely's `/dcp_datasources/4259602384`.
 
 <a name="dcp-streaming" />
 ### 2.3 Load DCP datasource (streaming)
