@@ -311,7 +311,7 @@ Let's now populate this datasource using Sauna.
 
 Assuming that your Sauna root is set to local folder `/opt/sauna`, and the file lands as:
 
-    /opt/sauna/com.optimizely/dcp_datasource/v1/4083282827/4259602384/tsv:isVip,customerId,spendSegment,whenCreated/ua-team/joe/warehouse.tsv>
+    /opt/sauna/com.optimizely/dcp_datasource/v1/4083282827/4259602384/tsv:isVip,customerId,spendSegment,whenCreated/ua-team/joe/warehouse.tsv
 
 The contents of `warehouse.tsv` are as follows:
 
