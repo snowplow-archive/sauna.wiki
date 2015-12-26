@@ -272,7 +272,7 @@ Sauna will:
 <a name="2-2-optimizely-importing-the-file" />
 ##### 2.2.4.3 Optimizely importing the file
 
-TODO: Oleks to add a sentence here once we understand how Optimizely performs the upload (e.g. does Optimizely delete the file from the bucket afterwards? what if there are multiple files?).
+Optimizely instantly deletes the file from the bucket.
 
 <a name="2-2-troubleshooting" />
 #### 2.2.5 Troubleshooting
