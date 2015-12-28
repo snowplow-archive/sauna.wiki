@@ -80,7 +80,7 @@ Where:
 * One of the columns must be for the `email` (it doesn't have to be the first column however)
 
 <a name="2-1-response-algorithm" />
- #### 2.1.4 Response algorithm
+#### 2.1.4 Response algorithm
 
 Sauna will take the file(s) found at the file landing path and:
 
