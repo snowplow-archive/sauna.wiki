@@ -43,12 +43,12 @@ This Sauna responder lets you export user-level data from your event warehouse a
 <a name="responder-actions" />
 ## 2. Responder actions
 
-Currently this responder only supports two actions:
+Currently this responder supports two actions:
 
 | File landing path for Sauna      | Action performed in Optimizely             |
 |----------------------------------|--------------------------------------------|
 | `com.optimizely/targeting_lists` | Upload one or more targeting lists (batch) |
-| `com.optimizely/dcp_datasource`  | Upload a DCP datasource (batch)            |
+| `com.optimizely.dcp/datasource`  | Upload a DCP datasource (batch)            |
 
 <a name="targeting-list" />
 ### 2.1 Upload one or more targeting lists (batch)
@@ -69,11 +69,11 @@ Optimizely supports lists which identify users for targeting based on:
 
 The format for the path where files should land is:
 
-    <sauna_root>/com.optimizely/targeting_lists/v1/tsv:*/<sub_folders/...>
+    <sauna_landing_root>/com.optimizely/targeting_lists/v1/tsv:*/<sub_folders/...>
 
 Notes on this:
 
-* Your `<sauna_root>` will be an S3 bucket/path or local folder as appropriate
+* Your `<sauna_landing_root>` will be an S3 bucket/path or local folder as appropriate
 * `com.optimizely/targeting_lists` specifies our responder action
 * This is `v1`, version 1, of this responder path
 * Currently `tsv` (for tab-separated values) is the only supported input format
@@ -207,12 +207,12 @@ This Sauna responder path lets you export customer-level attributes into a datas
 
 The format for the path where files should land is:
 
-    <sauna_root>/com.optimizely/dcp_datasource/v1/<dcp_service>/<dcp_datasource>/tsv:<attribute_1>,<attribute_2>,<attribute_3>,.../<sub_folders/...>
+    <sauna_landing_root>/com.optimizely.dcp/datasource/v1/<dcp_service>/<dcp_datasource>/tsv:<attribute_1>,<attribute_2>,<attribute_3>,.../<sub_folders/...>
 
 Notes on this:
 
-* Your `<sauna_root>` will be an S3 bucket/path or local folder as appropriate
-* `com.optimizely/dcp_datasource` specifies our responder action
+* Your `<sauna_landing_root>` will be an S3 bucket/path or local folder as appropriate
+* `com.optimizely.dcp/datasource` specifies our responder action
 * This is `v1`, version 1, of this responder path
 * `<dcp_service>` is the ID of the [DCP Service] [dcp-service] that this datasource belongs to
 * `<dcp_datasource>` is the ID of the [Datasource] [dcp-datasource] that these files should be loaded into
@@ -236,7 +236,7 @@ Where:
 
 * The order of `<attribute>`s exactly matches the order given in your `tsv:` file landing path
 * The value for each `<attribute>` exactly matches the datatype in your datasource configuration
-* One of the columns must be for the customerId (it doesn't have to be the first column however)
+* One of the columns must be for the `customerId` (it doesn't have to be the first column however)
 
 <a name="2-2-response-algorithm" />
 #### 2.2.4 Response algorithm
@@ -272,7 +272,7 @@ Sauna will:
 <a name="2-2-optimizely-importing-the-file" />
 ##### 2.2.4.3 Optimizely importing the file
 
-Optimizely instantly deletes the file from the bucket.
+Optimizely imports the file and then instantly deletes the file from the Optimizely bucket.
 
 <a name="2-2-troubleshooting" />
 #### 2.2.5 Troubleshooting
@@ -311,7 +311,7 @@ Let's now populate this datasource using Sauna.
 
 Assuming that your Sauna root is set to local folder `/opt/sauna`, and the file lands as:
 
-    /opt/sauna/com.optimizely/dcp_datasource/v1/4083282827/4259602384/tsv:isVip,customerId,spendSegment,whenCreated/ua-team/joe/warehouse.tsv
+    /opt/sauna/com.optimizely.dcp/datasource/v1/4083282827/4259602384/tsv:isVip,customerId,spendSegment,whenCreated/ua-team/joe/warehouse.tsv
 
 The contents of `warehouse.tsv` are as follows:
 
@@ -351,7 +351,7 @@ INSERT INTO customer_profiles VALUES
   ('789', false, 21.01, 'omega', '20140610 21:48:32.712');
 
 UNLOAD ('select is_vip, customer_id, spend_segment, when_created from customer_profiles')
-  TO 's3://my-sauna-bucket/prod/com.optimizely/dcp_datasource/v1/4083282827/4259602384/tsv:isVip,customerId,spendSegment,whenCreated/ua-team/joe/'
+  TO 's3://my-sauna-bucket/prod/com.optimizely.dcp/datasource/v1/4083282827/4259602384/tsv:isVip,customerId,spendSegment,whenCreated/ua-team/joe/'
   CREDENTIALS 'aws_access_key_id=<access-key-id>;aws_secret_access_key=<secret-access-key>'
   DELIMITER AS '\t'
   ADDQUOTES
