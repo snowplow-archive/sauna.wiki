@@ -371,16 +371,16 @@ From the example above (either local or S3 landing path), Sauna will generate a 
 
 ```
 isVip,customerId,spendSegment,whenCreated
-true,123,alpha,1387109106
-false,456,delta,1402426112
-false,789,omega,1422423136
+true,123,alpha,1387116306789
+false,456,delta,1402436912712
+false,789,omega,1422430336329
 ```
 
 Note that Sauna has:
 
 * added a header row exactly matching the attributes from the file landing path
 * removed all double quotations and replace tabs with commas for Optimizely
-* reformatted the `whenCreated` timestamp values as epochs, because this is the format specified for the attribute in the DCP datasource 
+* reformatted the `whenCreated` timestamp values as epochs (using GMT, not local time), because this is the format specified for the attribute in the DCP datasource 
 
 Sauna will then upload this file to:
 
