@@ -33,7 +33,7 @@ _See also:_ [Optimizely responder setup guide](Optimizely-responder-setup-guide)
       - 2.2.6.3 [Redshift UNLOAD](#2-2-redshift-unload)
       - 2.2.6.4 [Implementation](#2-2-implementation)
   - 2.3 [Load DCP datasource (streaming)](#dcp-streaming)
-  - 2.4 [Alias DCP customer IDs](#dcp-alias)
+  - 2.4 [Alias DCP customer IDs (batch)](#dcp-alias)
 
 <a name="overview" />
 ## 1. Overview
