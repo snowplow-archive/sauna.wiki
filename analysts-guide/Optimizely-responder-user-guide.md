@@ -217,7 +217,7 @@ Notes on this:
 * `<dcp_service>` is the ID of the [DCP Service] [dcp-service] that this datasource belongs to
 * `<dcp_datasource>` is the ID of the [Datasource] [dcp-datasource] that these files should be loaded into
 * Currently `tsv` (for tab-separated values) is the only supported input format
-* Because the [Bulk Upload API] [bulk-upload] a) lets you upload files with a subset of the datasource's defined attributes, and b) has no inherent ordering to the attributes, you must list each of the attributes after the `tsv:` prefix. You must include the `customerId` attribute
+* Because the [Bulk Upload API] [dcp-bulk-upload] a) lets you upload files with a subset of the datasource's defined attributes, and b) has no inherent ordering to the attributes, you must list each of the attributes after the `tsv:` prefix. You must include the `customerId` attribute
 * You can add as many sub-folders as required to prevent clashes with other Sauna users in your organization
 
 <a name="2-2-file-input-format" />
