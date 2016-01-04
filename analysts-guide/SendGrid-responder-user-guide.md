@@ -191,7 +191,7 @@ INSERT INTO email_recipients VALUES
   ('karl@bar.de', '1975-07-02', null, '12', '2014-06-10 21:48:32.712', 'Berlin'),
   ('ed@me.co.uk', '1992-09-12', 'Jo', '98', '2015-01-28 07:32:16.329', 'Bolton');
 
-UNLOAD ('select email_address, birthday, middle_name, favorite_number, when_promoted from customer_profiles')
+UNLOAD ('select email_address, birthday, middle_name, favorite_number, when_promoted from email_recipients')
   TO 's3://my-sauna-bucket/prod/com.sendgrid.contactdb/recipients/v1/tsv:email,birthday,middle_name,favorite_number,when_promoted/ua-team/joe/'
   CREDENTIALS 'aws_access_key_id=<access-key-id>;aws_secret_access_key=<secret-access-key>'
   DELIMITER AS '\t'
