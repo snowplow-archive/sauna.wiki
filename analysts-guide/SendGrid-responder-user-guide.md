@@ -167,7 +167,7 @@ Some notes on data formats:
 * The date format must be ISO 8601, i.e. `YYYY-MM-DD`
 * The timestamp format must be ISO 8601 with milliseconds but no timezone information
 * Use `t` or `f` as flag values for `true` and `false` respectively **TODO: are booleans supported as well?**
-* Use an empty string "" for a null value
+* Use an empty string `""` for a null value
 
 <a name="2-1-redshift-unload" />
 ##### 2.1.6.3 Redshift UNLOAD
@@ -186,14 +186,10 @@ CREATE TABLE email_recipients (
   city             varchar(256) NOT NULL
 );
 
-INSERT INTO customer_profiles VALUES
-  ('123', true, 234.23, 'alpha', '20131215 14:05:06.789'),
-  ('456', false, 43.48, 'delta', '20150128 07:32:16.329'),
-  ('789', false, 21.01, 'omega', '20140610 21:48:32.712');
-
-    ('bob@foo.com', '1980-06-21', 'Al', '13', '2013-12-15 14:05:06.789', 'Boston'),
-    ('karl@bar.de', '1975-07-02', null, '12', '2014-06-10 21:48:32.712', 'Berlin'),
-    ('ed@me.co.uk', '1992-09-12', 'Jo', '98', '2015-01-28 07:32:16.329', 'Bolton');
+INSERT INTO email_recipients VALUES
+  ('bob@foo.com', '1980-06-21', 'Al', '13', '2013-12-15 14:05:06.789', 'Boston'),
+  ('karl@bar.de', '1975-07-02', null, '12', '2014-06-10 21:48:32.712', 'Berlin'),
+  ('ed@me.co.uk', '1992-09-12', 'Jo', '98', '2015-01-28 07:32:16.329', 'Bolton');
 
 UNLOAD ('select email_address, birthday, middle_name, favorite_number, when_promoted from customer_profiles')
   TO 's3://my-sauna-bucket/prod/com.sendgrid.contactdb/recipients/v1/tsv:email,birthday,middle_name,favorite_number,when_promoted/ua-team/joe/'
@@ -208,18 +204,17 @@ Again, this will export 3 customer profiles in a TSV to Amazon S3, where Sauna i
 * The order of our fields in `UNLOAD ('select` must match the order given in the `tsv:...` file landing path 
 * Although we have the `middle_name` column defined in our `email_recipients` table, we choose not to upload it to SendGrid
 * Note that the column `email_address` must be referred to as `email` in the Sauna landing path (`tsv:email,...`) 
-* Don't confuse the AWS credentials provided in the `UNLOAD`, required to write to our my-sauna-bucket S3 bucket, with the AWS credentials which will be used to upload the data to Optimizely's S3 bucket
 
 <a name="2-1-implementation" />
 ##### 2.1.6.4 Implementation
 
-From the example above, the following one `POST` calls to SendGrid would be made, creating three new recipients in the SendGrid Contacts Database:
+From the example above, Sauna will make the following `POST` call to SendGrid, creating three new recipients in the SendGrid Contacts Database:
 
 ```bash
 $ curl \
   -H "Authorization: Bearer 546ffe34ds" \
   -H "Content-Type: application/json" \
-  -d '[{"email":"bob@foo.com","birthday":330393600,"middle_name":"Al""favorite_number":13,"when_promoted":1387116306},{"email":"karl@bar.de","birthday":173491200,"middle_name":null"favorite_number":12,"when_promoted":1402436912},{"email":"ed@me.co.uk","birthday":716256000,"middle_name":"Jo""favorite_number":98,"when_promoted":1422430336}]' \
+  -d '[{"email":"bob@foo.com","birthday":330393600,"middle_name":"Al","favorite_number":13,"when_promoted":1387116306},{"email":"karl@bar.de","birthday":173491200,"middle_name":null,"favorite_number":12,"when_promoted":1402436912},{"email":"ed@me.co.uk","birthday":716256000,"middle_name":"Jo","favorite_number":98,"when_promoted":1422430336}]' \
   -X PUT "https://api.sendgrid.com/v3/contactdb/recipients"
 ```
 
@@ -230,21 +225,21 @@ Here is the JSON pretty-printed:
   {
     "email": "bob@foo.com",
     "birthday": 330393600,
-    "middle_name": "Al"
+    "middle_name": "Al",
     "favorite_number": 13,
     "when_promoted": 1387116306
   },
   {
     "email": "karl@bar.de",
     "birthday": 173491200,
-    "middle_name": null
+    "middle_name": null,
     "favorite_number": 12,
     "when_promoted": 1402436912
   },
   {
     "email": "ed@me.co.uk",
     "birthday": 716256000,
-    "middle_name": "Jo"
+    "middle_name": "Jo",
     "favorite_number": 98,
     "when_promoted": 1422430336
   }
