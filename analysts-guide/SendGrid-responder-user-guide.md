@@ -139,17 +139,72 @@ Let's imagine that we have configured the following custom fields in SendGrid:
 | `when_promoted`  | `date`   |
 | `city`           | `text`   |
 
+**TODO: are booleans supported as well?**
+
 Let's now populate this datasource using Sauna.
 
 <a name="2-2-local-folder" />
 ##### 2.2.6.2 Local folder
 
-To come
+Assuming that your Sauna root is set to local folder `/opt/sauna`, and the file lands as:
+
+    /opt/sauna/com.sendgrid.contactdb/recipients/v1/tsv:email,birthday,middle_name,favorite_number,when_promoted/ua-team/joe/warehouse.tsv
+
+The contents of `warehouse.tsv` are as follows:
+
+    "bob@foo.com"    "1980-06-21"    "Al"    "13"    "2013-12-15 14:05:06.789"
+    "karl@bar.de"    "1975-07-02"    ""    "12"    "2014-06-10 21:48:32.712"
+    "ed@me.co.uk"    "1992-09-12"    "Jo"    "98"    "2015-01-28 07:32:16.329"
+
+Here we can see that Joe in the User Acquisition team wants to upload three contacts to SendGrid as email recipients.
+
+Some notes on data formats:
+
+* The date format must be ISO 8601, i.e. YYYY-MM-DD
+* The timestamp format must be ISO 8601 with milliseconds but no timezone information
+* Use `t` or `f` as flag values for `true` and `false` respectively **TODO: are booleans supported as well?**
+* Use an empty string "" for a null value
 
 <a name="2-1-redshift-unload" />
 ##### 2.1.6.3 Redshift UNLOAD
 
-To come
+[`UNLOAD`] [unload] is a Redshift SQL command which lets you export the contents of a `SELECT` statement to Amazon S3 for further processing.
+
+Assuming that your Sauna root is set to S3 folder `s3://my-sauna-bucket/prod` and you run the following SQL:
+
+```sql
+CREATE TABLE email_recipients (
+  email_address    varchar(256) NOT NULL,
+  birthday         date         NOT NULL,
+  middle_name      varchar(256) NULL,
+  favorite_number  integer      NOT NULL,
+  when_promoted    timestamp    NOT NULL,
+  city             varchar(256) NOT NULL
+);
+
+INSERT INTO customer_profiles VALUES
+  ('123', true, 234.23, 'alpha', '20131215 14:05:06.789'),
+  ('456', false, 43.48, 'delta', '20150128 07:32:16.329'),
+  ('789', false, 21.01, 'omega', '20140610 21:48:32.712');
+
+    ('bob@foo.com', '1980-06-21', 'Al', '13', '2013-12-15 14:05:06.789', 'Boston'),
+    ('karl@bar.de', '1975-07-02', null, '12', '2014-06-10 21:48:32.712', 'Berlin'),
+    ('ed@me.co.uk', '1992-09-12', 'Jo', '98', '2015-01-28 07:32:16.329', 'Bolton');
+
+UNLOAD ('select email_address, birthday, middle_name, favorite_number, when_promoted from customer_profiles')
+  TO 's3://my-sauna-bucket/prod/com.sendgrid.contactdb/recipients/v1/tsv:email,birthday,middle_name,favorite_number,when_promoted/ua-team/joe/'
+  CREDENTIALS 'aws_access_key_id=<access-key-id>;aws_secret_access_key=<secret-access-key>'
+  DELIMITER AS '\t'
+  ADDQUOTES
+  PARALLEL OFF;
+```
+
+Again, this will export 3 customer profiles in a TSV to Amazon S3, where Sauna is waiting to detect this file landing and upload to Optimizely. Some notes:
+
+* The order of our fields in `UNLOAD ('select` must match the order given in the `tsv:...` file landing path 
+* Although we have the `middle_name` column defined in our `email_recipients` table, we choose not to upload it to SendGrid
+* Note that the column `email_address` must be referred to as `email` in the Sauna landing path (`tsv:email,...`) 
+* Don't confuse the AWS credentials provided in the `UNLOAD`, required to write to our my-sauna-bucket S3 bucket, with the AWS credentials which will be used to upload the data to Optimizely's S3 bucket
 
 <a name="2-1-implementation" />
 ##### 2.1.6.4 Implementation
@@ -160,3 +215,5 @@ To come
 [sendgrid-contacts-api]: https://sendgrid.com/docs/API_Reference/Web_API_v3/Marketing_Campaigns/contactdb.html
 [sendgrid-marketing-campaigns]: https://sendgrid.com/docs/User_Guide/Marketing_Campaigns/index.html
 [sendgrid-contacts]: https://sendgrid.com/docs/User_Guide/Marketing_Campaigns/contacts.html
+
+[unload]: http://docs.aws.amazon.com/redshift/latest/dg/r_UNLOAD.html

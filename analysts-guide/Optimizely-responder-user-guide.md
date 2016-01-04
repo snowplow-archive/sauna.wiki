@@ -361,7 +361,7 @@ UNLOAD ('select is_vip, customer_id, spend_segment, when_created from customer_p
 Again, this will export 3 customer profiles in a TSV to Amazon S3, where Sauna is waiting to detect this file landing and upload to Optimizely. Some notes:
 
 * The order of our fields in `UNLOAD ('select` must match the order given in the `tsv:...` file landing path 
-* Although we have the `lifetimeValue` column defined in our `profiles` table, as we do in our DCP datasource, we choose not to upload it to Optimizely
+* Although we have the `lifetimeValue` column defined in our `customer_profiles` table, as we do in our DCP datasource, we choose not to upload it to Optimizely
 * Don't confuse the AWS credentials provided in the `UNLOAD`, required to write to our my-sauna-bucket S3 bucket, with the AWS credentials which will be used to upload the data to Optimizely's S3 bucket
 
 <a name="2-1-implementation" />
