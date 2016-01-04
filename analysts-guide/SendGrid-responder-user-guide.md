@@ -123,6 +123,39 @@ Don't attempt to reformat your timestamps into the format of the attribute's dat
 
 Remember that Sauna can only upload 1,500 recipients per second, so a large batch of recipients could take some minutes to complete.
 
+<a name="2-2-usage-examples" />
+#### 2.2.6 Usage examples
+
+<a name="2-2-our-custom-fields" />
+##### 2.2.6.1 Our custom fields
+
+Let's imagine that we have configured the following custom fields in SendGrid:
+
+| Name             | Datatype |
+|------------------|----------|
+| `birthday`       | `date`   |
+| `middle_name`    | `text`   |
+| `favorite_numer` | `number` |
+| `when_promoted`  | `date`   |
+| `city`           | `text`   |
+
+Let's now populate this datasource using Sauna.
+
+<a name="2-2-local-folder" />
+##### 2.2.6.2 Local folder
+
+To come
+
+<a name="2-1-redshift-unload" />
+##### 2.1.6.3 Redshift UNLOAD
+
+To come
+
+<a name="2-1-implementation" />
+##### 2.1.6.4 Implementation
+
+To come
+
 [sendgrid]: https://sendgrid.com/
 [sendgrid-contacts-api]: https://sendgrid.com/docs/API_Reference/Web_API_v3/Marketing_Campaigns/contactdb.html
 [sendgrid-marketing-campaigns]: https://sendgrid.com/docs/User_Guide/Marketing_Campaigns/index.html
