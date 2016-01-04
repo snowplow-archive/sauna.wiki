@@ -19,9 +19,10 @@ _See also:_ [SendGrid responder setup guide](SendGrid-responder-setup-guide)
       - 2.1.4.3 [Handling failed recipients](#2-1-failures)
     - 2.1.5 [Troubleshooting](#2-1-troubleshooting)
     - 2.1.6 [Usage examples](#2-1-usage-examples)
-      - 2.1.6.1 [Local folder](#2-1-local-folder)
-      - 2.1.6.2 [Redshift UNLOAD](#2-1-redshift-unload)
-      - 2.1.6.3 [Implementation](#2-1-implementation)
+      - 2.1.6.1 [Our custom fields](#2-1-our-custom-fields)
+      - 2.1.6.2 [Local folder](#2-1-local-folder)
+      - 2.1.6.3 [Redshift UNLOAD](#2-1-redshift-unload)
+      - 2.1.6.4 [Implementation](#2-1-implementation)
 
 <a name="overview" />
 ## 1. Overview
@@ -112,6 +113,15 @@ SendGrid only allows 3 `POST` requests to the recipients endpoint every 2 second
 ##### 2.1.4.4 Handling failed recipients
 
 SendGrid's response to each `POST` request reports on any failures in the group, providing their index in the uploaded group and the associated error message. Handling this is out of scope of Sauna v1.
+
+<a name="2-1-troubleshooting" />
+#### 2.1.5 Troubleshooting
+
+Make sure that your listing of attributes in your file landing path exactly matches the column order of your exported data.
+
+Don't attempt to reformat your timestamps into the format of the attribute's datetime; leave it as-is and Sauna will handle the conversion.
+
+Remember that Sauna can only upload 1,500 recipients per second, so a large batch of recipients could take some minutes to complete.
 
 [sendgrid]: https://sendgrid.com/
 [sendgrid-contacts-api]: https://sendgrid.com/docs/API_Reference/Web_API_v3/Marketing_Campaigns/contactdb.html
