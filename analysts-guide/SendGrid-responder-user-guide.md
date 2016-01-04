@@ -104,6 +104,10 @@ Sauna will make a `POST` request for each group to the `v3/contactdb/recipients`
 
 To format the fields correctly in the `POST` body, Sauna will first make a `GET` request to the `v3/contactdb/custom_fields` endpoint. This will yield the type information for each custom field, which Sauna will then use to correctly format the recipient `POST` requests.
 
+In terms of specific type transformations:
+
+* Date and timestamps will be represented as Unix epoch timestamps
+
 <a name="2-1-rate-limiting" />
 ##### 2.1.4.3 Respecting rate-limiting
 
@@ -160,7 +164,7 @@ Here we can see that Joe in the User Acquisition team wants to upload three cont
 
 Some notes on data formats:
 
-* The date format must be ISO 8601, i.e. YYYY-MM-DD
+* The date format must be ISO 8601, i.e. `YYYY-MM-DD`
 * The timestamp format must be ISO 8601 with milliseconds but no timezone information
 * Use `t` or `f` as flag values for `true` and `false` respectively **TODO: are booleans supported as well?**
 * Use an empty string "" for a null value
@@ -209,7 +213,43 @@ Again, this will export 3 customer profiles in a TSV to Amazon S3, where Sauna i
 <a name="2-1-implementation" />
 ##### 2.1.6.4 Implementation
 
-To come
+From the example above, the following one `POST` calls to SendGrid would be made, creating three new recipients in the SendGrid Contacts Database:
+
+```bash
+$ curl \
+  -H "Authorization: Bearer 546ffe34ds" \
+  -H "Content-Type: application/json" \
+  -d '[{"email":"bob@foo.com","birthday":330393600,"middle_name":"Al""favorite_number":13,"when_promoted":1387116306},{"email":"karl@bar.de","birthday":173491200,"middle_name":null"favorite_number":12,"when_promoted":1402436912},{"email":"ed@me.co.uk","birthday":716256000,"middle_name":"Jo""favorite_number":98,"when_promoted":1422430336}]' \
+  -X PUT "https://api.sendgrid.com/v3/contactdb/recipients"
+```
+
+Here is the JSON pretty-printed:
+
+```json
+[
+  {
+    "email": "bob@foo.com",
+    "birthday": 330393600,
+    "middle_name": "Al"
+    "favorite_number": 13,
+    "when_promoted": 1387116306
+  },
+  {
+    "email": "karl@bar.de",
+    "birthday": 173491200,
+    "middle_name": null
+    "favorite_number": 12,
+    "when_promoted": 1402436912
+  },
+  {
+    "email": "ed@me.co.uk",
+    "birthday": 716256000,
+    "middle_name": "Jo"
+    "favorite_number": 98,
+    "when_promoted": 1422430336
+  }
+]
+```
 
 [sendgrid]: https://sendgrid.com/
 [sendgrid-contacts-api]: https://sendgrid.com/docs/API_Reference/Web_API_v3/Marketing_Campaigns/contactdb.html
