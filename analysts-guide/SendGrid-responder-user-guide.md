@@ -215,7 +215,7 @@ $ curl \
   -H "Authorization: Bearer 546ffe34ds" \
   -H "Content-Type: application/json" \
   -d '[{"email":"bob@foo.com","birthday":330393600,"middle_name":"Al","favorite_number":13,"when_promoted":1387116306},{"email":"karl@bar.de","birthday":173491200,"middle_name":null,"favorite_number":12,"when_promoted":1402436912},{"email":"ed@me.co.uk","birthday":716256000,"middle_name":"Jo","favorite_number":98,"when_promoted":1422430336}]' \
-  -X PUT "https://api.sendgrid.com/v3/contactdb/recipients"
+  -X POST https://api.sendgrid.com/v3/contactdb/recipients
 ```
 
 Here is the JSON pretty-printed:
