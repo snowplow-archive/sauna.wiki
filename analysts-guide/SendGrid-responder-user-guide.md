@@ -143,7 +143,7 @@ Let's imagine that we have configured the following custom fields in SendGrid:
 | `when_promoted`  | `date`   |
 | `city`           | `text`   |
 
-**TODO: are booleans supported as well?**
+Note that there are only three datatypes, according to [documentation](https://sendgrid.com/docs/User_Guide/Marketing_Campaigns/custom_fields.html).
 
 Let's now populate this datasource using Sauna.
 
@@ -166,7 +166,6 @@ Some notes on data formats:
 
 * The date format must be ISO 8601, i.e. `YYYY-MM-DD`
 * The timestamp format must be ISO 8601 with milliseconds but no timezone information
-* Use `t` or `f` as flag values for `true` and `false` respectively **TODO: are booleans supported as well?**
 * Use an empty string `""` for a null value
 
 <a name="2-1-redshift-unload" />
