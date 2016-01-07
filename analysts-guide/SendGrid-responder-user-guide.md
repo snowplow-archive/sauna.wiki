@@ -139,7 +139,7 @@ Let's imagine that we have configured the following custom fields in SendGrid:
 |------------------|----------|
 | `birthday`       | `date`   |
 | `middle_name`    | `text`   |
-| `favorite_numer` | `number` |
+| `favorite_number`| `number` |
 | `when_promoted`  | `date`   |
 | `city`           | `text`   |
 
