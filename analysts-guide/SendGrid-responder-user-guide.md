@@ -156,9 +156,9 @@ Assuming that your Sauna root is set to local folder `/opt/sauna`, and the file 
 
 The contents of `warehouse.tsv` are as follows:
 
-    "bob@foo.com"    "1980-06-21"    "Al"    "13"    "2013-12-15 14:05:06.789"
-    "karl@bar.de"    "1975-07-02"    ""    "12"    "2014-06-10 21:48:32.712"
-    "ed@me.co.uk"    "1992-09-12"    "Jo"    "98"    "2015-01-28 07:32:16.329"
+    "bob@foo.com"	"1980-06-21"	"Al"	"13"	"2013-12-15 14:05:06.789"
+    "karl@bar.de"	"1975-07-02"	""	"12"	"2014-06-10 21:48:32.712"
+    "ed@me.co.uk"	"1992-09-12"	"Jo"	"98"	"2015-01-28 07:32:16.329"
 
 Here we can see that Joe in the User Acquisition team wants to upload three contacts to SendGrid as email recipients.
 
