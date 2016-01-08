@@ -135,13 +135,13 @@ Remember that Sauna can only upload 1,500 recipients per second, so a large batc
 
 Let's imagine that we have configured the following custom fields in SendGrid:
 
-| Name             | Datatype |
-|------------------|----------|
-| `birthday`       | `date`   |
-| `middle_name`    | `text`   |
-| `favorite_number`| `number` |
-| `when_promoted`  | `date`   |
-| `city`           | `text`   |
+| Name             | Datatype|
+|------------------|---------|
+| `email`          | `text`  |
+| `birthday`       | `date`  |
+| `middle_name    `| `text`  |
+| `favorite_number`| `number`|
+| `when_promoted`  | `date`  |
 
 Note that there are only three datatypes, according to [documentation](https://sendgrid.com/docs/User_Guide/Marketing_Campaigns/custom_fields.html).
 
@@ -201,7 +201,7 @@ UNLOAD ('select email_address, birthday, middle_name, favorite_number, when_prom
 Again, this will export 3 customer profiles in a TSV to Amazon S3, where Sauna is waiting to detect this file landing and upload to Optimizely. Some notes:
 
 * The order of our fields in `UNLOAD ('select` must match the order given in the `tsv:...` file landing path 
-* Although we have the `middle_name` column defined in our `email_recipients` table, we choose not to upload it to SendGrid
+* Although we have the `city` column defined in our `email_recipients` table, we choose not to upload it to SendGrid
 * Note that the column `email_address` must be referred to as `email` in the Sauna landing path (`tsv:email,...`) 
 
 <a name="2-1-implementation" />
