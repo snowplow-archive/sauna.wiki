@@ -111,7 +111,7 @@ In terms of specific type transformations:
 <a name="2-1-rate-limiting" />
 ##### 2.1.4.3 Respecting rate-limiting
 
-SendGrid only allows 3 `POST` requests to the recipients endpoint every 2 seconds, making an effective maximum upload rate of 1,500 recipients per second. Sauna will respect this rate-limit, performing backoff-and-retry for failed `POST`s.
+According to [documentation](https://sendgrid.com/docs/API_Reference/Web_API_v3/Marketing_Campaigns/contactdb.html#Add-Recipients-POST), SendGrid only allows 3 `POST` requests to the recipients endpoint every 2 seconds, making an effective maximum upload rate of 1,500 recipients per second. Sauna will respect this rate-limit, performing backoff-and-retry for failed `POST`s.
 
 <a name="2-1-failures" />
 ##### 2.1.4.4 Handling failed recipients
