@@ -116,7 +116,7 @@ According to [documentation](https://sendgrid.com/docs/API_Reference/Web_API_v3/
 <a name="2-1-failures" />
 ##### 2.1.4.4 Handling failed recipients
 
-SendGrid's response to each `POST` request reports on any failures in the group, providing their index in the uploaded group and the associated error message. Handling this is out of scope of Sauna v1.
+SendGrid's response to each `POST` request reports on any failures in the group, providing their index in the uploaded group and the associated error message.
 
 <a name="2-1-troubleshooting" />
 #### 2.1.5 Troubleshooting
