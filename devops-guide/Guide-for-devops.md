@@ -13,7 +13,6 @@ If you want to understand Sauna better before starting, check out the following 
 
 ## Setting up Sauna
 
-These two guides will get you started setting up Sauna:
+This guide will get you started setting up Sauna:
 
-* [**INSTALLING SAUNA**](Installing-Sauna)
-* [**CONFIGURING SAUNA**](Configuring-Sauna)
+* [**SETTING UP SAUNA**](Setting-up-Sauna)
