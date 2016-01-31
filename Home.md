@@ -2,7 +2,7 @@
 
 [**HOME**](Home)
 
-Welcome to Sauna, the open-source decisioning and response framework.
+Welcome to Sauna, the open-source decisioning and response framework from Snowplow Analytics.
 
 # For analysts and data scientists
 
@@ -12,4 +12,16 @@ Analysts and data scientists (and some data engineers) are the end users of Saun
 
 # For devops and systems administrators
 
+If you are reading this, chances are that you are setting up Sauna for your company, or maintaining/upgrading an existing installation.
+
+* [**GUIDE FOR DEVOPS**](Guide-for-devops)
+
 # For developers
+
+We welcome contributions to Sauna! For developers looking to hack on Sauna (possibly adding a new integration?), this guide is for you.
+
+* [**GUIDE FOR DEVELOPERS**](Guide-for-developers)
+
+# Questions or need help?
+
+Check out the Snowplow [Talk to us](https://github.com/snowplow/snowplow/wiki/Talk-to-us) page for different ways of getting in touch.
