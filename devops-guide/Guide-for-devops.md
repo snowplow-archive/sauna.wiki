@@ -11,6 +11,9 @@ If you want to understand Sauna better before starting, check out the following 
 * The [[Guide for analysts]] explains how your analysts and data scientists will be using Sauna
 * The [[Guide for developers]] details the technical architecture of Sauna
 
-## xxx
+## Setting up Sauna
 
-xxx
+These two guides will get you started setting up Sauna:
+
+* [**INSTALLING SAUNA**](Installing-Sauna)
+* [**CONFIGURING SAUNA**](Configuring-Sauna)

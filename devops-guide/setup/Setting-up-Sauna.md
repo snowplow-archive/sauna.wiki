@@ -1,0 +1,41 @@
+<a name="top" />
+
+[**HOME**](Home) > [**GUIDE FOR DEVOPS**](Guide-for-devops) > [**Setting up Sauna**](Setting-up-Sauna)
+
+## Pre-requisites
+
+Section to come.
+
+## Installing Sauna
+
+Section to come.
+
+## Running Sauna
+
+To start Sauna from the command-line, pass in three command-line arguments:
+
+```bash
+$ ./sauna-0.1.0/sauna --observers $conf/observers --responders $conf/responders --loggers $conf/loggers
+```
+
+Each of the three arguments points to a separate directory containing zero or more self-describing JSONs, where the filenames must end in `.json`:
+
+1. `--observers` contains configurations for Sauna observers
+2. `--responders` contains configurations for Sauna responders
+3. `--loggers` contains configurations for Sauna's logging facilities
+
+You can browse the setup guides for the available observers, responders and loggers here:
+
+* [**SETTING UP OBSERVERS**](Setting-up-observers)
+* [**SETTING UP RESPONDERS**](Setting-up-responders)
+* [**SETTING UP LOGGERS**](Setting-up-loggers)
+
+Once started, the Sauna server will stay in the foreground - use your standard toolkit to daemonize and supervise it.
+
+## Troubleshooting
+
+Sauna will fail to start if:
+
+* There is not at least one observer and one responder
+* Any configuration fails to validate against its accompanying JSON Schema
+* Responders are found in the `--observer` directory, or observers in the `--logger` directory, or similar
