@@ -26,9 +26,9 @@ Each of the three arguments points to a separate directory containing zero or mo
 
 You can browse the setup guides for the available observers, responders and loggers here:
 
-* [**SETTING UP OBSERVERS**](Observer-setup-guide)
-* [**SETTING UP RESPONDERS**](Responders-setup-guide)
-* [**SETTING UP LOGGERS**](Loggers-setup-guide)
+* [**OBSERVERS SETUP GUIDE**](Observers-setup-guide)
+* [**RESPONDERS SETUP GUIDE**](Responders-setup-guide)
+* [**LOGGERS SETUP GUIDE**](Loggers-setup-guide)
 
 ## Keeping Sauna running
 
