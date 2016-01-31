@@ -30,7 +30,11 @@ You can browse the setup guides for the available observers, responders and logg
 * [**SETTING UP RESPONDERS**](Setting-up-responders)
 * [**SETTING UP LOGGERS**](Setting-up-loggers)
 
-Once started, the Sauna server will stay in the foreground - use your standard toolkit to daemonize and supervise it.
+## Keeping Sauna running
+
+Sauna is designed as a long-running server process - it needs to run constantly so that it can observe new events as they happen.
+
+Once started, the Sauna server will stay in the foreground. You can use your standard toolkit to daemonize and supervise it.
 
 ## Troubleshooting
 
