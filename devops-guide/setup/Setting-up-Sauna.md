@@ -43,3 +43,4 @@ Sauna will fail to start if:
 * There is not at least one observer and one responder
 * Any configuration fails to validate against its accompanying JSON Schema
 * Responders are found in the `--observer` directory, or observers in the `--logger` directory, or similar
+* Sauna does not yet support a given observer, responder or logger
