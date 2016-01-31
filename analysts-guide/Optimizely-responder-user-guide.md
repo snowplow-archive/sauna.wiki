@@ -1,6 +1,6 @@
 <a name="top" />
 
-[**HOME**](Home) > [**GUIDE FOR ANALYSTS**](Guide-for-analysts) > [**Responders**](Responders-for-analysts) > [**Optimizely responder user guide**](Optimizely-responder-user-guide)
+[**HOME**](Home) > [**GUIDE FOR ANALYSTS**](Guide-for-analysts) > [**RESPONDERS**](Responders-for-analysts) > [**Optimizely responder user guide**](Optimizely-responder-user-guide)
 
 _See also:_ [Optimizely responder setup guide](Optimizely-responder-setup-guide)
 

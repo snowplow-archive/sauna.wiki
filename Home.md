@@ -1,6 +1,6 @@
 <a name="top" />
 
-[**HOME**](Home)
+[**Home**](Home)
 
 Welcome to Sauna, the open-source decisioning and response framework from Snowplow Analytics.
 
