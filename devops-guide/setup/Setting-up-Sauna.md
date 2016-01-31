@@ -1,6 +1,6 @@
 <a name="top" />
 
-[**HOME**](Home) > [**GUIDE FOR DEVOPS**](Guide-for-devops) > [**Setting up Sauna**](Setting-up-Sauna)
+[**HOME**](Home) > [**GUIDE FOR DEVOPS**](Guide-for-devops) > [**Sauna setup guide**](Sauna-setup-guide)
 
 ## Pre-requisites
 
@@ -26,9 +26,9 @@ Each of the three arguments points to a separate directory containing zero or mo
 
 You can browse the setup guides for the available observers, responders and loggers here:
 
-* [**SETTING UP OBSERVERS**](Setting-up-observers)
-* [**SETTING UP RESPONDERS**](Setting-up-responders)
-* [**SETTING UP LOGGERS**](Setting-up-loggers)
+* [**SETTING UP OBSERVERS**](Observer-setup-guide)
+* [**SETTING UP RESPONDERS**](Responders-setup-guide)
+* [**SETTING UP LOGGERS**](Loggers-setup-guide)
 
 ## Keeping Sauna running
 
