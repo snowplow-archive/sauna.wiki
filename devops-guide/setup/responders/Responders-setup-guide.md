@@ -4,11 +4,11 @@
 
 ## Overview
 
-TODO: explain why we have responders.
+Without responders, Sauna would have nothing to do: Sauna carries out **responder actions** when a Sauna observer detects a corresponding event.
 
 ## All responders
 
 The available responders which you can configure are as follows:
 
-* [**OPTIMIZELY RESPONDER SETUP GUIDE**](Optimizely-responder-setup-guide)
-* [**SENDGRID RESPONDER SETUP GUIDE**](SendGrid-responder-setup-guide)
+* [**OPTIMIZELY RESPONDER SETUP GUIDE**](Optimizely-Responder-setup-guide)
+* [**SENDGRID RESPONDER SETUP GUIDE**](SendGrid-Responder-setup-guide)

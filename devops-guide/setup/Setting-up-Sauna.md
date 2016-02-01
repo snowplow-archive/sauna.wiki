@@ -40,7 +40,7 @@ Once started, the Sauna server will stay in the foreground. You can use your sta
 
 Sauna will fail to start if:
 
-* There is not at least one observer and one responder
+* There is not at least one enabled observer and one enabled responder
 * Any configuration fails to validate against its accompanying JSON Schema
 * Responders are found in the `--observer` directory, or observers in the `--logger` directory, or similar
 * Sauna does not yet support a given observer, responder or logger

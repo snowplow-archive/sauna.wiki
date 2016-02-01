@@ -2,7 +2,7 @@
 
 [**HOME**](Home) > [**GUIDE FOR ANALYSTS**](Guide-for-analysts) > [**Responders**](Responders-for-analysts) > [**SendGrid responder user guide**](SendGrid-responder-user-guide)
 
-_See also:_ [SendGrid responder setup guide](SendGrid-responder-setup-guide)
+_See also:_ [[SendGrid Responder setup guide]]
 
 ## Contents
 
