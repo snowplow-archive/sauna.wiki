@@ -1,6 +1,6 @@
 <a name="top" />
 
-[**HOME**](Home) > [**GUIDE FOR DEVOPS**](Guide-for-devops) > [**Sauna setup guide**](Sauna-setup-guide)
+[**HOME**](Home) > [**GUIDE FOR DEVOPS**](Guide-for-devops) > [**Setting up Sauna**](Setting-up-Sauna)
 
 ## Pre-requisites
 
