@@ -2,6 +2,8 @@
 
 [**HOME**](Home) > [**GUIDE FOR DEVOPS**](Guide-for-devops) > [**SETTING UP SAUNA**](Setting-up-Sauna) > [**Responders**](Responders-setup-guide)
 
+_See also:_ [Responders for analysts](Responders-for-analysts)
+
 ## Overview
 
 Without responders, Sauna would have nothing to do: Sauna carries out **responder actions** when a Sauna observer detects a corresponding event.

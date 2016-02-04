@@ -2,7 +2,7 @@
 
 [**HOME**](Home) > [**GUIDE FOR ANALYSTS**](Guide-for-analysts) > [**RESPONDERS**](Responders-for-analysts)
 
-_See also:_ [[Responders for devops]]
+_See also:_ [Responders for devops](Responders-setup-guide)
 
 ## Overview
 
