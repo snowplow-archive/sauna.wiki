@@ -14,6 +14,10 @@ Each responder has a single-page user guide on this wiki.
 
 The responders which ship with the latest version of Sauna are as follows:
 
+* [**SENDGRID RESPONDER**](SendGrid-Responder-user-guide)
+* [**OPTIMIZELY RESPONDER**](Optimizely-Responder-user-guide)
+
 ## Missing responder? We can help!
 
-Section to come.
+* If you would like to write and contribute your own responder, please check out XXX
+* If you would like to sponsor us to develop a responder, please [Get in touch](https://github.com/snowplow/snowplow/wiki/Talk-to-us)!
