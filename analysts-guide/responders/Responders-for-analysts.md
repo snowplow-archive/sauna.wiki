@@ -19,5 +19,5 @@ The responders which ship with the latest version of Sauna are as follows:
 
 ## Missing responder? We can help!
 
-* If you would like to write and contribute your own responder, please check out XXX
+* If you would like to write and contribute your own responder, please check out our [[Guide for developers]]
 * If you would like to sponsor us to develop a responder, please [Get in touch](https://github.com/snowplow/snowplow/wiki/Talk-to-us)!
