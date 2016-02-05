@@ -14,8 +14,8 @@ Each responder has a single-page user guide on this wiki.
 
 The responders which ship with the latest version of Sauna are as follows:
 
-* [**SENDGRID RESPONDER**](SendGrid-Responder-user-guide)
 * [**OPTIMIZELY RESPONDER**](Optimizely-Responder-user-guide)
+* [**SENDGRID RESPONDER**](SendGrid-Responder-user-guide)
 
 ## Missing responder? We can help!
 
