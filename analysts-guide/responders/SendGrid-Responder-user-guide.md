@@ -1,6 +1,6 @@
 <a name="top" />
 
-[**HOME**](Home) > [**GUIDE FOR ANALYSTS**](Guide-for-analysts) > [**Responders**](Responders-for-analysts) > [**SendGrid responder user guide**](SendGrid-responder-user-guide)
+[**HOME**](Home) > [**GUIDE FOR ANALYSTS**](Guide-for-analysts) > [**Responders**](Responders-for-analysts) > [**SendGrid Responder user guide**](SendGrid-Responder-user-guide)
 
 _See also:_ [[SendGrid Responder setup guide]]
 

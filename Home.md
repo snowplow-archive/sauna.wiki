@@ -22,6 +22,12 @@ We welcome contributions to Sauna! For developers looking to hack on Sauna (poss
 
 * [**GUIDE FOR DEVELOPERS**](Guide-for-developers)
 
+# Common resources
+
+Tihs wiki has a set of pages which are useful regardless of what role you have:
+
+* [**COMMON PAGES**](Common-pages)
+
 # Questions or need help?
 
 Check out the Snowplow [Talk to us](https://github.com/snowplow/snowplow/wiki/Talk-to-us) page for different ways of getting in touch.

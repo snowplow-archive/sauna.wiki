@@ -12,5 +12,5 @@ Observers sit waiting for specific events to occur, and when they occur, it is t
 
 The available observers which you can configure are as follows:
 
-* [**LOCAL FILESYSTEM**](Local-Filesystem-Observer-setup-guide)
 * [**AMAZON S3**](Amazon-S3-Observer-setup-guide)
+* [**LOCAL FILESYSTEM**](Local-Filesystem-Observer-setup-guide)
