@@ -1,7 +1,4 @@
-[**HOME**](Home) > [**GUIDE FOR DEVOPS**](Guide-for-devops)
-
-[**SETTING UP SAUNA**](Setting up Sauna)  
-
+[**HOME**](Home) > [**GUIDE FOR DEVOPS**](Guide-for-devops) > [**SETTING UP SAUNA**](Setting up Sauna)  
 [OBSERVERS](Observers-setup)  
 [Amazon S3](Amazon-S3-Observer-setup-guide)  
 [Local Filesystem](Local-Filesystem-Observer-setup-guide)  
