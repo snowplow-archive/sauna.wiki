@@ -19,7 +19,8 @@ This observer monitors an [Amazon S3] [amazon-s3] bucket (and optionally sub-pat
 <a name="amazon-s3-setup" />
 ## Amazon S3 setup
 
-**TODO: Oleks to write.**
+You should create a bucket and add credentials to the config. Important thing: this observer listens to message queue, that receives events from buckets. So, you should [configure](http://docs.aws.amazon.com/AmazonS3/latest/dev/ways-to-add-notification-config-to-bucket.html) (no need for SNS) SQS to get messages from your S3 bucket.
+
 
 <a name="sauna-setup" />
 ## Sauna setup
