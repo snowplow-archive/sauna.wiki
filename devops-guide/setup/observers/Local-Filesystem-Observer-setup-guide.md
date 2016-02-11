@@ -27,7 +27,7 @@ This observer was released in Sauna **version 0.1.0**.
 Ensure:
 
 * The directory exists on the same machine as the Sauna server is running on
-* The directory is readable and writable (for tmp files) by Sauna
+* The directory is readable and writable (last one for tmp files) by Sauna
 
 <a name="sauna-setup" />
 ## Sauna setup
