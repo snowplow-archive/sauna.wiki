@@ -16,7 +16,7 @@
 
 This logger sends notifications about Sauna activity to a [HipChat](https://hipchat.com) room.
 
-**TODO: Oleks to add more information on what exactly is logged.**
+A message to HipChat logger is unstructured, i.e. it can contain any data. Just a string that will appear in your HipChat room.
 
 <a name="compatibility" />
 ## Compatibility
