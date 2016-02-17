@@ -23,13 +23,20 @@ Each of first three arguments points to a directory containing self-describing J
 1. `--observers` contains configurations for Sauna observers
 2. `--responders` contains configurations for Sauna responders
 3. `--loggers` contains configurations for Sauna's logging facilities
-4. `$port` on which port should Sauna node run. Note that for first node you should use `2551`, because it is defined as a [seed node](http://doc.akka.io/docs/akka/2.4.1/scala/cluster-usage.html#Joining_to_Seed_Nodes). You can also change default configuration to fit your needs.
+4. `port` on which port should Sauna node run. Note that for first node you should use `2551`, because it is defined as a [seed node](http://doc.akka.io/docs/akka/2.4.1/scala/cluster-usage.html#Joining_to_Seed_Nodes). You can also change default configuration to fit your needs.
 
 You can browse the setup guides for the available observers, responders and loggers here:
 
 * [**OBSERVERS SETUP GUIDE**](Observers-setup-guide)
 * [**RESPONDERS SETUP GUIDE**](Responders-setup-guide)
 * [**LOGGERS SETUP GUIDE**](Loggers-setup-guide)
+
+## Example
+In first terminal, type `java -jar sauna.jar --observers $conf/observers --responders $conf/responders --loggers $conf/loggers 2551`. 
+
+In second terminal, type `java -jar sauna.jar --observers $conf/observers --responders $conf/responders --loggers $conf/loggers 2552`. 
+
+Now Sauna will have two running nodes. As for default configuration and for this example, events from S3 observer will be processed on only one node, and events from Local observer will be processed on each node (e.g. duplicated, if both nodes are on same machine).
 
 ## Keeping Sauna running
 
