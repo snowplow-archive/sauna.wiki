@@ -8,7 +8,7 @@ You should have Java Runtime Environment 8 installed.
 
 ## Installing Sauna
 
-You can get `sauna.jar` from [releases] page or clone the repo and craft it yourself.
+You can get `sauna.jar` from [releases](todo) page or clone the repo and craft it yourself.
 
 ## Running Sauna
 
