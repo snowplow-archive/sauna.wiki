@@ -4,25 +4,26 @@
 
 ## Pre-requisites
 
-Section to come.
+You should have Java Runtime Environment 8 installed.
 
 ## Installing Sauna
 
-Section to come.
+You can get `sauna.jar` from [releases] page or clone the repo and craft it yourself.
 
 ## Running Sauna
 
 To start Sauna from the command-line, pass in three command-line arguments:
 
 ```bash
-$ ./sauna-0.1.0/sauna --observers $conf/observers --responders $conf/responders --loggers $conf/loggers
+$ java -jar sauna.jar --observers $conf/observers --responders $conf/responders --loggers $conf/loggers port
 ```
 
-Each of the three arguments points to a separate directory containing zero or more self-describing JSONs, where the filenames must end in `.json`:
+Each of first three arguments points to a directory containing self-describing JSONs, where the filenames must end in `.json`:
 
 1. `--observers` contains configurations for Sauna observers
 2. `--responders` contains configurations for Sauna responders
 3. `--loggers` contains configurations for Sauna's logging facilities
+4. `$port` on which port should Sauna node run. Note that for first node you should use `2551`, because it is defined as a [seed node](http://doc.akka.io/docs/akka/2.4.1/scala/cluster-usage.html#Joining_to_Seed_Nodes). You can also change default configuration to fit your needs.
 
 You can browse the setup guides for the available observers, responders and loggers here:
 
