@@ -23,11 +23,6 @@ This responder lets your users export data from your event warehouse and upload 
 
 This responder was released in Sauna **version 0.1.0**.
 
-<a name="sendgrid-setup" />
-## SendGrid setup
-
-Section to come.
-
 <a name="sauna-setup" />
 ## Sauna setup
 
@@ -37,6 +32,8 @@ Section to come.
 The SendGrid Responder must be configured using a self-describing JSON which validates against this JSON Schema:
 
 [iglu:com.snowplowanalytics.sauna.responders/sendgrid_config/jsonschema/1-0-0](https://xxx)
+
+You can get `token` from your Sendgrid account.
 
 <a name="sauna-setup-example" />
 ### Example
