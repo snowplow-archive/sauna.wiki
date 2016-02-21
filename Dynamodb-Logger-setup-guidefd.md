@@ -38,7 +38,7 @@ The Dynamodb Logger must be configured using a self-describing JSON which valida
 
 [iglu:com.snowplowanalytics.sauna.loggers/hipchat_config/jsonschema/1-0-0](https://xxx)
 
-You will need a field `dynamodbTableName` in configuration. Note that it will take AWS credentials from ObserversConfig, so that data should be valid too.
+You will need a field `dynamodbTableName` in configuration. Note that DynamodbLogger will take AWS credentials from ObserversConfig, so that data should be valid too.
 
 <a name="sauna-setup-example" />
 ### Example
