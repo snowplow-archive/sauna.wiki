@@ -56,7 +56,7 @@ and that file contained the following self-describing JSON:
     "schema": "iglu:com.snowplowanalytics.sauna.observers/local_filesystem_config/jsonschema/1-0-0",
 
     "data": {
-        "enabled": true,
+        "recipientsEnabled": true,
         "vendor": "com.snowplowanalytics",
         "name": "SendGrid Responder configuration",
         "parameters": {
