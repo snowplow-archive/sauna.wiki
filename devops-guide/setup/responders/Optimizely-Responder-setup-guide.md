@@ -23,11 +23,6 @@ This responder lets you export user-level data from your event warehouse and upl
 
 This responder was released in Sauna **version 0.1.0**.
 
-<a name="sendgrid-setup" />
-## SendGrid setup
-
-Section to come.
-
 <a name="sauna-setup" />
 ## Sauna setup
 
