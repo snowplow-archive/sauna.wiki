@@ -41,7 +41,7 @@ We could enable this logger by running:
 
 where the directory `$conf/observers` contained a file:
 
-    $conf/observers/amazon_s3_config.json
+    $conf/observers/aws_config.json
 
 and that file contained the following self-describing JSON:
 
@@ -56,7 +56,11 @@ and that file contained the following self-describing JSON:
         "vendor": "com.snowplowanalytics",
         "name": "Amazon S3 Observer configuration",
         "parameters": {
-            "path": OLEKS TO ADD
+            "awsRegion": "us-west-2",
+            "awsAccessKeyId": "...",
+            "awsSecretAccessKey": "...",
+            "dynamodbTableName": "...",
+            "sqsName": "..."
         }
     }
 }
