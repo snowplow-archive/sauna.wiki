@@ -45,8 +45,6 @@ where the directory `$conf/observers` contained a file:
 
 and that file contained the following self-describing JSON:
 
-**TODO: Oleks to fill in below.**
-
 ```json
 {
     "schema": "iglu:com.snowplowanalytics.sauna.observers/amazon_s3_config/jsonschema/1-0-0",
