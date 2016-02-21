@@ -41,7 +41,7 @@ We could enable this logger by running:
 
 where the directory `$conf/observers` contained a file:
 
-    $conf/observers/aws_config.json
+    $conf/observers/aws_s3_observer_config.json
 
 and that file contained the following self-describing JSON:
 
