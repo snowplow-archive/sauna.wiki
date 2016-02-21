@@ -53,9 +53,10 @@ and that file contained the following self-describing JSON:
     "schema": "iglu:com.snowplowanalytics.sauna.observers/optimizely_config/jsonschema/1-0-0",
 
     "data": {
-        "enabled": true,
         "vendor": "com.snowplowanalytics",
         "name": "Optimizely Responder configuration",
+        "targetingListEnabled": true,
+        "dynamicClientProfilesEnabled": true,
         "parameters": {
             "token": "47ab5c23f3ae29",
             "awsRegion": "us-east-1"
