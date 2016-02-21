@@ -57,7 +57,6 @@ and that file contained the following self-describing JSON:
             "awsRegion": "us-west-2",
             "awsAccessKeyId": "...",
             "awsSecretAccessKey": "...",
-            "dynamodbTableName": "...",
             "sqsName": "..."
         }
     }
