@@ -26,7 +26,7 @@ This logger was released in Sauna **version 0.1.0**.
 <a name="hipchat-setup" />
 ## HipChat setup
 
-Section to come.
+You should create a HipChat room and get it's id and token. Details can be found in HipChat [documentation](https://www.hipchat.com/docs/apiv2).
 
 <a name="sauna-setup" />
 ## Sauna setup
