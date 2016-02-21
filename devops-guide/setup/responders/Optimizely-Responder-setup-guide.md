@@ -33,7 +33,8 @@ The Optimizely Responder must be configured using a self-describing JSON which v
 
 [iglu:com.snowplowanalytics.sauna.responders/optimizely_config/jsonschema/1-0-0](https://xxx)
 
-Note that currently the `awsRegion`, used for importing data into Optimizely, **must** be set to `us-east-1`.
+Note that currently the `awsRegion`, used for importing data into Optimizely, **must** be set to `us-east-1`. 
+You can get `token` from your Optimizely account.
 
 <a name="sauna-setup-example" />
 ### Example
