@@ -60,8 +60,8 @@ and that file contained the following self-describing JSON:
         "vendor": "com.snowplowanalytics",
         "name": "HipChat Logger configuration",
         "parameters": {
-            "token": "GFHewcn434hd",
-            "roomId": "5647392"
+            "token": "...",
+            "roomId": "..."
         }
     }
 }
