@@ -59,7 +59,7 @@ and that file contained the following self-describing JSON:
     "data": {
         "enabled": true,
         "vendor": "com.snowplowanalytics",
-        "name": "Local Filesystem Observer configuration",
+        "name": "local_filesystem_observer",
         "parameters": {
             "saunaRoot": "/opt/sauna"
         }
