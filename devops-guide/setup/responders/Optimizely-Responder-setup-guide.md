@@ -55,7 +55,7 @@ and that file contained the following self-describing JSON:
 
     "data": {
         "vendor": "com.snowplowanalytics",
-        "name": "Optimizely Responder configuration",
+        "name": "optimizely_config",
         "targetingListEnabled": true,
         "dynamicClientProfilesEnabled": true,
         "parameters": {
