@@ -55,7 +55,7 @@ and that file contained the following self-describing JSON:
     "data": {
         "recipientsEnabled": true,
         "vendor": "com.snowplowanalytics",
-        "name": "SendGrid Responder configuration",
+        "name": "sendgrid_responder",
         "parameters": {
             "token": "47ab5c23f3ae29"
         }
