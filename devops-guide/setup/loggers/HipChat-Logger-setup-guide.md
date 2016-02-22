@@ -58,7 +58,7 @@ and that file contained the following self-describing JSON:
     "data": {
         "enabled": true,
         "vendor": "com.snowplowanalytics",
-        "name": "HipChat Logger configuration",
+        "name": "hipchat_logger",
         "parameters": {
             "token": "...",
             "roomId": "..."
