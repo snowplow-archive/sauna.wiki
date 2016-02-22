@@ -52,7 +52,7 @@ and that file contained the following self-describing JSON:
     "data": {
         "enabled": true,
         "vendor": "com.snowplowanalytics",
-        "name": "Amazon S3 Observer configuration",
+        "name": "amazon_s3_observer",
         "parameters": {
             "awsRegion": "us-west-2",
             "awsAccessKeyId": "...",
