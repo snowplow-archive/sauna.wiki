@@ -53,10 +53,10 @@ and that file contained the following self-describing JSON:
     "schema": "iglu:com.snowplowanalytics.sauna.responders/sendgrid_responder/jsonschema/1-0-0",
 
     "data": {
-        "recipientsEnabled": true,
         "vendor": "com.snowplowanalytics",
         "name": "sendgrid_responder",
         "parameters": {
+            "recipientsEnabled": true,
             "token": "47ab5c23f3ae29"
         }
     }
