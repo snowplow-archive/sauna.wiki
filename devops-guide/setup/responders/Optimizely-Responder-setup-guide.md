@@ -56,9 +56,9 @@ and that file contained the following self-describing JSON:
     "data": {
         "vendor": "com.snowplowanalytics",
         "name": "optimizely_config",
-        "targetingListEnabled": true,
-        "dynamicClientProfilesEnabled": true,
         "parameters": {
+            "targetingListEnabled": true,
+            "dynamicClientProfilesEnabled": true,
             "token": "47ab5c23f3ae29",
             "awsRegion": "us-east-1"
         }
