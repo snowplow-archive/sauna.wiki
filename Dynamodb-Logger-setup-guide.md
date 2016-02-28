@@ -60,9 +60,12 @@ and that file contained the following self-describing JSON:
     "data": {
         "enabled": true,
         "vendor": "com.snowplowanalytics",
-        "name": "Dynamodb Logger configuration",
+        "name": "dynamodb_logger",
         "parameters": {
-            "dynamodbTableName": "..."
+            "dynamodbTableName": "...",
+            "dynamodbAwsRegion": "...",
+            "dynamodbAwsAccessKeyId": "...",
+            "dynamodbAwsSecretAccessKey": "..."
         }
     }
 }
