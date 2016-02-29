@@ -56,7 +56,8 @@ and that file contained the following self-describing JSON:
     "data": {
         "enabled": true,
         "vendor": "com.snowplowanalytics",
-        "name": "stdout_logger"
+        "name": "stdout_logger",
+        "parameters": {}
     }
 }
 ```
