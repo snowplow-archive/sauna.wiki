@@ -32,9 +32,14 @@ You can browse the setup guides for the available observers, responders and logg
 * [**LOGGERS SETUP GUIDE**](Loggers-setup-guide)
 
 ## Example
+
+## Running Sauna on a single instance
 In first terminal, type `java -jar sauna.jar --observers $conf/observers --responders $conf/responders --loggers $conf/loggers 2551`. 
 
-In second terminal, type `java -jar sauna.jar --observers $conf/observers --responders $conf/responders --loggers $conf/loggers 2552`. 
+Here `2551` is port for [seed nodes](http://doc.akka.io/docs/akka/snapshot/scala/cluster-usage.html#Joining_to_Seed_Nodes), defined in `application.conf`.
+
+Running Sauna in distributed fashion
+In second terminal, type `java -jar sauna.jar --observers $conf/observers --responders $conf/responders --loggers $conf/loggers 2552` (here `2552` is random port). If you want to run from another machine, you might want to change `hostname` value in `application.conf` (default is `127.0.0.1`).
 
 Now Sauna will have two running nodes. As for default configuration and for this example, events from S3 observer will be processed on only one node, and events from Local observer will be processed on each node (e.g. duplicated, if both nodes are on same machine).
 
