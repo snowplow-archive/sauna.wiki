@@ -18,5 +18,8 @@ The available loggers which you can configure are as follows:
 
 * [**HIPCHAT LOGGER**](HipChat-Logger-setup-guide)
 * [**DYNAMODB LOGGER**](Dynamodb-Logger-setup-guide)
+* [**STDOUT LOGGER**](Stdout-Logger-setup-guide)
 
-If no logger will be picked, Sauna will use StdoutLogger, that simply writes output to console.
+One can configure which logger to use, changing `enabled` field in appropriate config.
+
+If no logger will be picked, messages will be ignored.
