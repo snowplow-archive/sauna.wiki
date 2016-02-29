@@ -12,7 +12,7 @@ For this reason, it is important to configure one or more **loggers** to provide
 * Has a Sauna responder performed an action?
 * If so, was the action successful or a failure?
 
-Message can be structured or unstructured. Logger can handle structured (Dynamodb) messages , unstructured (HipChat) or both at the same time (Stdout).
+Message can be structured or unstructured. Logger can handle structured (Dynamodb) messages , unstructured (HipChat) or both at the same time (Stdout). If several loggers for one type are enabled, more specialized wins.
 
 ## All loggers
 
