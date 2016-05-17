@@ -6,7 +6,8 @@
 
 [RESPONDERS](Responders-setup)  
 [Optimizely](Optimizely-Responder-setup-guide)  
-[SendGrid](SendGrid-Responder-setup-guide)  
+[SendGrid](SendGrid-Responder-setup-guide)
+[Urban Airship](Urban-Airship-setup-guide)  
 
 [LOGGERS](Loggers-setup-guide)  
 [HipChat](HipChat-Logger-setup-guide)  
