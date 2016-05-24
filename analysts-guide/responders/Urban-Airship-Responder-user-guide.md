@@ -24,7 +24,7 @@ Currently this responder supports one actions:
 <a name="2-1-overview" />
 #### 2.1.1 Overview
 
-This responder path lets you export user-level data from your event warehouse and upload these to Urban Airship as one or more [static lists] [static-list-api] for push notifications.
+This responder path lets you export device-level data from your event warehouse and upload these to Urban Airship as one or more [static lists] [static-list-api] for push notifications.
 
 Urban Airship supports lists which identify devices for messaging based on:
 
