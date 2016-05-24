@@ -1,12 +1,12 @@
 <a name="top" />
 
-[**HOME**](Home) > [**GUIDE FOR DEVOPS**](Guide-for-devops) > [**SETTING UP SAUNA**](Setting-up-Sauna) > [**LOGGERS**](Loggers-setup-guide) > [**Dynamodb Logger setup guide**](Dynamodb-Logger-setup-guide)
+[**HOME**](Home) > [**GUIDE FOR DEVOPS**](Guide-for-devops) > [**SETTING UP SAUNA**](Setting-up-Sauna) > [**LOGGERS**](Loggers-setup-guide) > [**DynamoDB Logger setup guide**](DynamoDB-Logger-setup-guide)
 
 ## Contents
 
 - 1. [Overview](#overview)
 - 2. [Compatibility](#compatibility)
-- 3. [Dynamodb setup](#dynamodb-setup)
+- 3. [DynamoDB setup](#dynamodb-setup)
 - 4. [Sauna setup](#sauna-setup)
   - 4.1 [JSON Schema](#sauna-setup-json-schema)
   - 4.2 [Example](#sauna-setup-example)
@@ -14,9 +14,9 @@
 <a name="overview" />
 ## Overview
 
-This logger sends manifestations about Sauna activity to a [Dynamodb](http://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html) table.
+This logger sends manifestations about Sauna activity to a [DynamoDB](http://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html) table.
 
-A message to Dynamodb logger is structured, i.e. it can contain data with predefined scheme only. For the moment, it has following fields: `uid`, `name`, `status`, `description` and `lastModified`.
+A message to DynamoDB logger is structured, i.e. it can contain data with predefined scheme only. For the moment, it has following fields: `uid`, `name`, `status`, `description` and `lastModified`.
 
 <a name="compatibility" />
 ## Compatibility
@@ -24,7 +24,7 @@ A message to Dynamodb logger is structured, i.e. it can contain data with predef
 This logger was released in Sauna **version 0.1.0**.
 
 <a name="dynamodb-setup" />
-## Dynamodb setup
+## DynamoDB setup
 
 You should create a database as described in Amazon documentation.
 
@@ -34,11 +34,11 @@ You should create a database as described in Amazon documentation.
 <a name="sauna-setup-json-schema" />
 ### JSON Schema
 
-The Dynamodb Logger must be configured using a self-describing JSON which validates against this JSON Schema:
+The DynamoDB Logger must be configured using a self-describing JSON which validates against this JSON Schema:
 
 [iglu:com.snowplowanalytics.sauna.loggers/hipchat_config/jsonschema/1-0-0](https://xxx)
 
-You will need a field `dynamodbTableName` in configuration. Note that DynamodbLogger will take AWS credentials from ObserversConfig, so that data should be valid too.
+You will need a field `dynamodbTableName` in configuration. Note that DynamoDBLogger will take AWS credentials from ObserversConfig, so that data should be valid too.
 
 <a name="sauna-setup-example" />
 ### Example

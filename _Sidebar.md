@@ -5,7 +5,7 @@
 
 [**GUIDE FOR DEVOPS**](Guide-for-devops)  
 [Observers](Observers-for-devops)  
-[Respnders](Responders-for-deveops)  
+[Responders](Responders-for-deveops)  
 [Loggers](Loggers-for-devops)  
 
 [**GUIDE FOR DEVELOPERS**](Guide-for-developers)  
