@@ -64,7 +64,7 @@ Notes on this:
 * `com.urbanairship/static_lists` specifies our responder action
 * This is `v1`, version 1, of this responder path
 * Currently `tsv` (for tab-separated values) is the only supported input format
-* Currently your files must all the fields required by the [static lists API] [static-lists-api], hence the `tsv:*`
+* Currently your files must all the fields required by the [static lists API] [static-list-api], hence the `tsv:*`
 * You can add as many sub-folders as required to prevent clashes with other Sauna users in your organization
 
 <a name="2-1-file-input-format" />
@@ -240,3 +240,5 @@ Note that although this `PUT` is to a list called `List_1`, this is a distinct l
 [urban-airship]: http://urbanairship.com/
 [static-list-api]: http://docs.urbanairship.com/api/ua.html#static-lists
 [static-list-tutorial]: http://docs.urbanairship.com/topic-guides/static-lists-api.html
+
+[unload]: http://docs.aws.amazon.com/redshift/latest/dg/r_UNLOAD.html
