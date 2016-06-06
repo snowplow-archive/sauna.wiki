@@ -198,7 +198,7 @@ UNLOAD ('select email_address, birthday, middle_name, favorite_number, when_prom
   PARALLEL OFF;
 ```
 
-Again, this will export 3 customer profiles in a TSV to Amazon S3, where Sauna is waiting to detect this file landing and upload to Optimizely. Some notes:
+Again, this will export 3 customer profiles in a TSV to Amazon S3, where Sauna is waiting to detect this file landing and upload to Sendgrid. Some notes:
 
 * The order of our fields in `UNLOAD ('select` must match the order given in the `tsv:...` file landing path 
 * Although we have the `city` column defined in our `email_recipients` table, we choose not to upload it to SendGrid
