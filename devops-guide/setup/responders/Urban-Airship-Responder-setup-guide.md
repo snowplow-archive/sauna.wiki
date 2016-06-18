@@ -56,9 +56,13 @@ and that file contained the following self-describing JSON:
         "vendor": "com.snowplowanalytics",
         "name": "urban_airship_responder",
         "parameters": {
-            "masterSecret": "xxx"
-        }
-    }
+                    credentials:{
+                              "<appKey1>": "<masterSecret1>"
+                              "<appKey2>": "<masterSecret2>"
+                                ..............
+                                }
+                       }
+            }
 }
 ```
 
