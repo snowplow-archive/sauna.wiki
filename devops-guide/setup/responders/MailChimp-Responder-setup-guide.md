@@ -33,7 +33,7 @@ The MailChimp Responder must be configured using a self-describing JSON which va
 
 [iglu:com.snowplowanalytics.sauna.responders/mailchimp_config/jsonschema/1-0-0](https://xxx)
 
-You can get `apiKey` from your Sendgrid account.
+You can get `apiKey` from your MailChimp account.
 
 <a name="sauna-setup-example" />
 ### Example
