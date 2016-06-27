@@ -115,7 +115,7 @@ Because Batch Operations Requests are asynchronous, Sauna will poll the `/batche
 <a name="2-1-failures" />
 ##### 2.1.4.3 Handling failed operations
 
-MailChimp's response to each Batch Operations Request reports on a count of failures in the batch. **Manoj is it possible to identify which individual operations failed?**
+MailChimp's response to each Batch Operations Request reports on a count of failures in the batch and log the failed operations.
 
 <a name="2-1-troubleshooting" />
 #### 2.1.5 Troubleshooting
