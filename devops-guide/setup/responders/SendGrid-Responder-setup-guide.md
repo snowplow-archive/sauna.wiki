@@ -50,7 +50,7 @@ and that file contained the following self-describing JSON:
 
 ```json
 {
-    "schema": "iglu:com.snowplowanalytics.sauna.responders/sendgrid_responder/jsonschema/1-0-0",
+    "schema": "iglu:com.snowplowanalytics.sauna.responders/sendgrid_config/jsonschema/1-0-0",
 
     "data": {
         "vendor": "com.snowplowanalytics",
