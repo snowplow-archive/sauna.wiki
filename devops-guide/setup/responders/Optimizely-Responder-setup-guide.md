@@ -51,11 +51,11 @@ and that file contained the following self-describing JSON:
 
 ```json
 {
-    "schema": "iglu:com.snowplowanalytics.sauna.observers/optimizely_config/jsonschema/1-0-0",
+    "schema": "iglu:com.snowplowanalytics.sauna.responders/optimizely_config/jsonschema/1-0-0",
 
     "data": {
         "vendor": "com.snowplowanalytics",
-        "name": "optimizely_config",
+        "name": "optimizely_responder",
         "parameters": {
             "targetingListEnabled": true,
             "dynamicClientProfilesEnabled": true,
