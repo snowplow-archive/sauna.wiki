@@ -25,7 +25,7 @@ Here's an example of such Policy that can list/put/delete S3 objects and send re
                 "s3:PutBucketNotification"
             ],
             "Resource": [
-                "arn:aws:s3:::sauna-integration-test/*"
+                "arn:aws:s3:::sauna-integration-test-bucket/*"
             ]
         },
         {
@@ -35,7 +35,7 @@ Here's an example of such Policy that can list/put/delete S3 objects and send re
                 "s3:ListBucket"
             ],
             "Resource": [
-                "arn:aws:s3:::sauna-integration-test"
+                "arn:aws:s3:::sauna-integration-test-bucket"
             ]
         },
         {
