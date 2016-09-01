@@ -77,7 +77,7 @@ Notes on this:
 * `com.optimizely/targeting_lists` specifies our responder action
 * This is `v1`, version 1, of this responder path
 * Currently `tsv` (for tab-separated values) is the only supported input format
-* Currently your files must all the fields required by the [Targeting List API] [optimizely-targeting-lists-api], hence the `tsv:*`
+* Currently your files must have all the fields required by the [Targeting List API] [optimizely-targeting-lists-api], hence the `tsv:*`
 * You can add as many sub-folders as required to prevent clashes with other Sauna users in your organization
 
 <a name="2-1-file-input-format" />
