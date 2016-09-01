@@ -9,5 +9,6 @@
 [Loggers](Loggers-for-devops)  
 
 [**GUIDE FOR DEVELOPERS**](Guide-for-developers)  
+[Integration testing](Integration-testing)  
 
 [**COMMON**](Common)  
