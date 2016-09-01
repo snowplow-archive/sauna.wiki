@@ -63,4 +63,4 @@ Here's an example of such Policy that can list/put/delete S3 objects and send re
 }
 ```
 
-You will need to replace `012345678912` with your AWS Account ID and `sauna-integration-test-queue` and `sauna-integration-test` with SQS Queue and S3 Bucket respectively.
+You will need to replace `012345678912` with your AWS Account ID and `sauna-integration-test-queue` and `sauna-integration-test-bucket` with SQS Queue and S3 Bucket respectively.
