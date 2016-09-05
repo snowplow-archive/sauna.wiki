@@ -59,7 +59,7 @@ Create file `snowplow-sauna-test-notification.json` with following content:
 And run following command to apply above configuration: 
 
 ```bash
-# aws s3api put-bucket-notification-configuration --bucket sauna-integration-test-bucket-2 --notification-configuration file://snowplow-sauna-test-notification.json
+$ aws s3api put-bucket-notification-configuration --bucket sauna-integration-test-bucket-2 --notification-configuration file://snowplow-sauna-test-notification.json
 ```
 
 ## Policy
