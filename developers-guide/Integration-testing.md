@@ -14,7 +14,17 @@ Before creating IAM policy, you need to create S3 bucket coupled with SQS queue 
 $ aws s3api create-bucket --bucket sauna-integration-test-bucket
 ```
 
-`snowplow-sauna-test-policy.json`:
+Please, note that AWS resource names are global, so you probably will need to replace `sauna-integration-test-bucket` and `sauna-integration-test-queue` with your actual bucket and queue names.
+
+Next step is to create SQS queue with a policy allowing S3 to push notifications into queue:
+
+Create a SQS queue (replace queue name with your's):
+
+```bash
+$ aws sqs create-queue --queue-name sauna-integration-test-queue
+```
+
+Next, create file `snowplow-sauna-test-policy.json` with following content (notice that you need to replace `012345678912` with your 12-digit AWS Account Id and S3 bucket and SQS queue names):
 
 ```json
 {
@@ -22,11 +32,15 @@ $ aws s3api create-bucket --bucket sauna-integration-test-bucket
 }
 ```
 
+And run following command to apply above policy: 
+
 ```bash
-$ aws sqs set-queue-attributes --queue-url https://queue.amazonaws.com/719197435995/sauna-integration-test-queue-2 --attributes file://snowplow-sauna-test-policy.json
+$ aws sqs set-queue-attributes --queue-url https://queue.amazonaws.com/012345678912/sauna-integration-test-queue --attributes file://snowplow-sauna-test-policy.json
 ```
 
-`snowplow-sauna-test-notification.json`:
+Last step in preparation is to make S3 push notifications to out queue.
+
+Create file `snowplow-sauna-test-notification.json` with following content:
 
 ```json
 {
@@ -42,8 +56,15 @@ $ aws sqs set-queue-attributes --queue-url https://queue.amazonaws.com/719197435
 }
 ```
 
+And run following command to apply above configuration: 
 
-Here's an example of such Policy that can list/put/delete S3 objects and send receive notifications to AWS SQS.
+```bash
+# aws s3api put-bucket-notification-configuration --bucket sauna-integration-test-bucket-2 --notification-configuration file://snowplow-sauna-test-notification.json
+```
+
+## Policy
+
+And here's an example of an actual Policy that can list/put/delete S3 objects and send receive notifications to AWS SQS.
 
 ```json
 {
@@ -98,4 +119,4 @@ Here's an example of such Policy that can list/put/delete S3 objects and send re
 }
 ```
 
-You will need to replace `012345678912` with your AWS Account ID and `sauna-integration-test-queue` and `sauna-integration-test-bucket` with SQS Queue and S3 Bucket respectively.
+Also don't forget to replace `012345678912` with your AWS Account ID and `sauna-integration-test-queue` and `sauna-integration-test-bucket` with SQS Queue and S3 Bucket respectively.
