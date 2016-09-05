@@ -28,7 +28,7 @@ Next, create file `snowplow-sauna-test-policy.json` with following content (noti
 
 ```json
 {
-    "Policy": "{\"Version\":\"2008-10-17\",\"Id\":\"snowplowanalytics-sauna-test-policy\",\"Statement\":[{\"Sid\":\"snowplowanalytics-sauna-queue-sid\",\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"*\"},\"Action\":\"SQS:SendMessage\",\"Resource\":\"arn:aws:sqs:us-east-1:012345678912:sauna-integration-test-queue-2\",\"Condition\":{\"ArnLike\":{\"aws:SourceArn\":\"arn:aws:s3:*:*:sauna-integration-test-bucket\"}}}]}"
+    "Policy": "{\"Version\":\"2008-10-17\",\"Id\":\"snowplowanalytics-sauna-test-policy\",\"Statement\":[{\"Sid\":\"snowplowanalytics-sauna-queue-sid\",\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"*\"},\"Action\":\"SQS:SendMessage\",\"Resource\":\"arn:aws:sqs:us-east-1:012345678912:sauna-integration-test-queue\",\"Condition\":{\"ArnLike\":{\"aws:SourceArn\":\"arn:aws:s3:*:*:sauna-integration-test-bucket\"}}}]}"
 }
 ```
 
@@ -59,7 +59,7 @@ Create file `snowplow-sauna-test-notification.json` with following content:
 And run following command to apply above configuration: 
 
 ```bash
-$ aws s3api put-bucket-notification-configuration --bucket sauna-integration-test-bucket-2 --notification-configuration file://snowplow-sauna-test-notification.json
+$ aws s3api put-bucket-notification-configuration --bucket sauna-integration-test-bucket --notification-configuration file://snowplow-sauna-test-notification.json
 ```
 
 ## Policy
