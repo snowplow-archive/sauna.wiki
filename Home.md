@@ -26,7 +26,7 @@ We welcome contributions to Sauna! For developers looking to hack on Sauna (poss
 
 Tihs wiki has a set of pages which are useful regardless of what role you have:
 
-* [**COMMON PAGES**](Common-pages)
+* [**COMMON PAGES**](Common)
 
 # Questions or need help?
 
