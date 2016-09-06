@@ -4,9 +4,9 @@
 [Responders](Responders-for-analysts)
 
 [**GUIDE FOR DEVOPS**](Guide-for-devops)  
-[Observers](Observers-for-devops)  
-[Responders](Responders-for-deveops)  
-[Loggers](Loggers-for-devops)  
+[Observers](Observers-setup-guide)  
+[Responders](Responders-setup-guide)  
+[Loggers](Loggers-setup-guide)  
 
 [**GUIDE FOR DEVELOPERS**](Guide-for-developers)  
 [Integration testing](Integration-testing)  
