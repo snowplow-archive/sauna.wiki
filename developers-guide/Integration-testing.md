@@ -1,6 +1,30 @@
 <a name="top" />
 
-[**HOME**](Home) > [**GUIDE FOR DEVELOPERS**](Guide-for-developers)  > [**Integration-testing**](Integration-testing)
+[**HOME**](Home) > [**GUIDE FOR DEVELOPERS**](Guide-for-developers) > [**Integration-testing**](Integration-testing)
+
+## Initial configuration
+
+Sauna integration tests depend on several settings that developer needs to provide. Some of them are required and some of them have Snowplow defaults, but can be overridden using environment variables. Here are these settings:
+
+### Amazon
+
+* `AWS_ACCESS_KEY_ID` - required
+* `AWS_SECRET_ACCESS_KEY` - required
+* `AWS_BUCKET_NAME` - defaults to "sauna-integration-test-bucket-staging"
+* `AWS_QUEUE_NAME` - defaults to "sauna-integration-test-queue-staging"
+* `AWS_REGION` - defaults to "us-east-1"
+
+### Optimizely
+
+* `OPTIMIZELY_TOKEN` - required
+* `OPTIMIZELY_IMPORT_REGION` - defaults to "us-east-1"
+* `OPTIMIZELY_PROJECT_ID` - defaults to "4034532101"
+* `OPTIMIZELY_SERVICE_ID` - defaults to "4034482827"
+* `OPTIMIZELY_DATASOURCE_ID` - defaults to "7082200340"
+
+### Sendgird
+
+* `SENDGRID_API_KEY_ID` - required
 
 ## AWS
 
