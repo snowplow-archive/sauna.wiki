@@ -24,7 +24,7 @@ Sauna is configured using self-describing Avro entities.
 
 Sauna starts with root ["supvervisor"][supervisor] actor, called `Mediator`
 This is the most stateful actor, mediating other entities and routing messages between them.
-It stores a state with information about which events were sent to which entities to maintain a consistency and warn user if some events are lost (instead of just [awaiting] [akka-ask] for responder from responder pattern, which can take extremely long time).
+It stores a state with information about which events were sent to which entities to maintain a consistency and warn user if some events are lost (instead of just [awaiting][akka-ask] for response from responder, which can take extremely long time).
 
 Unlike other actors, which can be crashed and immediately recovered - crash of `Mediator` should be equal to crash of whole application.
 This also means `Mediator` is essentially a singleton. So far Sauna can be run only on a single machine, but in future it will be a cluster, handled by similar mediator.
