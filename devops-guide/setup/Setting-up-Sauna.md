@@ -81,3 +81,4 @@ Sauna will fail to start if:
 [download]: http://dl.bintray.com/snowplow/snowplow-generic/sauna_0.1.0.zip
 [avro-json]: https://avro.apache.org/docs/1.8.1/spec.html#Encodings
 [self-describing]: https://github.com/snowplow/iglu/wiki/Self-describing-JSONs
+[iglu-central]: https://github.com/snowplow/iglu-central/tree/master/schemas
