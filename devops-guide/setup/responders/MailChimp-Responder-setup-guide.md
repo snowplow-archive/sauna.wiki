@@ -2,6 +2,10 @@
 
 [**HOME**](Home) > [**GUIDE FOR DEVOPS**](Guide-for-devops) > [**SETTING UP SAUNA**](Setting-up-Sauna) > [**RESPONDERS**](Responders-setup-guide) > [**MailChimp Responder setup guide**](MailChimp-Responder-setup-guide)
 
+**This responder has not yet been implemented.** 
+If you are interested in contributing this or sponsoring us to build this, please get in touch. 
+
+
 _See also:_ [[MailChimp Responder user guide]]
 
 ## Contents

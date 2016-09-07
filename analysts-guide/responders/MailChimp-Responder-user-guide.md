@@ -2,6 +2,9 @@
 
 [**HOME**](Home) > [**GUIDE FOR ANALYSTS**](Guide-for-analysts) > [**Responders**](Responders-for-analysts) > [**MailChimp Responder user guide**](MailChimp-Responder-user-guide)
 
+**This responder has not yet been implemented.** 
+If you are interested in contributing this or sponsoring us to build this, please get in touch. 
+
 _See also:_ [[MailChimp Responder setup guide]]
 
 ## Contents
