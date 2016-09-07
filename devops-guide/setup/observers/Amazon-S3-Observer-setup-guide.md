@@ -5,10 +5,9 @@
 ## Contents
 
 - 1. [Overview](#overview)
-- 2. [Compatibility](#compatibility)
 - 3. [Amazon S3 setup](#amazon-s3-setup)
 - 4. [Sauna setup](#sauna-setup)
-  - 4.1 [JSON Schema](#sauna-setup-json-schema)
+  - 4.1 [Avro Schema](#sauna-setup-avro-schema)
   - 4.2 [Example](#sauna-setup-example)
 
 <a name="overview" />
@@ -26,10 +25,10 @@ You can find more straightforward instructions to set up notifications in our [[
 <a name="sauna-setup" />
 ## Sauna setup
 
-<a name="sauna-setup-json-schema" />
-### JSON Schema
+<a name="sauna-setup-avro-schema" />
+### Avro Schema
 
-The Amazon S3 Observer must be configured using a self-describing JSON which validates against this JSON Schema:
+The Amazon S3 Observer must be configured using a self-describing Avro which validates against this Schema:
 
 [iglu:com.snowplowanalytics.sauna.observers/AmazonS3Config/avro/1-0-0][schema]
 
@@ -58,5 +57,4 @@ We can enable this observer by placing following Avro configurations to the conf
 Filename can be anything, but must contain `.avro` (or `.json`) extension.
 
 [amazon-s3]: http://docs.aws.amazon.com/AmazonS3/latest/dev/Welcome.html
-
 [schema]: https://github.com/snowplow/iglu-central/blob/master/schemas/com.snowplowanalytics.sauna.observers/AmazonS3Config/avro/1-0-0
