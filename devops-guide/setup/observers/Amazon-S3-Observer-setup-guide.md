@@ -5,6 +5,7 @@
 ## Contents
 
 - 1. [Overview](#overview)
+- 2. [Compatibility](#compatibility)
 - 3. [Amazon S3 setup](#amazon-s3-setup)
 - 4. [Sauna setup](#sauna-setup)
   - 4.1 [Avro Schema](#sauna-setup-avro-schema)
@@ -14,6 +15,11 @@
 ## Overview
 
 This observer monitors an [Amazon S3] [amazon-s3] bucket (and optionally sub-path within that bucket) for files landing; the arrival of files in the given path will trigger a responder action.
+
+<a name="compatibility" />
+## Compatibility
+
+This observer was released in Sauna **version 0.1.0**.
 
 <a name="amazon-s3-setup" />
 ## Amazon S3 setup
