@@ -43,7 +43,7 @@ We can enable this observer by placing following Avro configurations to the conf
 
     "data": {
         "enabled": true,
-        "id": "com.acme/MyBucketObserver"
+        "id": "com.acme.MyBucketObserver",
         "parameters": {
             "awsRegion": "us-west-2",
             "awsAccessKeyId": "...",
