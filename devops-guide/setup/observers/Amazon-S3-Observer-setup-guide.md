@@ -60,6 +60,7 @@ We can enable this observer by placing following Avro configurations to the conf
 }
 ```
 
+`id` must be unique among all configuration files.
 Filename can be anything, but must contain `.avro` (or `.json`) extension.
 
 [amazon-s3]: http://docs.aws.amazon.com/AmazonS3/latest/dev/Welcome.html

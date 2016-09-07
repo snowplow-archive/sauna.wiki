@@ -8,7 +8,7 @@
 - 2. [Compatibility](#compatibility)
 - 3. [Local filesystem setup](#local-filesystem-setup)
 - 4. [Sauna setup](#sauna-setup)
-  - 4.1 [JSON Schema](#sauna-setup-json-schema)
+  - 4.1 [Avro Schema](#sauna-setup-avro-schema)
   - 4.2 [Example](#sauna-setup-example)
 
 <a name="overview" />
@@ -27,42 +27,38 @@ This observer was released in Sauna **version 0.1.0**.
 Ensure:
 
 * The directory exists on the same machine as the Sauna server is running on
-* The directory is readable and writable (last one for tmp files) by Sauna
+* The directory is readable and writable (Sauna will delete file after it processed) by Sauna
 
 <a name="sauna-setup" />
 ## Sauna setup
 
-<a name="sauna-setup-json-schema" />
-### JSON Schema
+<a name="sauna-setup-avro-schema" />
+### Avro Schema
 
-The Local Filesystem Observer must be configured using a self-describing JSON which validates against this JSON Schema:
+The Local Filesystem Observer must be configured using a self-describing Avro which validates against this Schema:
 
-[iglu:com.snowplowanalytics.sauna.observers/local_filesystem_config/jsonschema/1-0-0](https://xxx)
+[iglu:com.snowplowanalytics.sauna.observers/LocalFilesystemConfig/avro/1-0-0][schema]
 
 <a name="sauna-setup-example" />
 ### Example
 
-We could enable this logger by running:
-
-    $ sauna --observers $conf/observers ...
-
-where the directory `$conf/observers` contained a file:
-
-    $conf/observers/local_filesystem_config.json
-
-and that file contained the following self-describing JSON:
+We can enable this observer by placing following Avro configurations to the configuration directory:
 
 ```json
 {
-    "schema": "iglu:com.snowplowanalytics.sauna.observers/local_filesystem_config/jsonschema/1-0-0",
+    "schema": "iglu:com.snowplowanalytics.sauna.observers/LocalFilesystemConfig/avro/1-0-0",
 
     "data": {
         "enabled": true,
-        "vendor": "com.snowplowanalytics",
-        "name": "local_filesystem_observer",
+        "id": "MyLocalObserver",
         "parameters": {
             "saunaRoot": "/opt/sauna"
         }
     }
 }
 ```
+
+`id` must be unique among all configuration files.
+Filename can be anything, but must contain `.avro` (or `.json`) extension.
+
+[schema]: https://github.com/snowplow/iglu-central/blob/master/schemas/com.snowplowanalytics.sauna.observers/LocalFilesystemConfig/avro/1-0-0
