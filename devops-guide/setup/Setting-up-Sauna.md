@@ -55,6 +55,8 @@ All sauna entities are modeled as akka actors and `id` will be used as actor nam
 `parameters` key is body of entity configuration and contains keys and values intended only for this entity.
 
 You can have as many observer as you want, while they have different `id`s, but each type of responder and logger must have at most one enabled instance.
+Filenames aren't important, each configuration can have arbitrary filename, but **must** have `.avro` or `.json` extension.
+
 
 You can browse the setup guides for the available entities:
 

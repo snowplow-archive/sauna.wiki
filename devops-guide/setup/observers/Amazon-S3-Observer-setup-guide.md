@@ -21,6 +21,7 @@ This observer monitors an [Amazon S3] [amazon-s3] bucket (and optionally sub-pat
 
 You should create a bucket and add credentials to the config. Important note: this observer is subscribed to message queue, that receives events from buckets. So, you should [configure (no need for SNS)](http://docs.aws.amazon.com/AmazonS3/latest/dev/ways-to-add-notification-config-to-bucket.html) SQS to get messages from your S3 bucket.
 
+You can find more straightforward instructions to set up notifications in our [[Integration testing]] guide.
 
 <a name="sauna-setup" />
 ## Sauna setup
@@ -30,29 +31,20 @@ You should create a bucket and add credentials to the config. Important note: th
 
 The Amazon S3 Observer must be configured using a self-describing JSON which validates against this JSON Schema:
 
-[iglu:com.snowplowanalytics.sauna.observers/amazon_s3_config/jsonschema/1-0-0](https://xxx)
+[iglu:com.snowplowanalytics.sauna.observers/AmazonS3Config/avro/1-0-0][schema]
 
 <a name="sauna-setup-example" />
 ### Example
 
-We could enable this logger by running:
-
-    $ sauna --observers $conf/observers ...
-
-where the directory `$conf/observers` contained a file:
-
-    $conf/observers/aws_s3_observer_config.json
-
-and that file contained the following self-describing JSON:
+We can enable this observer by placing following Avro configurations to the configuration directory:
 
 ```json
 {
-    "schema": "iglu:com.snowplowanalytics.sauna.observers/amazon_s3_config/jsonschema/1-0-0",
+    "schema": "iglu:com.snowplowanalytics.sauna.observers/AmazonS3Config/avro/1-0-0",
 
     "data": {
         "enabled": true,
-        "vendor": "com.snowplowanalytics",
-        "name": "amazon_s3_observer",
+        "id": "com.acme/MyBucketObserver"
         "parameters": {
             "awsRegion": "us-west-2",
             "awsAccessKeyId": "...",
@@ -63,4 +55,8 @@ and that file contained the following self-describing JSON:
 }
 ```
 
-[amazon-s3]: xxx
+Filename can be anything, but must contain `.avro` (or `.json`) extension.
+
+[amazon-s3]: http://docs.aws.amazon.com/AmazonS3/latest/dev/Welcome.html
+
+[schema]: https://github.com/snowplow/iglu-central/blob/master/schemas/com.snowplowanalytics.sauna.observers/AmazonS3Config/avro/1-0-0
