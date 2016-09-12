@@ -12,5 +12,10 @@ Analysts and data scientists (and some data engineers) are the end users of Saun
 
 Sauna ships with a set of **responders** to make it easy for you to connect your event streams to third-party systems:
 
-* [**RESPONDERS**](Responders-for-analysts)
+[**RESPONDERS**](Responders-for-analysts)
 
+* [Optimizely](Optimizely-Responder-user-guide)  
+* [SendGrid](SendGrid-Responder-user-guide)  
+* [Urban Airship](Urban-Airship-Responder-user-guide)  
+* [MailChimp](MailChimp-Responder-user-guide)  
+* [SalesForce](SalesForce-Responder-user-guide)  

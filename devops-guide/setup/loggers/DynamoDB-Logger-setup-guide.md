@@ -8,7 +8,7 @@
 - 2. [Compatibility](#compatibility)
 - 3. [DynamoDB setup](#dynamodb-setup)
 - 4. [Sauna setup](#sauna-setup)
-  - 4.1 [JSON Schema](#sauna-setup-json-schema)
+  - 4.1 [Avro Schema](#sauna-setup-avro-schema)
   - 4.2 [Example](#sauna-setup-example)
 
 <a name="overview" />
@@ -31,36 +31,25 @@ You should create a database as described in Amazon documentation.
 <a name="sauna-setup" />
 ## Sauna setup
 
-<a name="sauna-setup-json-schema" />
-### JSON Schema
+<a name="sauna-setup-avro-schema" />
+### Avro Schema
 
-The DynamoDB Logger must be configured using a self-describing JSON which validates against this JSON Schema:
+The DynamoDB Logger must be configured using a self-describing Avro which validates against this Schema:
 
-[iglu:com.snowplowanalytics.sauna.loggers/hipchat_config/jsonschema/1-0-0](https://xxx)
-
-You will need a field `dynamodbTableName` in configuration. Note that DynamoDBLogger will take AWS credentials from ObserversConfig, so that data should be valid too.
+[iglu:com.snowplowanalytics.sauna.loggers/AmazonDynamodbConfig/avro/1-0-0][schema]
 
 <a name="sauna-setup-example" />
 ### Example
 
-We could enable this logger by running:
-
-    $ sauna --loggers $conf/loggers ...
-
-where the directory `$conf/loggers` contained a file:
-
-    $conf/loggers/dynamodb_config.json
-
-and that file contained the following self-describing JSON:
+We can enable this logger by placing following Avro configurations to the configuration directory (filename must have extension `.avro` or `.json`):
 
 ```json
 {
-    "schema": "iglu:com.snowplowanalytics.sauna.loggers/dynamodb_config/jsonschema/1-0-0",
+    "schema": "iglu:com.snowplowanalytics.sauna.loggers/AmazonDynamodbConfig/avro/1-0-0",
 
     "data": {
         "enabled": true,
-        "vendor": "com.snowplowanalytics",
-        "name": "dynamodb_logger",
+        "id": "MyDynamodbLogger",
         "parameters": {
             "dynamodbTableName": "...",
             "dynamodbAwsRegion": "...",
@@ -70,3 +59,5 @@ and that file contained the following self-describing JSON:
     }
 }
 ```
+
+[schema]: https://github.com/snowplow/iglu-central/blob/master/schemas/com.snowplowanalytics.sauna.loggers/AmazonDynamodbConfig/avro/1-0-0

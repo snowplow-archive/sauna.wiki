@@ -10,7 +10,7 @@ _See also:_ [[SendGrid Responder user guide]]
 - 2. [Compatibility](#compatibility)
 - 3. [SendGrid setup](#sendgrid-setup)
 - 4. [Sauna setup](#sauna-setup)
-  - 4.1 [JSON Schema](#sauna-setup-json-schema)
+  - 4.1 [Avro Schema](#sauna-setup-avro-schema)
   - 4.2 [Example](#sauna-setup-example)
 
 <a name="overview" />
@@ -26,35 +26,26 @@ This responder was released in Sauna **version 0.1.0**.
 <a name="sauna-setup" />
 ## Sauna setup
 
-<a name="sauna-setup-json-schema" />
-### JSON Schema
+<a name="sauna-setup-avro-schema" />
+### Schema
 
-The SendGrid Responder must be configured using a self-describing JSON which validates against this JSON Schema:
+The Sendgrid responder must be configured using a self-describing Avro which validates against this Schema:
 
-[iglu:com.snowplowanalytics.sauna.responders/sendgrid_config/jsonschema/1-0-0](https://xxx)
+[iglu:com.snowplowanalytics.sauna.responders/SendgridConfig/avro/1-0-0][schema]
 
 You can get `token` from your Sendgrid account.
 
 <a name="sauna-setup-example" />
 ### Example
 
-We could enable this logger by running:
-
-    $ sauna --responders $conf/responders ...
-
-where the directory `$conf/responders` contained a file:
-
-    $conf/responders/sendgrid_config.json
-
-and that file contained the following self-describing JSON:
+We can enable this responder by placing following Avro configurations to the configuration directory (filename must have extension `.avro` or `.json`):
 
 ```json
 {
-    "schema": "iglu:com.snowplowanalytics.sauna.responders/sendgrid_config/jsonschema/1-0-0",
+    "schema": "iglu:com.snowplowanalytics.sauna.responders/SendgridConfig/avro/1-0-0",
 
     "data": {
-        "vendor": "com.snowplowanalytics",
-        "name": "sendgrid_responder",
+        "id": "MySendgridResponder",
         "parameters": {
             "recipientsEnabled": true,
             "token": "47ab5c23f3ae29"
@@ -64,3 +55,4 @@ and that file contained the following self-describing JSON:
 ```
 
 [sendgrid]: https://sendgrid.com/
+[schema]: https://github.com/snowplow/iglu-central/blob/master/schemas/com.snowplowanalytics.sauna.responders/SendgridConfig/avro/1-0-0

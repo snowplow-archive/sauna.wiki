@@ -200,7 +200,7 @@ $ curl \
 
 **Please note that Dynamic Customer Profiles are currently in Beta and are only available for whitelisted Optimizely accounts. The APIs are subject to change based on feedback from early customers.**
 
-This Sauna responder path lets you export customer-level attributes into a datasource defined within Optimizely [Dynamic Customer Profiles] [dcp] (DCP). This responder uses the [Bulk Upload API] [bulk-upload] to load these customer profiles.
+This Sauna responder path lets you export customer-level attributes into a datasource defined within Optimizely [Dynamic Customer Profiles] [dcp] (DCP). This responder uses the [Bulk Upload API] [dcp-bulk-upload] to load these customer profiles.
 
 <a name="2-2-file-landing-path" />
 #### 2.2.1 File landing path
@@ -214,8 +214,8 @@ Notes on this:
 * Your `<sauna_landing_root>` will be an S3 bucket/path or local folder as appropriate
 * `com.optimizely.dcp/datasource` specifies our responder action
 * This is `v1`, version 1, of this responder path
-* `<dcp_service>` is the ID of the [DCP Service] [dcp-service] that this datasource belongs to
-* `<dcp_datasource>` is the ID of the [Datasource] [dcp-datasource] that these files should be loaded into
+* `<dcp_service>` is the ID of the [DCP Service][dcp-service] that this datasource belongs to
+* `<dcp_datasource>` is the ID of the [Datasource][dcp-datasource] that these files should be loaded into
 * Currently `tsv` (for tab-separated values) is the only supported input format
 * Because the [Bulk Upload API] [dcp-bulk-upload] a) lets you upload files with a subset of the datasource's defined attributes, and b) has no inherent ordering to the attributes, you must list each of the attributes after the `tsv:` prefix. You must include the `customerId` attribute
 * You can add as many sub-folders as required to prevent clashes with other Sauna users in your organization
@@ -404,15 +404,15 @@ This Sauna responder path will use the [DCP alias API] [dcp-alias] to alias the 
 
 [optimizely]: https://www.optimizely.com/
 [optimizely-targeting-lists-tutorial]: https://help.optimizely.com/hc/en-us/articles/206197347-Uploaded-Audience-Targeting-Create-audiences-based-on-lists-of-data
-[optimizely-targeting-lists-api]: http://developers.optimizely.com/rest/reference/index.html#create-list
+[optimizely-targeting-lists-api]: http://developers.optimizely.com/reference/index.html#create-list
 [unload]: http://docs.aws.amazon.com/redshift/latest/dg/r_UNLOAD.html
 
-[dcp]: http://developers.optimizely.com/rest/customer_profiles/
-[dcp-service]: http://developers.optimizely.com/rest/customer_profiles/#dcp_services
-[dcp-datsource]: http://developers.optimizely.com/rest/customer_profiles/#dcp_datasources
-[dcp-bulk-upload]: http://developers.optimizely.com/rest/customer_profiles/#bulk
-[dcp-customer-profiles]: http://developers.optimizely.com/rest/customer_profiles#customer_profiles
-[dcp-alias]: http://developers.optimizely.com/rest/customer_profiles/#alias
+[dcp]: https://developers.optimizely.com/customer-profiles/
+[dcp-service]: http://developers.optimizely.com/customer-profiles/#dcp_services
+[dcp-datasource]: http://developers.optimizely.com/customer-profiles/#dcp_datasources
+[dcp-bulk-upload]: https://developers.optimizely.com/customer-profiles/#bulk
+[dcp-customer-profiles]: http://developers.optimizely.com/customer-profiles#customer_profiles
+[dcp-alias]: http://developers.optimizely.com/customer-profiles/#alias
 
 [issue-6]: https://github.com/snowplow/sauna/issues/6
 [issue-7]: https://github.com/snowplow/sauna/issues/7

@@ -42,7 +42,7 @@ The Local Filesystem Observer must be configured using a self-describing Avro wh
 <a name="sauna-setup-example" />
 ### Example
 
-We can enable this observer by placing following Avro configurations to the configuration directory:
+We can enable this observer by placing following Avro configurations to the configuration directory (filename must have extension `.avro` or `.json`):
 
 ```json
 {
