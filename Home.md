@@ -4,6 +4,8 @@
 
 Welcome to Sauna, the open-source decisioning and response framework from Snowplow Analytics.
 
+Sauna brings decisioning and integration with third-party services to your digital event pipeline.
+
 # For analysts and data scientists
 
 Analysts and data scientists (and some data engineers) are the end users of Sauna: you want to use Sauna to automate responses to your event streams in third-party systems.
