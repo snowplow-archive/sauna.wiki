@@ -1,10 +1,10 @@
 [**HOME**](Home) > [**GUIDE FOR DEVOPS**](Guide-for-devops) > [**SETTING UP SAUNA**](Setting up Sauna)  
 
-[OBSERVERS](Observers-setup)  
+[OBSERVERS](Observers-setup-guide)  
 [Amazon S3](Amazon-S3-Observer-setup-guide)  
 [Local Filesystem](Local-Filesystem-Observer-setup-guide)  
 
-[RESPONDERS](Responders-setup)  
+[RESPONDERS](Responders-setup-guide)  
 [Optimizely](Optimizely-Responder-setup-guide)  
 [SendGrid](SendGrid-Responder-setup-guide)
 
