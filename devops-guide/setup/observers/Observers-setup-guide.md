@@ -4,7 +4,7 @@
 
 ## Overview
 
-Without observers, Sauna would have no way of knowing that it has work to do. **You must configure at least one enabled observer for Sauna to startup.**
+Without observers, Sauna would have no way of knowing what work it needs to do. **You must configure at least one enabled observer for Sauna to startup.**
 
 Observers sit waiting for specific events to occur, and when they occur, it is the observer's job to trigger the appropriate responder action.
 
