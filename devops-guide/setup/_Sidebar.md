@@ -10,6 +10,6 @@
 
 [LOGGERS](Loggers-setup-guide)  
 [HipChat](HipChat-Logger-setup-guide)  
-[DynamodDB](DynamodDB-Logger-setup-guide)  
+[DynamoDB](DynamoDB-Logger-setup-guide)  
 [Stdout](Stdout-Logger-setup-guide)  
 
