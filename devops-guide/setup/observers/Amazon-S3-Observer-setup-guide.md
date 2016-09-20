@@ -24,9 +24,9 @@ This observer was released in Sauna **version 0.1.0**.
 <a name="amazon-s3-setup" />
 ## Amazon S3 setup
 
-### AWS
+To use S3 Observer you will need to make preparation step in AWS Console. If you already have S3 bucket and SQS queue receiving notifications - you may want to skip this section.
 
-To use S3 Observer you will need to make preparation step in AWS Console. At the end of this step you'll have an S3 bucket which pushes notifications to configured AWS SQS Queue. Notice that below steps assume your bucket and queue will be configured in most-restrictive manner, you may want to grant them additional permissions if this is necessary.
+At the end of this section you'll have an S3 bucket which pushes notifications to configured AWS SQS Queue. Notice that below steps assume your bucket and queue will be configured in most-restrictive manner, you may want to grant them additional permissions if this is necessary.
 
 ```bash
 $ aws s3api create-bucket --bucket sauna-landing-bucket
