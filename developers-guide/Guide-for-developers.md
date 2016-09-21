@@ -12,6 +12,8 @@ We welcome contributions to Sauna! For developers looking to hack on Sauna (poss
 
 This guide is about 0.1.0 version.
 
+[[/images/sauna-architecture.png]]
+
 Sauna 0.1.0 is built on top of [Akka] [akka] [Actor model] [actor-model], representing most of the core entities as actors - independent units of computation, storing a state and connection to parent computation and optionally children.
 
 ## Settings
@@ -80,3 +82,4 @@ Shares common variables (`TSVFormat`, `WSClient`) in single instance.
 [actor-model]: https://en.wikipedia.org/wiki/Actor_model
 [supervisor]: http://doc.akka.io/docs/akka/snapshot/general/supervision.html#_user__The_Guardian_Actor
 [akka-ask]: http://doc.akka.io/docs/akka/snapshot/scala/futures.html
+
