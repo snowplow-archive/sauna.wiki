@@ -167,7 +167,7 @@ We can enable this observer by placing following Avro configurations to the conf
             "awsRegion": "us-west-2",
             "awsAccessKeyId": "...",
             "awsSecretAccessKey": "...",
-            "sqsName": "..."
+            "sqsQueueName": "..."
         }
     }
 }

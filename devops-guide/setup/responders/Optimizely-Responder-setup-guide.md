@@ -51,7 +51,8 @@ We can enable this responder by placing following Avro configurations to the con
     "schema": "iglu:com.snowplowanalytics.sauna.responders/OptimizelyConfig/avro/1-0-0",
 
     "data": {
-        "id": "com.acme.MySendgridResponder",
+        "enabled": true,
+        "id": "com.acme.MyOptimizelyResponder",
         "parameters": {
             "targetingListEnabled": true,
             "dynamicClientProfilesEnabled": true,
