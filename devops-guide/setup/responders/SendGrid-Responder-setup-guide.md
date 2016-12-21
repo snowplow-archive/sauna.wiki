@@ -48,7 +48,7 @@ We can enable this responder by placing following Avro configurations to the con
         "id": "MySendgridResponder",
         "parameters": {
             "recipientsEnabled": true,
-            "token": "47ab5c23f3ae29"
+            "apiKeyId": "12348d23faaabcd"
         }
     }
 }
