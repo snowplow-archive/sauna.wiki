@@ -25,7 +25,7 @@ This responder lets your users export data from your event warehouse and upload 
 <a name="compatibility" />
 ## Compatibility
 
-This responder was released in Sauna **version 0.2.0**.
+This responder will be released in Sauna **version TBC**.
 
 <a name="sauna-setup" />
 ## Sauna setup
