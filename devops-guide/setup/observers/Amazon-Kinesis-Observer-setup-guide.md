@@ -19,7 +19,7 @@
 <a name="overview" />
 ## Overview
 
-This observer monitors an [Amazon Kinesis] [kinesis] stream for records arriving; each record will be processed as a Sauna command, which will trigger an appropriate responder action.
+This observer monitors an [Amazon Kinesis] [kinesis] stream for records arriving; each record will be processed as a [Sauna command](Commands-for-analysts), which will trigger an appropriate responder action.
 
 Note that this Kinesis stream can be homogeneous (all commands trigger a single responder) or heterogeneous (commands trigger different responders).
 

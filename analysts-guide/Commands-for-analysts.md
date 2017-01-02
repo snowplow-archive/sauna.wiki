@@ -1,0 +1,52 @@
+<a name="top" />
+
+[**HOME**](Home) > [**GUIDE FOR ANALYSTS**](Guide-for-analysts) > [**COMMANDS**](Commands-for-analysts)
+
+## Overview
+
+One of the most powerful concepts in Sauna is the concept of *commands*.
+
+A command is an order or instruction for a specific action to be performed in the future – each command, when executed by a Sauna responder, produces an *action*.
+
+Here are some example commands:
+
+* Cancel order #234
+* Send an email to Jackie
+* Wake up our sysadmin
+
+## Anatomy of a command
+
+Commands are represented by a self-describing JSON, which itself contains two self-describing JSONs:
+
+```json
+{
+  "schema": "iglu:com.snowplowanalytics.sauna.commands/command/jsonschema/1-0-0",
+  "data": {
+    "envelope": {
+      "schema": "iglu:com.snowplowanalytics.sauna.commands/envelope/jsonschema/1-0-0",
+      "data": {
+        "commandId": "9dadfc92-9311-43c7-9cee-61ab590a6e81",
+        "whenCreated": "2017-01-02T19:14:42Z",
+        "executeRule": "AT_LEAST_ONCE" / "AT_MOST_ONCE",
+      }
+    },
+    "command": {
+      "schema": "iglu:com.acme/send_email/jsonschema/1-0-0",
+      "data": {
+        ..
+      }
+    }
+  }
+}
+```
+
+In the above:
+
+* The `envelope` identifies the command and provides instructions on how to execute it
+* The `command` specifies the exact command to execute. There has to be a responder configured to action this command 
+
+## Supported observers
+
+Observers which support Sauna commands are:
+
+* [Amazon Kinesis Observer](Amazon-Kinesis-Observer-setup-guide)
