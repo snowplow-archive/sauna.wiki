@@ -47,6 +47,8 @@ In the above:
 
 ## Supported observers
 
+Commands are typically fed into Sauna some kind of message queue or unified log technology; one message or record in this feeding system will typically contain a single command.
+
 Observers which support Sauna commands are:
 
 * [Amazon Kinesis Observer](Amazon-Kinesis-Observer-setup-guide)
