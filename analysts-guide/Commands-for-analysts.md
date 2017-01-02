@@ -27,7 +27,10 @@ Commands are represented by a self-describing JSON, which itself contains two se
       "data": {
         "commandId": "9dadfc92-9311-43c7-9cee-61ab590a6e81",
         "whenCreated": "2017-01-02T19:14:42Z",
-        "executeRule": "AT_LEAST_ONCE" / "AT_MOST_ONCE",
+        "execution": {
+          "semantics": "AT_LEAST_ONCE" / "AT_MOST_ONCE",
+          "timeToLive": 1200000 / null
+        }
       }
     },
     "command": {
@@ -44,6 +47,16 @@ In the above:
 
 * The `envelope` identifies the command and provides instructions on how to execute it
 * The `command` specifies the exact command to execute. There has to be a responder configured to action this command 
+
+Let's look at these in turn:
+
+### `envelope`
+
+Section to come.
+
+### `command`
+
+Section to come.
 
 ## Supported observers
 
