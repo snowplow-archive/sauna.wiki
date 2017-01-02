@@ -85,12 +85,12 @@ We can enable this observer by placing following Avro configurations to the conf
 
 Where:
 
-* `id` uniquely defines this responder, and **is used to identify its progress through processing the Kinesis stream**
+* `id` uniquely defines this responder, and **is used to track which records have already been processed**
 * `aws` provides the credentials to read the stream
 * `kinesis.region` is the AWS region containing your stream
 * `kinesis.streamName` is the name of the Kinesis stream
 * `kinesis.maxRecords` is the maximum number of records to get from Kinesis per call to `GetRecords`
-* `kinesis.initialPosition` only effects the first run of this Sauna responder. If set to `LATEST`, this responder will start processing only the most recent records; `TRIM_HORIZON` starts with the oldest records in the stream
+* `kinesis.initialPosition` only affects the first run of this Sauna responder. If set to `LATEST`, this responder will start processing only the most recent records; `TRIM_HORIZON` starts with the oldest records in the stream
 
 <a name="required-resources" />
 ## Required AWS resources
@@ -109,7 +109,7 @@ It is vitally important that the Amazon Kinesis Observer keep track of which rec
 
 As described in [Required AWS resources](#required-resources) above, the observer *checkpoints* its progress in a table in DynamoDB. To preserve these checkpoints and prevent commands being actioned twice:
 
-1. Make sure the DynamoDB table is not deleted
+1. Make sure the DynamoDB table is not accidentally deleted or truncated
 2. Avoid changing the value for the `id` field in the configuration. This `id` is used to identify the DynamoDB table, so changing the `id` will effectively restart processing with a new checkpointing table
 
 [kinesis]: https://aws.amazon.com/kinesis/streams/
