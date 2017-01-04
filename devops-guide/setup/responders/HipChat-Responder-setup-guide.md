@@ -10,7 +10,7 @@ _See also:_ [[HipChat Responder user guide]]
 
 - 1. [Overview](#overview)
 - 2. [Compatibility](#compatibility)
-- 3. [MailChimp setup](#mailchimp-setup)
+- 3. [HipChat setup](#hipchat-setup)
 - 4. [Sauna setup](#sauna-setup)
   - 4.1 [Avro schema](#sauna-setup-avro-schema)
   - 4.2 [Example](#sauna-setup-example)
@@ -25,6 +25,11 @@ This responder lets you communicate to your colleagues or partners via the [HipC
 
 This responder will be released in Sauna **version TBC**.
 
+<a name="hipchat-setup" />
+## HipChat setup
+
+ADD INSTRUCTIONS ON CONFIGURING HIPCHAT.
+
 <a name="sauna-setup" />
 ## Sauna setup
 
@@ -35,7 +40,9 @@ The HipChat Responder must be configured using a self-describing Avro which vali
 
 [iglu:com.snowplowanalytics.sauna.responders/hipchat_config/avro/1-0-0](https://xxx)
 
-ADD INSTRUCTIONS ON GETTING THIS FROM HIPCHAT.
+Where:
+
+* xxx
 
 <a name="sauna-setup-example" />
 ### Example
