@@ -18,7 +18,7 @@ _See also:_ [[HipChat Responder user guide]]
 <a name="overview" />
 ## Overview
 
-This responder lets you communicate to your colleagues or partners via the [HipChat] [hipchat] IM platform.
+This responder lets you communicate with your colleagues or partners via the [HipChat] [hipchat] IM platform.
 
 <a name="compatibility" />
 ## Compatibility
