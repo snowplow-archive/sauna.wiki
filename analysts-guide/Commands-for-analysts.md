@@ -1,12 +1,8 @@
 <a name="top" />
 
-[**HOME**](Home) > [**GUIDE FOR ANALYSTS**](Guide-for-analysts) > [**COMMANDS**](Commands-for-analysts)
+**[[HOME | Home]]** > **[[GUIDE FOR ANALYSTS | Guide-for-analysts]]** > **[[COMMANDS | Commands-for-analysts]]**
 
-## Overview
-
-One of the most powerful concepts in Sauna is the concept of *commands*.
-
-A command is an order or instruction for a specific action to be performed in the future – each command, when executed by a Sauna responder, produces an *action*.
+*Commands* are one of Sauna's core concepts. A command is an order or instruction for a specific action to be performed in the future – each command, when executed by a Sauna responder, produces an *action*.
 
 Here are some example commands:
 
@@ -18,7 +14,7 @@ Here are some example commands:
 
 Commands are represented by a self-describing JSON, which itself contains two self-describing JSONs:
 
-```json
+```javascript
 {
   "schema": "iglu:com.snowplowanalytics.sauna.commands/command/jsonschema/1-0-0",
   "data": {
@@ -28,27 +24,27 @@ Commands are represented by a self-describing JSON, which itself contains two se
         "commandId": "9dadfc92-9311-43c7-9cee-61ab590a6e81",
         "whenCreated": "2017-01-02T19:14:42Z",
         "execution": {
-          "semantics": "AT_LEAST_ONCE" / "AT_MOST_ONCE",
-          "timeToLive": 1200000 / null
+          "semantics": "AT_LEAST_ONCE", // "AT_MOST_ONCE"
+          "timeToLive": 1200000 // null
         }
       }
     },
     "command": {
       "schema": "iglu:com.acme/send_email/jsonschema/1-0-0",
       "data": {
-        ..
+        // ...
       }
     }
   }
 }
 ```
 
-In the above:
+In the command declared above:
 
-* The `envelope` identifies the command and provides instructions on how to execute it
-* The `command` specifies the exact command to execute. There has to be a responder configured to action this command 
+* The `envelope` identifies the command and provides instructions on how to execute it.
+* The `command` specifies the exact action to execute. There has to be a responder configured to action this command.
 
-Let's look at these in turn:
+Let's look at each of these in detail:
 
 ### `envelope`
 
@@ -60,10 +56,8 @@ Section to come.
 
 ## Supported observers
 
-Commands are typically fed into Sauna some kind of message queue or event stream technology, with each message/record containing a single command.
+Commands are typically fed into Sauna using a message queue or event stream, with each message or record containing a single command. You will need to configure one or more compatible [[Sauna observers | Observers-setup-guide]] to process each message queue or event stream.
 
-You will need to configure one or more compatible [Sauna observers](Observers-setup-guide) to process each message queue or event stream.
+Observers that support commands are:
 
-Compatible observers are:
-
-* [Amazon Kinesis Observer](Amazon-Kinesis-Observer-setup-guide)
+* [[Amazon Kinesis Observer (WIP) | Amazon-Kinesis-Observer-setup-guide]]

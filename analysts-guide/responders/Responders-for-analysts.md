@@ -2,22 +2,18 @@
 
 [**HOME**](Home) > [**GUIDE FOR ANALYSTS**](Guide-for-analysts) > [**RESPONDERS**](Responders-for-analysts)
 
-_See also:_ [Responders for devops](Responders-setup-guide)
+_**See also:** [Responders for devops](Responders-setup-guide)_
 
-## Overview
-
-Sauna ships with a set of responders to make it easy for you to connect your event streams to third-party systems, be they SaaS, open-source or proprietary systems.
-
-Each responder has a single-page user guide on this wiki.
+Sauna ships with a set of responders to make it easy for you to connect your event streams to third-party systems, be they SaaS, open-source or proprietary systems. Each responder has a single-page user guide on the wiki.
 
 ## All responders
 
 The responders which ship with the latest version of Sauna are as follows:
 
-* [**OPTIMIZELY RESPONDER**](Optimizely-Responder-user-guide)
-* [**SENDGRID RESPONDER**](SendGrid-Responder-user-guide)
+  - [[Optimizely | Optimizely-Responder-setup-guide]]
+  - [[SendGrid | SendGrid-Responder-setup-guide]]
 
 ## Missing responder? We can help!
 
-* If you would like to write and contribute your own responder, please check out our [[Guide for developers]]
-* If you would like to sponsor us to develop a responder, please [Get in touch](https://github.com/snowplow/snowplow/wiki/Talk-to-us)!
+* If you would like to write and contribute your own responder, check out our [[guide for developers|Guide-for-developers]].
+* If you would like to sponsor us to develop a responder, please [get in touch](https://github.com/snowplow/snowplow/wiki/Talk-to-us)!

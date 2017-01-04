@@ -1,6 +1,6 @@
 <a name="top" />
 
-[**HOME**](Home) > [**GUIDE FOR ANALYSTS**](Guide-for-analysts) > [**Responders**](Responders-for-analysts) > [**Urban Airship Responder user guide**](Urban-Airship-Responder-user-guide)
+[**HOME**](Home) > [**GUIDE FOR ANALYSTS**](Guide-for-analysts) > [**RESPONDERS**](Responders-for-analysts) > [**URBAN AIRSHIP RESPONDER USER GUIDE**](Urban-Airship-Responder-user-guide)
 
 **This responder has not yet been implemented.** 
 If you are interested in contributing this or sponsoring us to build this, please get in touch. 

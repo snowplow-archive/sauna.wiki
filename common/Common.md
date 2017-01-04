@@ -1,7 +1,7 @@
 <a name="top" />
 
-[**HOME**](Home) > [**Common**](Common)
+[**HOME**](Home) > [**COMMON**](Common)
 
-Tihs section contains pages which are useful regardless of your job role:
+A set of pages useful regardless of what role you have:
 
-* [**GLOSSARY**](Glossary)
+* [[Glossary]]

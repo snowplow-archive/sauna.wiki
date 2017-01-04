@@ -1,8 +1,8 @@
 <a name="top" />
 
-[**HOME**](Home) > [**GUIDE FOR ANALYSTS**](Guide-for-analysts) > [**Responders**](Responders-for-analysts) > [**SendGrid Responder user guide**](SendGrid-Responder-user-guide)
+[**HOME**](Home) > [**GUIDE FOR ANALYSTS**](Guide-for-analysts) > [**RESPONDERS**](Responders-for-analysts) > [**SENDGRID RESPONDER USER GUIDE**](SendGrid-Responder-user-guide)
 
-_See also:_ [[SendGrid Responder setup guide]]
+_**See also:** [[SendGrid Responder setup guide]]._
 
 ## Contents
 
@@ -44,7 +44,7 @@ Currently this responder only supports one action:
 <a name="2-1-overview" />
 #### 2.1.1 Overview
 
-This responder path lets you upload email recipients into the SendGrid [Contacts Database] [sendgrid-contacts], which is part of the SendGrid [Marketing Campaigns] [sendgrid-marketing-campaigns] suite. This responder path uses the SendGrid [Contacts API] [sendgrid-contacts-api].
+This responder path lets you upload email recipients into the SendGrid [Contacts Database] [sendgrid-contacts], which is part of the SendGrid [Marketing Campaigns] [sendgrid-marketing-campaigns] suite. The responder uses the SendGrid [Contacts API] [sendgrid-contacts-api] to do so.
 
 <a name="2-1-file-landing-path" />
 #### 2.2.1 File landing path
@@ -55,20 +55,20 @@ The format for the path where files should land is:
 
 Notes on this:
 
-* Your `<sauna_landing_root>` will be an S3 bucket/path or local folder as appropriate
-* `com.sendgrid.contactdb/recipients` specifies our responder action
-* This is `v1`, version 1, of this responder path
-* Currently `tsv` (for tab-separated values) is the only supported input format
-* Because the SendGrid [Contacts Database] [sendgrid-contacts], lets you define custom fields, you must list each of the fields you want to upload after the `tsv:` prefix. You must include the `email` field
-* You can add as many sub-folders as required to prevent clashes with other Sauna users in your organization
+* Your `<sauna_landing_root>` will be an S3 bucket/path or local folder as appropriate.
+* `com.sendgrid.contactdb/recipients` specifies our responder action.
+* This is `v1`, version 1, of this responder path.
+* Currently `tsv` (for tab-separated values) is the only supported input format.
+* Because the SendGrid [Contacts Database] [sendgrid-contacts], lets you define custom fields, you must list each of the fields you want to upload after the `tsv:` prefix. You must include the `email` field.
+* You can add as many sub-folders as required to prevent clashes with other Sauna users in your organization.
 
 <a name="2-1-file-input-format" />
 #### 2.2.3 File input format
 
 At the responder path, you must upload files which contain:
 
-* Tab (`\t`)-separated values encoded in double quotation marks (`"`)
-* Rows separated by newlines (`\n`)
+* Tab (`\t`)-separated values encoded in double quotation marks (`"`);
+* Rows separated by newlines (`\n`).
 
 Fields should be as follows:
 
@@ -76,19 +76,19 @@ Fields should be as follows:
 
 Where:
 
-* The order of `<attribute>`s exactly matches the order given in your `tsv:` file landing path
-* The value for each `<attribute>` exactly matches the datatype in your datasource configuration
-* One of the columns must be for the `email` (it doesn't have to be the first column however)
+* The order of `<attribute>`s exactly matches the order given in your `tsv:` file landing path.
+* The value for each `<attribute>` exactly matches the datatype in your datasource configuration.
+* One of the columns must be for the `email` (it doesn't have to be the first column however).
 
 <a name="2-1-response-algorithm" />
 #### 2.1.4 Response algorithm
 
 Sauna will take the file(s) found at the file landing path and:
 
-1. Split each file and split it into groups of 1,000 recipients
-2. For each group, perform a `POST` request to the `v3/contactdb/recipients` API endpoint
-3. Transparently respect SendGrid rate limiting
-4. Parse the SendGrid response to identify any failed rows and record those to the `<sauna_failure_path>` (out of scope for Sauna v1)
+1. Split each file and split it into groups of 1,000 recipients;
+2. For each group, perform a `POST` request to the `v3/contactdb/recipients` API endpoint;
+3. Transparently respect SendGrid rate limiting;
+4. *Parse the SendGrid response to identify any failed rows and record them in `<sauna_failure_path>`. (out of scope for Sauna v1)*
 
 Let's go through each of these steps in turn:
 
@@ -104,14 +104,12 @@ Sauna will make a `POST` request for each group to the `v3/contactdb/recipients`
 
 To format the fields correctly in the `POST` body, Sauna will first make a `GET` request to the `v3/contactdb/custom_fields` endpoint. This will yield the type information for each custom field, which Sauna will then use to correctly format the recipient `POST` requests.
 
-In terms of specific type transformations:
-
-* Date and timestamps will be represented as Unix epoch timestamps
+In terms of specific type transformations, dates and timestamps will be represented as Unix epoch timestamps.
 
 <a name="2-1-rate-limiting" />
 ##### 2.1.4.3 Respecting rate-limiting
 
-According to [documentation](https://sendgrid.com/docs/API_Reference/Web_API_v3/Marketing_Campaigns/contactdb.html#Add-Recipients-POST), SendGrid only allows 3 `POST` requests to the recipients endpoint every 2 seconds, making an effective maximum upload rate of 1,500 recipients per second. Sauna will respect this rate-limit, performing backoff-and-retry for failed `POST`s.
+According to [documentation](https://sendgrid.com/docs/API_Reference/Web_API_v3/Marketing_Campaigns/contactdb.html#Add-Recipients-POST), SendGrid only allows 3 `POST` requests to the recipients endpoint every 2 seconds, resulting in an effective maximum upload rate of 1,500 recipients per second. Sauna will respect this rate-limit, performing backoff-and-retry for failed `POST`s.
 
 <a name="2-1-failures" />
 ##### 2.1.4.4 Handling failed recipients
@@ -164,9 +162,9 @@ Here we can see that Joe in the User Acquisition team wants to upload three cont
 
 Some notes on data formats:
 
-* The date format must be ISO 8601, i.e. `YYYY-MM-DD`
-* The timestamp format must be ISO 8601 with milliseconds but no timezone information
-* Use an empty string `""` for a null value
+* The date format must be ISO 8601, i.e. `YYYY-MM-DD`.
+* The timestamp format must be ISO 8601 with milliseconds but no timezone information.
+* Use an empty string `""` to represent a null value.
 
 <a name="2-1-redshift-unload" />
 ##### 2.1.6.3 Redshift UNLOAD
@@ -200,14 +198,14 @@ UNLOAD ('select email_address, birthday, middle_name, favorite_number, when_prom
 
 Again, this will export 3 customer profiles in a TSV to Amazon S3, where Sauna is waiting to detect this file landing and upload to Sendgrid. Some notes:
 
-* The order of our fields in `UNLOAD ('select` must match the order given in the `tsv:...` file landing path 
-* Although we have the `city` column defined in our `email_recipients` table, we choose not to upload it to SendGrid
-* Note that the column `email_address` must be referred to as `email` in the Sauna landing path (`tsv:email,...`) 
+* The order of our fields in `UNLOAD ('select` must match the order given in the `tsv:...` file landing path.
+* Although we have the `city` column defined in our `email_recipients` table, we choose not to upload it to SendGrid.
+* Note that the column `email_address` must be referred to as `email` in the Sauna landing path (`tsv:email,...`).
 
 <a name="2-1-implementation" />
 ##### 2.1.6.4 Implementation
 
-From the example above, Sauna will make the following `POST` call to SendGrid, creating three new recipients in the SendGrid Contacts Database:
+From both of the examples above the following `POST` calls to SendGrid would be made, creating three new recipients in the SendGrid Contacts Database:
 
 ```bash
 $ curl \

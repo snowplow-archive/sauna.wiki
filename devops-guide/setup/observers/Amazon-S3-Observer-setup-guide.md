@@ -1,6 +1,6 @@
 <a name="top" />
 
-[**HOME**](Home) > [**GUIDE FOR DEVOPS**](Guide-for-devops) > [**SETTING UP SAUNA**](Setting-up-Sauna) > [**OBSERVERS**](Observers-setup-guide) > [**Amazon S3 Observer setup guide**](Amazon-S3-Observer-setup-guide)
+[**HOME**](Home) > [**GUIDE FOR DEVOPS**](Guide-for-devops) > [**SETTING UP SAUNA**](Setting-up-Sauna) > [**OBSERVERS**](Observers-setup-guide) > [**AMAZON S3 OBSERVER SETUP GUIDE**](Amazon-S3-Observer-setup-guide)
 
 ## Contents
 
@@ -14,7 +14,7 @@
 <a name="overview" />
 ## Overview
 
-This observer monitors an [Amazon S3] [amazon-s3] bucket (and optionally sub-path within that bucket) for files landing; the arrival of files in the given path will trigger a responder action.
+This observer monitors an [Amazon S3] [amazon-s3] bucket (and, optionally, a sub-path within that bucket) - when a new file is created in the bucket or sub-path, Sauna will trigger a responder action.
 
 <a name="compatibility" />
 ## Compatibility
@@ -24,25 +24,21 @@ This observer was released in Sauna **version 0.1.0**.
 <a name="amazon-s3-setup" />
 ## Amazon S3 setup
 
-To use S3 Observer you will need to make preparation step in AWS Console. If you already have S3 bucket and SQS queue receiving notifications - you may want to skip this section.
+To use the S3 Observer you will need to prepare a S3 bucket and SQS queue using the AWS CLI. If you already a have S3 bucket and SQS queue receiving notifications, feel free to skip this section.
 
-At the end of this section you'll have an S3 bucket which pushes notifications to configured AWS SQS Queue. Notice that below steps assume your bucket and queue will be configured in most-restrictive manner, you may want to grant them additional permissions if this is necessary.
+At the end of this section you'll have an S3 bucket which pushes notifications to a configured AWS SQS queue. Note that the steps below assume that your bucket and queue will be configured in a most-restrictive manner - you may want to grant them additional permissions if necessary.
+
+First of all, create the bucket and queue:
 
 ```bash
 $ aws s3api create-bucket --bucket sauna-landing-bucket
-```
 
-Please, note that AWS resource names are global, so you will need to replace `sauna-landing-bucket` and `sauna-notifications-queue` with your actual bucket and queue names.
-
-Next step is to create SQS queue with a policy allowing S3 to push notifications into queue:
-
-Create a SQS queue (replace queue name with your's):
-
-```bash
 $ aws sqs create-queue --queue-name sauna-notifications-queue
 ```
 
-Next, create file `snowplow-sauna-observer-policy.json` with following content (notice that you need to replace `012345678912` with your 12-digit AWS Account Id and S3 bucket and SQS queue names):
+Please note that AWS resource names are global, so you will need to replace `sauna-landing-bucket` and `sauna-notifications-queue` with your actual bucket and queue names.
+
+The next step is to allow S3 to push notifications into the SQS queue using a policy. Create a file called `snowplow-sauna-observer-policy.json` with the following content (`012345678912` should be replaced with your 12-digit AWS Account Id, and S3 bucket and SQS queue names should be changed to yours'):
 
 ```json
 {
@@ -50,15 +46,13 @@ Next, create file `snowplow-sauna-observer-policy.json` with following content (
 }
 ```
 
-And run following command to apply above policy: 
+To apply this policy, run the following command:
 
 ```bash
 $ aws sqs set-queue-attributes --queue-url https://queue.amazonaws.com/012345678912/sauna-notifications-queue --attributes file://snowplow-sauna-observer-policy.json
 ```
 
-Last step in preparation is to make S3 push notifications to out queue.
-
-Create file `snowplow-sauna-notification.json` with following content:
+The last step is to make S3 push notifications to the queue. Create another file called `snowplow-sauna-notification.json` with the following content:
 
 ```json
 {
@@ -74,7 +68,7 @@ Create file `snowplow-sauna-notification.json` with following content:
 }
 ```
 
-And run following command to apply above configuration: 
+And run the command below to apply this configuration:
 
 ```bash
 $ aws s3api put-bucket-notification-configuration --bucket sauna-landing-bucket --notification-configuration file://snowplow-sauna-notification.json
@@ -82,7 +76,7 @@ $ aws s3api put-bucket-notification-configuration --bucket sauna-landing-bucket 
 
 ### Policy
 
-And here's an example of an actual Policy that can list/put/delete S3 objects and send receive notifications to AWS SQS.
+Here's an example of a policy that can list/put/delete S3 objects and send/receive notifications to/from AWS SQS:
 
 ```json
 {
@@ -137,9 +131,9 @@ And here's an example of an actual Policy that can list/put/delete S3 objects an
 }
 ```
 
-Also don't forget to replace `012345678912` with your AWS Account ID and `sauna-notifications-queue` and `sauna-landing-bucket` with SQS Queue and S3 Bucket respectively.
+Don't forget to replace `012345678912` with your AWS Account ID and `sauna-notifications-queue` and `sauna-landing-bucket` with SQS Queue and S3 Bucket respectively.
 
-Also, you can check out more detailed [AWS documentation page](http://docs.aws.amazon.com/AmazonS3/latest/dev/ways-to-add-notification-config-to-bucket.html) to get messages from your S3 bucket.
+Also, you can check out this detailed [AWS documentation page](http://docs.aws.amazon.com/AmazonS3/latest/dev/ways-to-add-notification-config-to-bucket.html) for ways to get messages from your S3 bucket.
 
 <a name="sauna-setup" />
 ## Sauna setup
@@ -154,7 +148,7 @@ The Amazon S3 Observer must be configured using a self-describing Avro which val
 <a name="sauna-setup-example" />
 ### Example
 
-We can enable this observer by placing following Avro configurations to the configuration directory (filename must have extension `.avro` or `.json`):
+We can enable this observer by placing the following Avro configurations to the configuration directory (the config files must use `.avro` or `.json` extensions):
 
 ```json
 {
@@ -173,8 +167,7 @@ We can enable this observer by placing following Avro configurations to the conf
 }
 ```
 
-`id` must be unique among all configuration files.
-Filename can be anything, but must contain `.avro` (or `.json`) extension.
+The observer's `id` must be unique among all configuration files.
 
 [amazon-s3]: http://docs.aws.amazon.com/AmazonS3/latest/dev/Welcome.html
 [schema]: https://github.com/snowplow/iglu-central/blob/master/schemas/com.snowplowanalytics.sauna.observers/AmazonS3Config/avro/1-0-0

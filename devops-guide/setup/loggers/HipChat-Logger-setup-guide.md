@@ -1,6 +1,6 @@
 <a name="top" />
 
-[**HOME**](Home) > [**GUIDE FOR DEVOPS**](Guide-for-devops) > [**SETTING UP SAUNA**](Setting-up-Sauna) > [**LOGGERS**](Loggers-setup-guide) > [**HipChat Logger setup guide**](HipChat-Logger-setup-guide)
+[**HOME**](Home) > [**GUIDE FOR DEVOPS**](Guide-for-devops) > [**SETTING UP SAUNA**](Setting-up-Sauna) > [**LOGGERS**](Loggers-setup-guide) > [**HIPCHAT LOGGER SETUP GUIDE**](HipChat-Logger-setup-guide)
 
 ## Contents
 
@@ -16,7 +16,7 @@
 
 This logger sends notifications about Sauna activity to a [HipChat](https://hipchat.com) room.
 
-A message to HipChat logger is unstructured, i.e. it can contain any data. Just a string that will appear in your HipChat room.
+A message to this logger is unstructured, i.e. it can contain any data - the message will appear in your HipChat room as a plain string.
 
 <a name="compatibility" />
 ## Compatibility
@@ -26,7 +26,7 @@ This logger was released in Sauna **version 0.1.0**.
 <a name="hipchat-setup" />
 ## HipChat setup
 
-You should create a HipChat room and get it's id and token. Details can be found in HipChat [documentation](https://www.hipchat.com/docs/apiv2).
+You should create a HipChat room and get its' id and token. Details can be found in HipChat [documentation](https://www.hipchat.com/docs/apiv2).
 
 <a name="sauna-setup" />
 ## Sauna setup
@@ -41,7 +41,7 @@ The HipChat Logger must be configured using a self-describing Avro which validat
 <a name="sauna-setup-example" />
 ### Example
 
-We can enable this logger by placing following Avro configurations to the configuration directory (filename must have extension `.avro` or `.json`):
+We can enable this logger by placing the following Avro configurations to the configuration directory (the config files must use `.avro` or `.json` extensions):
 
 ```json
 {

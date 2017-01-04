@@ -1,8 +1,8 @@
 <a name="top" />
 
-[**HOME**](Home) > [**GUIDE FOR DEVOPS**](Guide-for-devops) > [**SETTING UP SAUNA**](Setting-up-Sauna) > [**RESPONDERS**](Responders-setup-guide) > [**SendGrid Responder setup guide**](SendGrid-Responder-setup-guide)
+[**HOME**](Home) > [**GUIDE FOR DEVOPS**](Guide-for-devops) > [**SETTING UP SAUNA**](Setting-up-Sauna) > [**RESPONDERS**](Responders-setup-guide) > [**SENDGRID RESPONDER SETUP GUIDE**](SendGrid-Responder-setup-guide)
 
-_See also:_ [[SendGrid Responder user guide]]
+_**See also:** [[SendGrid Responder user guide]]._
 
 ## Contents
 
@@ -38,7 +38,7 @@ You can get `token` from your Sendgrid account.
 <a name="sauna-setup-example" />
 ### Example
 
-We can enable this responder by placing following Avro configurations to the configuration directory (filename must have extension `.avro` or `.json`):
+We can enable this responder by placing the following Avro configurations to the configuration directory (the config files must use `.avro` or `.json` extensions):
 
 ```json
 {

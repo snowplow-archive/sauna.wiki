@@ -1,35 +1,27 @@
 <a name="top" />
 
-[**Home**](Home)
+[**HOME**](Home)
 
-Welcome to Sauna, the open-source decisioning and response framework from Snowplow Analytics.
+Welcome to **Sauna** - the open-source decisioning and response framework from [Snowplow Analytics](http://snowplowanalytics.com/)! Sauna brings decisioning and integration with third-party services to your digital event pipeline.
 
-Sauna brings decisioning and integration with third-party services to your digital event pipeline.
+## Quick navigation
 
-# For analysts and data scientists
+* [**Guide for Analysts**](Guide-for-analysts)
 
-Analysts and data scientists (and some data engineers) are the end users of Sauna: you want to use Sauna to automate responses to your event streams in third-party systems.
+Analysts, data scientists (and some data engineers) are the end users of Sauna. This set of guides provides an overview of Sauna responders that allow you to automate responses to your event streams in third-party systems.
 
-* [**GUIDE FOR ANALYSTS**](Guide-for-analysts)
+* [**Guide for Devops**](Guide-for-devops)
 
-# For devops and systems administrators
+These guides cover setting up Sauna and its' entities (observers, loggers and responders) as well as maintaining or upgrading an existing installation.
 
-If you are reading this, chances are that you are setting up Sauna for your company, or maintaining/upgrading an existing installation.
+* [**Guide for Developers**](Guide-for-developers)
 
-* [**GUIDE FOR DEVOPS**](Guide-for-devops)
+We welcome contributions to Sauna! These guides are for developers that wish to contribute to the core framework - or add a new integration.
 
-# For developers
+* [**Common Resources**](Common)
 
-We welcome contributions to Sauna! For developers looking to hack on Sauna (possibly adding a new integration?), this guide is for you.
+A set of pages useful regardless of what role you have.
 
-* [**GUIDE FOR DEVELOPERS**](Guide-for-developers)
+## Questions or need help?
 
-# Common resources
-
-Tihs wiki has a set of pages which are useful regardless of what role you have:
-
-* [**COMMON PAGES**](Common)
-
-# Questions or need help?
-
-Check out the Snowplow [Talk to us](https://github.com/snowplow/snowplow/wiki/Talk-to-us) page for different ways of getting in touch.
+Check out Snowplow's [Talk to us](https://github.com/snowplow/snowplow/wiki/Talk-to-us) page for different ways of getting in touch.

@@ -1,8 +1,8 @@
 <a name="top" />
 
-[**HOME**](Home) > [**GUIDE FOR DEVOPS**](Guide-for-devops) > [**SETTING UP SAUNA**](Setting-up-Sauna) > [**RESPONDERS**](Responders-setup-guide) > [**Optimizely Responder setup guide**](Optimizely-Responder-setup-guide)
+[**HOME**](Home) > [**GUIDE FOR DEVOPS**](Guide-for-devops) > [**SETTING UP SAUNA**](Setting-up-Sauna) > [**RESPONDERS**](Responders-setup-guide) > [**OPTIMIZELY RESPONDER SETUP GUIDE**](Optimizely-Responder-setup-guide)
 
-_See also:_ [[Optimizely Responder user guide]]
+_**See also:** [[Optimizely Responder user guide]]._
 
 ## Contents
 
@@ -18,7 +18,7 @@ _See also:_ [[Optimizely Responder user guide]]
 
 This responder lets you export user-level data from your event warehouse and upload this data to [Optimizely] [optimizely] in various formats for A/B testing.
 
-It consist of two independent features, which can be enabled using according configuration keys (see below):
+It consists of two independent features, which can be enabled using configuration keys (see below):
 
 * Dynamic Customers Profiles Upload
 * Targeting List upload
@@ -38,13 +38,10 @@ The Optimizely Responder must be configured using a self-describing Avro which v
 
 [iglu:com.snowplowanalytics.sauna.responders/OptimizelyConfig/avro/1-0-0][schema]
 
-Note that currently the `awsRegion`, used for importing data into Optimizely, **must** be set to `us-east-1`. 
-You can get `token` from your Optimizely account.
-
 <a name="sauna-setup-example" />
 ### Example
 
-We can enable this responder by placing following Avro configurations to the configuration directory (filename must have extension `.avro` or `.json`):
+We can enable this responder by placing the following Avro configurations to the configuration directory (the config files must use `.avro` or `.json` extensions):
 
 ```json
 {
@@ -62,6 +59,8 @@ We can enable this responder by placing following Avro configurations to the con
     }
 }
 ```
+
+Note that currently the `awsRegion` used for importing data into Optimizely **must** be set to `us-east-1`. You can get `token` from your Optimizely account.
 
 [optimizely]: https://www.optimizely.com/
 [schema]: https://github.com/snowplow/iglu-central/blob/master/schemas/com.snowplowanalytics.sauna.responders/OptimizelyConfig/avro/1-0-0

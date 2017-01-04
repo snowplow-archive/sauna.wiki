@@ -1,6 +1,6 @@
 <a name="top" />
 
-[**HOME**](Home) > [**GUIDE FOR DEVOPS**](Guide-for-devops) > [**SETTING UP SAUNA**](Setting-up-Sauna) > [**LOGGERS**](Loggers-setup-guide) > [**DynamoDB Logger setup guide**](DynamoDB-Logger-setup-guide)
+[**HOME**](Home) > [**GUIDE FOR DEVOPS**](Guide-for-devops) > [**SETTING UP SAUNA**](Setting-up-Sauna) > [**LOGGERS**](Loggers-setup-guide) > [**DYNAMODB LOGGER SETUP GUIDE**](DynamoDB-Logger-setup-guide)
 
 ## Contents
 
@@ -14,9 +14,9 @@
 <a name="overview" />
 ## Overview
 
-This logger sends manifestations about Sauna activity to a [DynamoDB](http://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html) table.
+This logger sends information about Sauna activity to a [DynamoDB](http://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html) table.
 
-A message to DynamoDB logger is structured, i.e. it can contain data with predefined scheme only. For the moment, it has following fields: `uid`, `name`, `status`, `description` and `lastModified`.
+A message to this logger is structured, i.e. it can only contain data conforming to a predefined scheme. For the moment, it has the following fields: `uid`, `name`, `status`, `description` and `lastModified`.
 
 <a name="compatibility" />
 ## Compatibility
@@ -41,7 +41,7 @@ The DynamoDB Logger must be configured using a self-describing Avro which valida
 <a name="sauna-setup-example" />
 ### Example
 
-We can enable this logger by placing following Avro configurations to the configuration directory (filename must have extension `.avro` or `.json`):
+We can enable this logger by placing the following Avro configurations to the configuration directory (the config files must use `.avro` or `.json` extensions):
 
 ```json
 {

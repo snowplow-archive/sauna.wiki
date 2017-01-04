@@ -1,13 +1,21 @@
-This section explains used terms meaning.
+[**HOME**](Home) > [**COMMON**](Common) > [**GLOSSARY**](Glossary)
 
-**Logger**
-Takes care about logging any action. Log may be structured or not. 
-Currently available loggers: HipChat, DynamoDb, Stdout, Muted.
+This section explains the meaning of terms used in Sauna.
 
 **Observer**
-Observer should keep an eye on some place where new files may appear, and trigger Responders to process new files. 
-Currently available observers: for local file system and for Amazon S3.
+
+Observers are Sauna's way of detecting incoming events. These entities wait for specific events to occur - when an event occurs, it is the observer's job to trigger the appropriate responder action.
+
+Currently available observers: local filesystem, for Amazon S3.
 
 **Responder**
-After new file appeared, Sauna should process it somehow, that's what a Responder does. 
+
+Responders carry out various actions whenever a Sauna observer detects a corresponding event.
+
 Currently available responders: Sendgrid, Optimizely.
+
+**Logger**
+
+Loggers catch messages sent by observers and responders, then log them to various sources. Logger messages can be structured (conform to a specified schema) or unstructured (plain strings).
+
+Currently available loggers: HipChat, DynamoDB, Stdout.

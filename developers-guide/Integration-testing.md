@@ -1,10 +1,10 @@
 <a name="top" />
 
-[**HOME**](Home) > [**GUIDE FOR DEVELOPERS**](Guide-for-developers) > [**Integration-testing**](Integration-testing)
+[**HOME**](Home) > [**GUIDE FOR DEVELOPERS**](Guide-for-developers) > [**INTEGRATION TESTING**](Integration-testing)
 
 ## Initial configuration
 
-Sauna integration tests depend on several settings that developer needs to provide. Some of them are required and some of them have Snowplow defaults, but can be overridden using environment variables. Here are these settings:
+Sauna's integration tests depend on several settings that need to be provided by the developer. Some of them are required and some of them have Snowplow defaults, but can be overridden using environment variables. Here are these settings:
 
 ### Amazon
 
@@ -30,47 +30,39 @@ Sauna integration tests depend on several settings that developer needs to provi
 
 Amazon Web Services have first-class support in Sauna. More specifically, we support AWS S3 observer from initial release.
 
-To run integration tests dependent on AWS S3 you may need restrictive as possible IAM Policy.
+To run integration tests dependent on AWS S3 you may need to set up an IAM Policy that's as restrictive as possible. In order to do this you will need to prepare a S3 bucket which pushes notifications to a configured AWS SQS queue.
 
-Before creating IAM policy, you need to create S3 bucket coupled with SQS queue to receive notifications:
+First of all, create the bucket and queue:
 
 ```bash
 $ aws s3api create-bucket --bucket sauna-integration-test-bucket
-```
 
-Please, note that AWS resource names are global, so you probably will need to replace `sauna-integration-test-bucket` and `sauna-integration-test-queue` with your actual bucket and queue names.
-
-Next step is to create SQS queue with a policy allowing S3 to push notifications into queue:
-
-Create a SQS queue (replace queue name with your's):
-
-```bash
 $ aws sqs create-queue --queue-name sauna-integration-test-queue
 ```
 
-Next, create file `snowplow-sauna-test-policy.json` with following content (notice that you need to replace `012345678912` with your 12-digit AWS Account Id and S3 bucket and SQS queue names):
+Please note that AWS resource names are global, so you will need to replace `sauna-integration-test-bucket` and `sauna-integration-test-queue` with your actual bucket and queue names.
+
+The next step is to allow S3 to push notifications into the SQS queue using a policy. Create a file called `snowplow-sauna-test-policy.json` with the following content (`012345678912` should be replaced with your 12-digit AWS Account Id, and S3 bucket and SQS queue names should be changed to yours'):
 
 ```json
 {
-    "Policy": "{\"Version\":\"2008-10-17\",\"Id\":\"snowplowanalytics-sauna-test-policy\",\"Statement\":[{\"Sid\":\"snowplowanalytics-sauna-queue-sid\",\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"*\"},\"Action\":\"SQS:SendMessage\",\"Resource\":\"arn:aws:sqs:us-east-1:012345678912:sauna-integration-test-queue\",\"Condition\":{\"ArnLike\":{\"aws:SourceArn\":\"arn:aws:s3:*:*:sauna-integration-test-bucket\"}}}]}"
+    "Policy": "{\"Version\":\"2008-10-17\",\"Id\":\"snowplow-sauna-test-policy\",\"Statement\":[{\"Sid\":\"snowplowanalytics-sauna-queue-sid\",\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"*\"},\"Action\":\"SQS:SendMessage\",\"Resource\":\"arn:aws:sqs:us-east-1:012345678912:sauna-integration-test-queue\",\"Condition\":{\"ArnLike\":{\"aws:SourceArn\":\"arn:aws:s3:*:*:sauna-integration-test-bucket\"}}}]}"
 }
 ```
 
-And run following command to apply above policy: 
+To apply this policy, run the following command:
 
 ```bash
 $ aws sqs set-queue-attributes --queue-url https://queue.amazonaws.com/012345678912/sauna-integration-test-queue --attributes file://snowplow-sauna-test-policy.json
 ```
 
-Last step in preparation is to make S3 push notifications to out queue.
-
-Create file `snowplow-sauna-test-notification.json` with following content:
+The last step is to make S3 push notifications to the queue. Create another file called `snowplow-sauna-test-notification.json` with the following content:
 
 ```json
 {
     "QueueConfigurations": [
         {
-            "Id": "snowplowanalytics-sauna-test-notification",
+            "Id": "snowplow-sauna-test-notification",
             "QueueArn": "arn:aws:sqs:us-east-1:719197435995:sauna-integration-test-queue",
             "Events": [
                 "s3:ObjectCreated:*"
@@ -80,15 +72,15 @@ Create file `snowplow-sauna-test-notification.json` with following content:
 }
 ```
 
-And run following command to apply above configuration: 
+And run the command below to apply this configuration:
 
 ```bash
 $ aws s3api put-bucket-notification-configuration --bucket sauna-integration-test-bucket --notification-configuration file://snowplow-sauna-test-notification.json
 ```
 
-## Policy
+### Policy
 
-And here's an example of an actual Policy that can list/put/delete S3 objects and send receive notifications to AWS SQS.
+Here's an example of a policy that can list/put/delete S3 objects and send/receive notifications to/from AWS SQS:
 
 ```json
 {
@@ -143,4 +135,4 @@ And here's an example of an actual Policy that can list/put/delete S3 objects an
 }
 ```
 
-Also don't forget to replace `012345678912` with your AWS Account ID and `sauna-integration-test-queue` and `sauna-integration-test-bucket` with SQS Queue and S3 Bucket respectively.
+Don't forget to replace `012345678912` with your AWS Account ID and `sauna-integration-test-queue` and `sauna-integration-test-bucket` with SQS Queue and S3 Bucket respectively.

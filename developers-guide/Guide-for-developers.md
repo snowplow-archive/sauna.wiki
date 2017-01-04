@@ -1,78 +1,60 @@
 <a name="top" />
 
-[**HOME**](Home) > [**Guide for developers**](Guide-for-developers)
+[**HOME**](Home) > [**GUIDE FOR DEVELOPERS**](Guide-for-developers)
 
 ## Who this guide is for
 
-We welcome contributions to Sauna! For developers looking to hack on Sauna (possibly adding a new integration?), this guide is for you.
+We welcome contributions to Sauna! This guide is for developers that wish to contribute to the core framework or add a new integration.
 
-**If you are a data engineer looking to integrate Sauna into ETL pipelines or similar, then please check out the [[Guide for analysts]] first.**
+*If you are a data engineer looking to integrate Sauna into ETL pipelines, please check out the [[Guide for analysts]] first.*
 
 ## Sauna architecture
 
-This guide is about 0.1.0 version.
+This guide covers Sauna v.0.1.0.
 
 [[/images/sauna-architecture.png]]
 
-Sauna 0.1.0 is built on top of [Akka] [akka] [Actor model] [actor-model], representing most of the core entities as actors - independent units of computation, storing a state and connection to parent computation and optionally children.
+Sauna 0.1.0 is built on top of the [Akka] [akka] [Actor model] [actor-model], representing most of its' core entities as *actors* - independent units of computation, storing a state and connection to parents and (optionally) children.
 
-## Settings
+## Configuration
 
-Sauna is configured using self-describing Avro entities.
+Sauna's entities are configured using self-describing Avro entities. The framework's `SaunaOptions` object contains a parser which parses command-line arguments and extracts `SaunaSettings`, which in turn are immutable snapshots of configurations.
 
-`SaunaOptions` object contains parser which parses command-line arguments and extracts `SaunaSettings`, which in turn are immutable snapshot of configuration.
+## Entities
 
-## Mediator
+### Mediator
 
-Sauna starts with root ["supvervisor"][supervisor] actor, called `Mediator`
-This is the most stateful actor, mediating other entities and routing messages between them.
-It stores a state with information about which events were sent to which entities to maintain a consistency and warn user if some events are lost (instead of just [awaiting][akka-ask] for response from responder, which can take extremely long time).
+Sauna starts with a root ["supervisor"][supervisor] actor, called `Mediator`. This is the most stateful actor, mediating other entities and routing messages between them. It stores a state with information about which events were sent to which entities to maintain consistency and warn the user if some events are lost (instead of just [awaiting][akka-ask] for response from the responder, which can take quite a while to process.)
 
-Unlike other actors, which can be crashed and immediately recovered - crash of `Mediator` should be equal to crash of whole application.
-This also means `Mediator` is essentially a singleton. So far Sauna can be run only on a single machine, but in future it will be a cluster, handled by similar mediator.
+Unlike other actors, which can immediately recover from a crash, a crash of `Mediator` is effectively a crash of the entire application. (This also means `Mediator` is essentially a singleton. So far Sauna can be run only on a single machine, but in the future it will be a cluster handled by a similar mediator.)
 
-`Mediator` holds references to all core entities: observers, responders and loggers. These core actors can send messages to `Mediator` by simply send it to `context.parent`.
-
-These references are constructed depending on `SaunaSettings` object, which is single argument of `Mediator` constructor.
+`Mediator` holds references to all core entities: observers, responders and loggers. These core actors can communicate with `Mediator` simply by sending a message to `context.parent`. The references are constructed depending on the `SaunaSettings` object, which is passed as an argument of `Mediator`'s constructor.
 
 ## Observers
 
-Observers are actors which are source of lowest-level events.
-Observer events are usually raw and not-necessary awaited by receiver, such as "file created" or "HTTP request recieved" or similar.
+Observers are actors which are a source of lowest-level events. **Observer events** are usually raw ("file created", "HTTP request received") and not necessary awaited by responders. Currently only two "batch" events - `LocalFilePublished` and `S3FilePublished` - are supported, both of which can be intercepted and processed by any of `Responder`s. In the future, we're planning to support a wide variety of different events coming from various SaaS vendors and applications, which can have streaming/batch/singleton/etc. nature. 
 
-In future, we're planning to support huge variety of different events coming from various SaaS vendors and applications, which can have streaming/batch/signleton/etc nature. 
-But currently only two "batch" events are supported: `LocalFilePublished` and `S3FilePublished`. Both can be intercepted and processed by any of `Responder`s.
+Usually when an `Observer` emits an event, it "bubbles" up to `Mediator` and then gets broadcasted to all `Responder`s, which in turn decide whether this event should be processed and acted on or skipped. Observer events must contain a `path` to an underlying file or S3 object, `streamContent` to iterate over the file's/object's content and `observer` to help `Mediator` keep track of sources that are currently processing events.
 
-Usually, when some `Observer` emitted event it bubbles up to `Mediator` and then broadcasted to all `Responder`s, which in turn can decide whether this event is something they should concern about (descrbed below) or just skip.
-
-Observer events must contain `path` to identify underlying file or S3 object, `streamContent` to iterate content and `observer` to help `Mediator` keep track sources of currently processing events.
-
-Observers can use some auxiliary constructs, such as dedicated threads to poll service.
+Observers can use some auxiliary constructs, such as dedicated threads to poll services.
 
 ## Responders
 
-Responders are bread and butter of Sauna.
-These entities contain processing logic and do most of the work.
+Responders are the bread and butter of Sauna. These entities contain processing logic and carry out various actions depending on events they receive. Each responder extends the `Responder[RE]` trait, where `RE` is a specific **responder event** type.
 
-Each responder extends `Responder[RE]` trait where `RE` is specific responder event.
-Responder event is an entity, which can be extracted by specific responder from observer event (described above).
-It means first step after `Responder` received broadcast message with **observer event** is to try to extract own **responder event**, using `extractEvent` method.
-
-If extraction is successful - extracted event will be passed to `process(responderEvent: RE): Unit` method, which contains all custom logic.
-`process` should be non-blocking and **must** send message inherited from `ResponderResult` when processing is finished.
+A responder event is an entity which can be extracted by a specific responder from an **observer event** (described above) using the `extractEvent` method. If the extraction is successful, the enriched event is passed to the extracted event will be passed to the `process` method which contains all custom logic. `process` should be non-blocking and **must** send a message inherited from `ResponderResult` when processing is finished.
 
 ## Apis
 
-Objects in this package are designed to communicate with third-party APIs.
-`Optimizely` and `Sendgrid` have implemented several necessary features.
-
+Objects in this package are designed to communicate with third-party APIs. `Optimizely` and `Sendgrid` have implemented several necessary features.
 
 ## Loggers
 
-Here you can find how to deliver information about received messaged somewhere. There are two types of message, structured `Manifestation` (it has several required field) and unstructured `Notification` (it is a simple wrapper over `String`).
+Loggers provide feedback to end users based on messages received from observers and/or responders. There are two types of messages:
+- Structured `Manifestation` (conforms to a specified schema; can have several required fields).
+- Unstructured `Notification` (a simple wrapper over `String`).
 
-`DynamodbLogger` can be used for structured messages, `HipchatLogger` - for unstructured, and `StdoutLogger` with `MutedLogger` - for both.
-
+`DynamodbLogger` can be used for structured messages, `HipchatLogger` - for unstructured, and `StdoutLogger` for both of them at once.
 
 ## Utils
 

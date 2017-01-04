@@ -1,6 +1,6 @@
 <a name="top" />
 
-[**HOME**](Home) > [**GUIDE FOR DEVOPS**](Guide-for-devops) > [**SETTING UP SAUNA**](Setting-up-Sauna) > [**OBSERVERS**](Observers-setup-guide) > [**Local Filesystem Observer setup guide**](Local-Filesystem-Observer-setup-guide)
+[**HOME**](Home) > [**GUIDE FOR DEVOPS**](Guide-for-devops) > [**SETTING UP SAUNA**](Setting-up-Sauna) > [**OBSERVERS**](Observers-setup-guide) > [**LOCAL FILESYSTEM OBSERVER SETUP GUIDE**](Local-Filesystem-Observer-setup-guide)
 
 ## Contents
 
@@ -14,7 +14,7 @@
 <a name="overview" />
 ## Overview
 
-This observer monitors a directory in the local filesystem for files landing; the arrival of files in the given path will trigger a responder action.
+This observer monitors a directory in the local filesystem - when a new file is created in the given path, Sauna will trigger a responder action.
 
 <a name="compatibility" />
 ## Compability
@@ -24,10 +24,10 @@ This observer was released in Sauna **version 0.1.0**.
 <a name="local-filesystem-setup" />
 ## Local filesystem setup
 
-Ensure:
+Ensure that:
 
-* The directory exists on the same machine as the Sauna server is running on
-* The directory is readable and writable (Sauna will delete file after it processed) by Sauna
+* The directory exists on the same machine as the Sauna server is running on;
+* The directory is readable and writable (as files will be deleted after they're processed) by Sauna.
 
 <a name="sauna-setup" />
 ## Sauna setup
@@ -42,7 +42,7 @@ The Local Filesystem Observer must be configured using a self-describing Avro wh
 <a name="sauna-setup-example" />
 ### Example
 
-We can enable this observer by placing following Avro configurations to the configuration directory (filename must have extension `.avro` or `.json`):
+We can enable this observer by placing the following Avro configurations to the configuration directory (the config files must use `.avro` or `.json` extensions):
 
 ```json
 {
@@ -58,7 +58,6 @@ We can enable this observer by placing following Avro configurations to the conf
 }
 ```
 
-`id` must be unique among all configuration files.
-Filename can be anything, but must contain `.avro` (or `.json`) extension.
+The observer's `id` must be unique among all configuration files.
 
 [schema]: https://github.com/snowplow/iglu-central/blob/master/schemas/com.snowplowanalytics.sauna.observers/LocalFilesystemConfig/avro/1-0-0

@@ -1,6 +1,6 @@
 <a name="top" />
 
-[**HOME**](Home) > [**GUIDE FOR DEVOPS**](Guide-for-devops) > [**SETTING UP SAUNA**](Setting-up-Sauna) > [**LOGGERS**](Loggers-setup-guide) > [**Stdout Logger setup guide**](Stdout-Logger-setup-guide)
+[**HOME**](Home) > [**GUIDE FOR DEVOPS**](Guide-for-devops) > [**SETTING UP SAUNA**](Setting-up-Sauna) > [**LOGGERS**](Loggers-setup-guide) > [**STDOUT LOGGER SETUP GUIDE**](Stdout-Logger-setup-guide)
 
 ## Contents
 
@@ -12,7 +12,7 @@
 <a name="overview" />
 ## Overview
 
-This logger can be used for both structured and unstructured messages. It writes messages in standard output stream.
+This logger can be used for both structured and unstructured messages. It writes messages to the standard output stream.
 
 <a name="compatibility" />
 ## Compatibility
@@ -27,4 +27,4 @@ Stdout Logger has no requirements for setup.
 <a name="sauna-setup" />
 ## Sauna setup
 
-Stdout Logger requires no setup and always enabled.
+Stdout Logger requires no setup and is always enabled.

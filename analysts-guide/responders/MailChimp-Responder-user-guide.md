@@ -1,6 +1,6 @@
 <a name="top" />
 
-[**HOME**](Home) > [**GUIDE FOR ANALYSTS**](Guide-for-analysts) > [**Responders**](Responders-for-analysts) > [**MailChimp Responder user guide**](MailChimp-Responder-user-guide)
+[**HOME**](Home) > [**GUIDE FOR ANALYSTS**](Guide-for-analysts) > [**RESPONDERS**](Responders-for-analysts) > [**MAILCHIMP RESPONDER USER GUIDE**](MailChimp-Responder-user-guide)
 
 **This responder has not yet been implemented.** 
 If you are interested in contributing this or sponsoring us to build this, please get in touch. 
@@ -61,7 +61,7 @@ Notes on this:
 * This is `v1`, version 1, of this responder path
 * Currently `tsv` (for tab-separated values) is the only supported input format
 * You must list each of the fields you want to upload after the `tsv:` prefix. You must include the `list_id`, `email_address` and `status` fields
-* For the full list of supported attributes see "Request body parameters" under ["Add a new list member"] [[mailchimp-add-new-list-member]
+* For the full list of supported attributes see "Request body parameters" under ["Add a new list member"] [mailchimp-add-new-list-member]
 * The location attributes should be prefixed with `location.`, e.g. `location.latitude`, `location.country_code`
 * Any attribute names which are not recognized will be treated as custom aka "merge" fields
 * You can add as many sub-folders as required to prevent clashes with other Sauna users in your organization
@@ -82,7 +82,7 @@ Where:
 
 * The order of `<attribute>`s exactly matches the order given in your `tsv:` file landing path
 * One of the columns must be for the `list_id`, one for `email_address`, and another must be for the `status`
-* For the full list of supported attributes, and their expected data types, see "Request body parameters" under ["Add a new list member"] [[mailchimp-add-new-list-member]
+* For the full list of supported attributes, and their expected data types, see "Request body parameters" under ["Add a new list member"] [mailchimp-add-new-list-member]
 * A subscriber's interests should be provided as a comma-separated string, like "9143cf3bd1,3a2a927344,f9c8f5f0ff"
 
 <a name="2-1-response-algorithm" />
@@ -105,7 +105,7 @@ Sauna will split each file into groups of 1,000 email subscribers. **Manoj we ca
 <a name="2-1-post" />
 ##### 2.1.4.2 Making the POST request
 
-For each group of subscribers, Sauna will make a [Batch Operations Request] [mailchimp-batch-operations] containing 1,000 `POST` requests to the `/lists/{list_id}/members` API endpoint.
+For each group of subscribers, Sauna will make a [Batch Operations Request][mailchimp-batch-operations] containing 1,000 `POST` requests to the `/lists/{list_id}/members` API endpoint.
 
 In terms of specific type transformations:
 
