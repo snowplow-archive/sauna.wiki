@@ -4,7 +4,7 @@
 
 Analysts, data scientists (and some data engineers) are the end users of Sauna. This set of guides provides an overview of Sauna responders that allow you to automate responses to your event streams in third-party systems.
 
-**The guides assumes that you already have Sauna installed and operational - if this is not yet the case, install the framework using the [[Guide for Devops]].**
+**The guides assumes that you already have Sauna installed and operational - if this is not yet the case, set up the platform using the [[Guide for Devops]].**
 
 ## Quick Navigation
 

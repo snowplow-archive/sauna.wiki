@@ -4,7 +4,7 @@
 
 ## Who this guide is for
 
-We welcome contributions to Sauna! This guide is for developers that wish to contribute to the core framework or add a new integration.
+We welcome contributions to Sauna! This guide is for developers that wish to contribute to the core platform or add a new integration.
 
 *If you are a data engineer looking to integrate Sauna into ETL pipelines, please check out the [[Guide for analysts]] first.*
 
@@ -18,7 +18,7 @@ Sauna 0.1.0 is built on top of the [Akka] [akka] [Actor model] [actor-model], re
 
 ## Configuration
 
-Sauna's entities are configured using self-describing Avro entities. The framework's `SaunaOptions` object contains a parser which parses command-line arguments and extracts `SaunaSettings`, which in turn are immutable snapshots of configurations.
+Sauna's entities are configured using self-describing Avro entities. The `SaunaOptions` object contains a parser which parses command-line arguments and extracts `SaunaSettings`, which in turn are immutable snapshots of configurations.
 
 ## Entities
 

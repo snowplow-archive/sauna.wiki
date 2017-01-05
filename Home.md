@@ -2,7 +2,7 @@
 
 [**HOME**](Home)
 
-Welcome to **Sauna** - the open-source decisioning and response framework from [Snowplow Analytics](http://snowplowanalytics.com/)! Sauna brings decisioning and integration with third-party services to your digital event pipeline.
+Welcome to **Sauna** - the open-source decisioning and response platform from [Snowplow Analytics](http://snowplowanalytics.com/)! Sauna brings decisioning and integration with third-party services to your digital event pipeline.
 
 ## Quick navigation
 
@@ -16,7 +16,7 @@ These guides cover setting up Sauna and its' entities (observers, loggers and re
 
 * [**Guide for Developers**](Guide-for-developers)
 
-We welcome contributions to Sauna! These guides are for developers that wish to contribute to the core framework - or add a new integration.
+We welcome contributions to Sauna! These guides are for developers that wish to contribute to the core platform - or add a new integration.
 
 * [**Common Resources**](Common)
 

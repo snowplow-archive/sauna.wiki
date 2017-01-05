@@ -8,7 +8,7 @@ You should have [Java Runtime Environment 8][jre8] installed.
 
 ## Installing Sauna
 
-You can download an archive containing a Sauna fatjar from our Bintray [repository][download] or clone the repo from Github and compile the framework yourself (`sbt assembly` or whatever you prefer).
+You can download an archive containing a Sauna fatjar from our Bintray [repository][download] or clone the repo from Github and compile Sauna yourself (`sbt assembly` or whatever you prefer).
 
 ## Running Sauna
 

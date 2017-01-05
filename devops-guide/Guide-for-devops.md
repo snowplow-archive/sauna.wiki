@@ -9,4 +9,4 @@ If you want to understand Sauna better before starting, check out the following 
 * The [[Guide for Analysts]] explains how your analysts and data scientists will be using Sauna.
 * The [[Guide for Developers]] details the technical architecture of Sauna.
 
-To get started with the framework, please proceed to [**Setting up Sauna**](Setting-up-Sauna).
+To get started with the platform, please proceed to [**Setting up Sauna**](Setting-up-Sauna).
