@@ -128,7 +128,7 @@ Assuming that the Amazon Kinesis Observer receives the following command:
 }
 ```
 
-And assuming that the current time is within 20 minutes (1,200,000 ms) of "2017-01-02T19:14:42Z", then:
+And assuming that the current time is within 20 minutes (1,200,000 ms) of 2017-01-02T19:14:42Z, then:
 
 * Sauna will ask HipChat to send a plaintext message "HipChat is awesome!" to its Devops chatroom, to be written against a yellow background and notifying all recipients
 * Whether or not the notification was successfully sent by HipChat wil be reported to any configured Sauna loggers
