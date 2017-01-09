@@ -29,7 +29,7 @@ This responder lets you communicate with your colleagues or partners via the [Hi
 Currently this responder only supports one action:
 
 | Type    | Identifier                                          | Action performed in HipChat               |
-|---------------------------------------------------------------|-------------------------------------------|
+|---------|-----------------------------------------------------|-------------------------------------------|
 | Command | `com.hipchat.sauna.commands/send_room_notification` | Sends a notification to a room in HipChat |
 
 <a name="send-room-notification" />
