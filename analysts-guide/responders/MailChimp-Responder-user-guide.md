@@ -48,7 +48,7 @@ Currently this responder only supports one action:
 This responder path lets you upload email subscribers into one or more MailChimp lists. This responder path uses the MailChimp [Lists API] [mailchimp-lists-api], with MailChimp's [batch operations] [mailchimp-batch-operations] capability for improved performance.
 
 <a name="2-1-file-landing-path" />
-#### 2.2.1 File landing path
+#### 2.1.1 File landing path
 
 The format for the path where files should land is:
 
@@ -67,7 +67,7 @@ Notes on this:
 * You can add as many sub-folders as required to prevent clashes with other Sauna users in your organization
 
 <a name="2-1-file-input-format" />
-#### 2.2.3 File input format
+#### 2.1.3 File input format
 
 At the responder path, you must upload files which contain:
 

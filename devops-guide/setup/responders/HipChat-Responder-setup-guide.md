@@ -18,7 +18,7 @@ _See also:_ [[HipChat Responder user guide]]
 <a name="overview" />
 ## Overview
 
-This responder lets you communicate with your colleagues or partners via the [HipChat] [hipchat] IM platform.
+This responder lets you communicate with your colleagues or partners via the [HipChat] [hipchat] messaging platform.
 
 <a name="compatibility" />
 ## Compatibility
@@ -42,7 +42,9 @@ The HipChat Responder must be configured using a self-describing Avro which vali
 
 Where:
 
-* xxx
+* `accessToken` is the HipChat authentication token providing access to a specific room
+
+Note to Rostyslav - renamed from `authToken` given HipChat call it `accessToken`.
 
 <a name="sauna-setup-example" />
 ### Example
@@ -57,7 +59,7 @@ We can enable this responder by placing following Avro configurations in the con
         "enabled": true,
         "id": "com.acme.MyHipchatResponder",
         "parameters": {
-            "authToken": "vewxR9MgcPGpbfwxceDFx9p6LbMHUkdE9ZTcPRPq"
+            "accessToken": "vewxR9MgcPGpbfwxceDFx9p6LbMHUkdE9ZTcPRPq"
         }
     }
 }

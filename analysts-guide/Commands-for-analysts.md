@@ -14,7 +14,7 @@ Here are some example commands:
 
 Commands are represented by a self-describing JSON, which itself contains two self-describing JSONs:
 
-```javascript
+```json
 {
   "schema": "iglu:com.snowplowanalytics.sauna.commands/command/jsonschema/1-0-0",
   "data": {
