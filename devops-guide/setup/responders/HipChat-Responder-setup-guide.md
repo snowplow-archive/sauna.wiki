@@ -66,7 +66,7 @@ We can enable this responder by placing following Avro configurations in the con
         "enabled": true,
         "id": "com.acme.MyHipchatResponder",
         "parameters": {
-            "accessToken": "vewxR9MgcPGpbfwxceDFx9p6LbMHUkdE9ZTcPRPq"
+            "authToken": "vewxR9MgcPGpbfwxceDFx9p6LbMHUkdE9ZTcPRPq"
         }
     }
 }
