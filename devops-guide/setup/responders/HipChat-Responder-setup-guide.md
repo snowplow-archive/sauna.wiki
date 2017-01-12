@@ -47,11 +47,7 @@ The HipChat Responder must be configured using a self-describing Avro which vali
 
 [iglu:com.snowplowanalytics.sauna.responders/hipchat_config/avro/1-0-0](https://xxx)
 
-Where:
-
-* `accessToken` is the HipChat authentication token providing access to a specific room
-
-Note to Rostyslav - renamed from `authToken` given HipChat call it `accessToken`.
+Where `authToken` is the HipChat authentication token providing access to a specific room.
 
 <a name="sauna-setup-example" />
 ### Example
