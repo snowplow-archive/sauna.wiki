@@ -28,7 +28,14 @@ This responder will be released in Sauna **version TBC**.
 <a name="hipchat-setup" />
 ## HipChat setup
 
-ADD INSTRUCTIONS ON CONFIGURING HIPCHAT.
+* Login to HipChat as an administrator
+* Click on Integrations in the secondary navigation
+* From the dropdown on the left, choose the room you want to be able to send notifications to via Sauna
+* Click on Build your own integration
+* Add a name for your integration, e.g. Sauna and click Create
+* On the next screen, look for `https://snowplowanalytics.hipchat.com/v2/room/3478021/notification?auth_token=<< TOKEN >>`. You will need the `<< TOKEN >>` value below
+
+**Please note that this setup only authenticates the HipChat Responder to a single room. Commands to send notifications to another room, and non-notification-related HipChat commands, will fail.**
 
 <a name="sauna-setup" />
 ## Sauna setup
