@@ -137,4 +137,4 @@ And assuming that the current time is within 20 minutes (1,200,000 ms) of 2017-0
 [hipchat-api-v2]: https://www.hipchat.com/docs/apiv2
 [api-rate-limits]: https://developer.atlassian.com/hipchat/guide/hipchat-rest-api/api-rate-limits
 
-[schema]: xxx
+[schema]: https://github.com/snowplow/iglu-central/blob/master/schemas/com.hipchat.sauna.commands/send_room_notification/jsonschema/1-0-0
