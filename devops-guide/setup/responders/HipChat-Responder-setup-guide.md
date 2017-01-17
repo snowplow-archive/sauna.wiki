@@ -45,7 +45,7 @@ This responder will be released in Sauna **version TBC**.
 
 The HipChat Responder must be configured using a self-describing Avro which validates against this JSON Schema:
 
-[iglu:com.snowplowanalytics.sauna.responders/hipchat_config/avro/1-0-0](https://xxx)
+[iglu:com.snowplowanalytics.sauna.responders/HipchatConfig/avro/1-0-0](https://github.com/snowplow/iglu-central/blob/master/schemas/com.snowplowanalytics.sauna.responders/HipchatConfig/avro/1-0-0)
 
 Where `authToken` is the HipChat authentication token providing access to a specific room.
 
