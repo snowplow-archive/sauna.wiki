@@ -76,7 +76,8 @@ We can enable this observer by placing following Avro configurations to the conf
                 "region": "us-west-2",
                 "streamName": "acme-sauna-prioritycommands",
                 "maxRecords": 100,
-                "initialPosition": "TRIM_HORIZON"
+                "initialPosition": "TRIM_HORIZON",
+                "initialPositionModifiers": null
             }
         }
     }
