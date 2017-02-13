@@ -14,6 +14,7 @@
   - 4.2 [Example](#sauna-setup-example)
 - 5. [Required AWS resources](#required-resources)
 - 6. [Troubleshooting](#troubleshooting)
+  - 6.1 [IAM permissions](#iam-permissions)
   - 6.1 [Preserving checkpoints](#troubleshooting-checkpoints)
 
 <a name="overview" />
@@ -76,8 +77,10 @@ We can enable this observer by placing following Avro configurations to the conf
                 "region": "us-west-2",
                 "streamName": "acme-sauna-prioritycommands",
                 "maxRecords": 100,
-                "initialPosition": "TRIM_HORIZON",
-                "initialPositionModifiers": null
+                "initialPosition": "AT_TIMESTAMP",
+                "initialPositionModifiers": {
+                    "timestamp": "1486998718968"
+                }
             }
         }
     }
@@ -91,7 +94,8 @@ Where:
 * `kinesis.region` is the AWS region containing your stream
 * `kinesis.streamName` is the name of the Kinesis stream
 * `kinesis.maxRecords` is the maximum number of records to get from Kinesis per call to `GetRecords`
-* `kinesis.initialPosition` only affects the first run of this Sauna responder. If set to `LATEST`, this responder will start processing only the most recent records; `TRIM_HORIZON` starts with the oldest records in the stream
+* `kinesis.initialPosition` only affects the first run of this Sauna responder. If set to `LATEST`, this responder will start processing only the most recent records; `TRIM_HORIZON` starts with the oldest records in the stream; and `AT_TIMESTAMP` starts with the earliest record pushed after a specific timestamp
+* `kinesis.initialPositionModifiers` is the timestamp (as the Unix epoch date with precision in milliseconds) used with the `AT_TIMESTAMP` initial position mode. (If `initialPosition` is set to `LATEST` or `TRIM_HORIZON`, `initialPositionModifiers` are ignored and should be set to `null`)
 
 <a name="required-resources" />
 ## Required AWS resources
@@ -102,6 +106,17 @@ To keep track of progress in processing these records, the KCL creates and manag
 
 <a name="troubleshooting" />
 ## Troubleshooting
+
+<a name="iam-permissions" />
+### IAM permissions
+
+The Kinesis observer implements a stream consumer which, besides retrieving data records, uses an Amazon DynamoDB table to store the application state and uploads metrics to CloudWatch. Therefore, the user whose credentials are provided in the config should have the following permissions:
+
+- **Kinesis**: `DescribeStream`, `GetRecords`, `GetShardIterator`
+- **DynamoDB**: `CreateTable`, `DescribeTable`, `GetItem`, `PutItem`, `Scan`, `UpdateItem`, `DeleteItem`
+- **CloudWatch**: `PutMetricData`
+
+A policy that grants the above permissions can be found in [the IAM section][iam] of the Kinesis Developer Guide.
 
 <a name="troubleshooting-checkpoints" />
 ### Preserving checkpoints
@@ -117,3 +132,4 @@ As described in [Required AWS resources](#required-resources) above, the observe
 [kcl]: http://docs.aws.amazon.com/streams/latest/dev/developing-consumers-with-kcl.html
 [dynamodb]: https://aws.amazon.com/dynamodb/
 [schema]: https://github.com/snowplow/iglu-central/blob/master/schemas/com.snowplowanalytics.sauna.observers/AmazonKinesisConfig/avro/1-0-0
+[iam]: http://docs.aws.amazon.com/streams/latest/dev/learning-kinesis-module-one-iam.html
