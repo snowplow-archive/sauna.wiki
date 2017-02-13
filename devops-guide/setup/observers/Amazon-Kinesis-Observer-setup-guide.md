@@ -15,7 +15,7 @@
 - 5. [Required AWS resources](#required-resources)
 - 6. [Troubleshooting](#troubleshooting)
   - 6.1 [IAM permissions](#iam-permissions)
-  - 6.1 [Preserving checkpoints](#troubleshooting-checkpoints)
+  - 6.2 [Preserving checkpoints](#troubleshooting-checkpoints)
 
 <a name="overview" />
 ## Overview
