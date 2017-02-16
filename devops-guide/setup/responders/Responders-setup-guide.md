@@ -16,6 +16,7 @@ The available responders which you can configure are as follows:
 
   - [[Optimizely | Optimizely-Responder-setup-guide]]
   - [[SendGrid | SendGrid-Responder-setup-guide]]
-  - *[[Urban Airship (WIP) | Urban-Airship-Responder-setup-guide]]*
   - *[[HipChat (WIP) | HipChat-Responder-setup-guide]]*
+  - *[[Slack (WIP) | Slack-Responder-setup-guide]]*
+  - *[[Urban Airship (WIP) | Urban-Airship-Responder-setup-guide]]*
   - *[[MailChimp (WIP) | MailChimp-Responder-setup-guide]]*
