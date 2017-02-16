@@ -5,8 +5,9 @@
 - [[Responders | Responders-for-analysts]]
   - [[Optimizely | Optimizely-Responder-user-guide]]
   - [[SendGrid | SendGrid-Responder-user-guide]]
-  - *[[Urban Airship (WIP) | Urban-Airship-Responder-user-guide]]*
   - *[[HipChat (WIP) | HipChat-Responder-user-guide]]*
+  - *[[Slack (WIP) | Slack-Responder-user-guide]]*
+  - *[[Urban Airship (WIP) | Urban-Airship-Responder-user-guide]]*
   - *[[MailChimp (WIP) | MailChimp-Responder-user-guide]]*
 
 ### [[Guide for Devops|Guide-for-devops]]
@@ -18,8 +19,9 @@
 - [Responders](Responders-setup-guide)  
   - [[Optimizely | Optimizely-Responder-setup-guide]]
   - [[SendGrid | SendGrid-Responder-setup-guide]]
-  - *[[Urban Airship (WIP) | Urban-Airship-Responder-setup-guide]]*
   - *[[HipChat (WIP) | HipChat-Responder-setup-guide]]*
+  - *[[Slack (WIP) | Slack-Responder-setup-guide]]*
+  - *[[Urban Airship (WIP) | Urban-Airship-Responder-setup-guide]]*
   - *[[MailChimp (WIP) | MailChimp-Responder-setup-guide]]*
 - [Loggers](Loggers-setup-guide)
   - [[Stdout | Stdout-Logger-setup-guide]]
