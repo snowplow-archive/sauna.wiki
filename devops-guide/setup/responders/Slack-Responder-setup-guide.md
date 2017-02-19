@@ -34,9 +34,9 @@ The Slack responder uses [incoming webhooks][incoming-webhooks] - simple integra
 
 - Go to _Manage → Custom Integrations → Incoming WebHooks → Add Configuration_, or use [this link] [new-incoming-webhook] to jump to the page immediately.
 
-- Specify the channel that you want to send messages to (e.g. #general), then click on _Add Incoming Webhooks Integration_ to create a new webhook.
+- Specify the channel that you want to send messages to (e.g. `#general`), then click on _Add Incoming Webhooks Integration_ to create a new webhook.
 
-- Scroll down to the **Integration Settings** section and copy the Webhook URL to the Sauna config. The responder should now be able to send messages to the Slack channel you've specified previously.
+- Scroll down to the **Integration Settings** section and copy the Webhook URL to the Sauna config. It should be of the form `https://hooks.slack.com/services/Txxx/Byyy/ZZZ` The responder should now be able to send messages to the Slack channel that you've specified previously.
 
 <a name="sauna-setup" />
 ## Sauna setup
@@ -46,7 +46,7 @@ The Slack responder uses [incoming webhooks][incoming-webhooks] - simple integra
 
 The Slack Responder must be configured using a self-describing Avro which validates against this JSON Schema:
 
-[iglu:com.snowplowanalytics.sauna.responders/SlackConfig/avro/1-0-0](https://github.com/snowplow/iglu-central/blob/master/schemas/com.snowplowanalytics.sauna.responders/SlackConfig/avro/1-0-0)
+[iglu:com.snowplowanalytics.sauna.responders/SlackConfig/avro/1-0-0] [schema]
 
 <a name="sauna-setup-example" />
 ### Example
@@ -61,7 +61,7 @@ The responder can be enabled by placing the following Avro config in the configu
         "enabled": true,
         "id": "com.acme.MySlackResponder",
         "parameters": {
-            "webhookUrl": "https://hooks.slack.com/services/T00000000/B00000000/XXXXXXXXXXXXXXXXXXXXXXXX"
+            "webhookUrl": "https://hooks.slack.com/services/Txxx/Byyy/ZZZ"
         }
     }
 }
@@ -70,3 +70,5 @@ The responder can be enabled by placing the following Avro config in the configu
 [slack]: https://slack.com/
 [incoming-webhooks]: https://api.slack.com/incoming-webhooks
 [new-incoming-webhook]: https://my.slack.com/services/new/incoming-webhook/
+
+[schema]: https://github.com/snowplow/iglu-central/blob/master/schemas/com.snowplowanalytics.sauna.responders/SlackConfig/avro/1-0-0
