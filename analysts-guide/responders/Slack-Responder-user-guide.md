@@ -38,7 +38,7 @@ Currently this responder only supports one action:
 <a name="2-1-overview" />
 #### 2.1.1 Overview
 
-This responder command lets you send a message to a Slack channel or user. The command uses Slack's [message format for webhooks](https://api.slack.com/incoming-webhooks#sending_messages) and supports optional [message attachments](https://api.slack.com/docs/message-attachments). 
+This responder command lets you send a message to a Slack channel or user. The command uses Slack's [message format for webhooks](https://api.slack.com/incoming-webhooks#sending_messages) and supports optional [message attachments](https://api.slack.com/docs/message-attachments).
 
 Like all real-time responder actions, this action is triggered by a well-structured JSON command being received by a compatible observer. 
 
