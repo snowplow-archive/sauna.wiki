@@ -45,7 +45,7 @@ Like all real-time responder actions, this action is triggered by a well-structu
 <a name="2-1-command-format" />
 #### 2.1.3 Command format
 
-The command must be configured using a self-describing JSON Schema which validates against this Schema:
+The command must be configured using a self-describing JSON Schema which validates against this schema:
 
 [iglu:com.slack.sauna.commands/send_message/jsonschema/1-0-0][schema]
 
@@ -69,21 +69,21 @@ Here is a simple example command:
 
 Where:
 
-* `channel` is the channel to send the message to - this overrides the default channel set in the webhook's configuration. Users are also considered channels, i.e. `"channel": "@TheUser"` will send a direct message to `TheUser`.
-* `username` is the username used by the webhook. Also overrides the default setting.
-* `icon_emoji` is an emoji used as the webhook's avatar. Also overrides the default setting. Alternatively, `icon_url` can be used to link to an external image.
-* `text` is the body of the message - this is the only required field. Slack messages support [various formatting options](https://get.slack.help/hc/en-us/articles/202288908-Format-your-messages#bot-message-formatting).
+* `channel` is the channel to send the message to - if set, this overrides the default channel set in the webhook's configuration. Users are also considered channels, i.e. `"channel": "@TheUser"` will send a direct message to `TheUser`
+* `username` is the username used by the webhook. If set, this also overrides the default setting
+* `icon_emoji` is an emoji used as the webhook's avatar. If set, this also overrides the default setting. Alternatively, `icon_url` can be used to link to an external image
+* `text` is the body of the message - this is the only required field. Slack messages support [various formatting options](https://get.slack.help/hc/en-us/articles/202288908-Format-your-messages#bot-message-formatting)
 
 <a name="2-1-response-algorithm" />
 #### 2.1.4 Response algorithm
 
 Sauna will take each command and:
 
-1. Validate it as a valid send message command.
-2. If it is not valid, this will be reported to any configured Sauna loggers.
-3. If it is valid, Sauna will attempt to send the notification using a Slack webhook specified in the responder's configuration.
-4. If the API reports success, this will be reported to any configured Sauna loggers.
-5. If the API reports failure, this will be reported to any configured Sauna loggers but no retry will be attempted.
+1. Validate it as a valid send message command
+2. If it is not valid, this will be reported to any configured Sauna loggers
+3. If it is valid, Sauna will attempt to send the notification using a Slack webhook specified in the responder's configuration
+4. If the API reports success, this will be reported to any configured Sauna loggers
+5. If the API reports failure, this will be reported to any configured Sauna loggers but no retry will be attempted
 
 In the case of failure, we do not attempt retry, even in the case of us temporarily exceeding [API rate limits] [api-rate-limits], because this could block other non-Slack-related commands in the observed stream from executing.
 
@@ -127,7 +127,7 @@ And assuming that the current time is within 20 minutes (1,200,000 ms) of 2017-0
 
 * Sauna will use a Slack webhook to send a message to `#devops` that will look as follows:
 
-![Slack message example](http://i.imgur.com/mLkq2tp.png)
+[[/images/slack-responder-example.png]]
 
 * Whether or not the notification was successfully sent by Slack wil be reported to any configured Sauna loggers.
 
