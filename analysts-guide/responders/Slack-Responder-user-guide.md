@@ -13,7 +13,7 @@ _See also:_ [[Slack Responder setup guide]]
   - 2.1 [Send message (real-time)](#send-message)
     - 2.1.1 [Overview](#2-1-overview)
     - 2.1.2 [Command format](#2-1-command-format)
-    - 2.1.3 [Example command](#2-2-example-command)
+    - 2.1.3 [Example commands](#2-2-example-commands)
     - 2.1.4 [Response algorithm](#2-1-response-algorithm)
     - 2.1.5 [Usage examples](#2-1-usage-examples)
       - 2.1.5.1 [Kinesis stream](#2-1-kinesis-stream)
@@ -49,8 +49,8 @@ The command must be configured using a self-describing JSON Schema which validat
 
 [iglu:com.slack.sauna.commands/send_message/jsonschema/1-0-0][schema]
 
-<a name="2-1-example-command" />
-#### 2.1.3 Example command
+<a name="2-1-example-commands" />
+#### 2.1.3 Example commands
 
 Here is a simple example command:
 
@@ -72,7 +72,54 @@ Where:
 * `channel` is the channel to send the message to - if set, this overrides the default channel set in the webhook's configuration. Users are also considered channels, i.e. `"channel": "@TheUser"` will send a direct message to `TheUser`
 * `username` is the username used by the webhook. If set, this also overrides the default setting
 * `icon_emoji` is an emoji used as the webhook's avatar. If set, this also overrides the default setting. Alternatively, `icon_url` can be used to link to an external image
-* `text` is the body of the message - this is the only required field. Slack messages support [various formatting options](https://get.slack.help/hc/en-us/articles/202288908-Format-your-messages#bot-message-formatting)
+* `text` is the body of the message. Slack messages support [various formatting options](https://get.slack.help/hc/en-us/articles/202288908-Format-your-messages#bot-message-formatting)
+
+The responder also supports Slack attachments - optional footers containing richly formatted text, links and images. To add an attachment to your message, simply add an `attachments` array to your command's data containing one or more attachments - for instance,
+
+```json
+{
+    "schema": "iglu:com.slack.sauna.commands/send_message/jsonschema/1-0-0",
+    "data": {
+        "username": "sauna-bot",
+        "icon_emoji": ":rocket:",
+        "attachments": [
+            {
+                "fallback": "Awesome Project build failing! [ReferenceError - UI is not defined]",
+                "color": "danger",
+                "title": "Build failing!",
+                "text": "<https://example.com|ReferenceError> - UI is not defined",
+                "fields": [
+                    {
+                        "title": "Project",
+                        "value": "Awesome Project",
+                        "short": true
+                    },
+                    {
+                        "title": "Changeset",
+                        "value": "<https://example.com|d190bf4>", 
+                        "short": true
+                    }
+                ]
+            }
+        ]
+     }
+}
+```
+
+Where:
+
+* `fallback` is required alt text to be shown in clients that don't support attachments.
+* `color` is the color of the border along the left side of the message attachment - this can be one of `good`/`warning`/`danger` or any hex color code.
+* `text` is the attachment's contents - these can be formatted using Markdown-like syntax, similar to message bodies.
+* `title` is the attachment's title - larger, bold text displayed in the message's header.
+* `fields` is an array of small key/value pairs that will be displayed as a table in the attachment. These pairs can contain three fields:
+    * `title` - the field's heading; automatically bolded, does not support markup.
+    * `value` - the field's value; can contain standard markup.
+    * `short` - an optional flag; if set to `true`, a field will be displayed inline alongside other fields.
+
+This message will look as follows:
+
+[[/images/slack-responder-attachment-example.png]]
 
 <a name="2-1-response-algorithm" />
 #### 2.1.4 Response algorithm
@@ -115,7 +162,7 @@ Assuming that the Amazon Kinesis Observer receives the following command:
       "data": {
         "channel": "#devops",
         "username": "sauna-bot",
-        "icon_emoji": ":rocket:",
+        "icon_url": "https://slack-assets2.s3-us-west-2.amazonaws.com/f5d6f/img/emoji_2016_06_08/apple/1f680.png",
         "text": "This message appears in #devops and comes from *sauna-bot*!"
       }
     }
