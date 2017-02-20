@@ -56,14 +56,14 @@ Here is a simple example command:
 
 ```json
 {
-    "schema": "iglu:com.slack.sauna.commands/send_message/jsonschema/1-0-0",
+  "schema": "iglu:com.slack.sauna.commands/send_message/jsonschema/1-0-0",
 
-    "data": {
-        "channel": "#devops",
-        "username": "sauna-bot",
-        "icon_emoji": ":rocket:",
-        "text": "This message appears in #devops and comes from *sauna-bot*!"
-    }
+  "data": {
+    "channel": "#devops",
+    "username": "sauna-bot",
+    "icon_emoji": ":rocket:",
+    "text": "This message appears in #devops and comes from *sauna-bot*!"
+  }
 }
 ```
 
@@ -78,31 +78,32 @@ The responder also supports Slack attachments - optional footers containing rich
 
 ```json
 {
-    "schema": "iglu:com.slack.sauna.commands/send_message/jsonschema/1-0-0",
-    "data": {
-        "username": "sauna-bot",
-        "icon_emoji": ":rocket:",
-        "attachments": [
-            {
-                "fallback": "Awesome Project build failing! [ReferenceError - UI is not defined]",
-                "color": "danger",
-                "title": "Build failing!",
-                "text": "<https://example.com|ReferenceError> - UI is not defined",
-                "fields": [
-                    {
-                        "title": "Project",
-                        "value": "Awesome Project",
-                        "short": true
-                    },
-                    {
-                        "title": "Changeset",
-                        "value": "<https://example.com|d190bf4>", 
-                        "short": true
-                    }
-                ]
-            }
+  "schema": "iglu:com.slack.sauna.commands/send_message/jsonschema/1-0-0",
+
+  "data": {
+    "username": "sauna-bot",
+    "icon_emoji": ":rocket:",
+    "attachments": [
+      {
+        "fallback": "Awesome Project build failing! [ReferenceError - UI is not defined]",
+        "color": "danger",
+        "title": "Build failing!",
+        "text": "<https://example.com|ReferenceError> - UI is not defined",
+        "fields": [
+          {
+            "title": "Project",
+            "value": "Awesome Project",
+            "short": true
+          },
+          {
+            "title": "Changeset",
+            "value": "<https://example.com|d190bf4>", 
+            "short": true
+          }
         ]
-     }
+      }
+    ]
+  }
 }
 ```
 
@@ -145,6 +146,7 @@ Assuming that the Amazon Kinesis Observer receives the following command:
 ```json
 {
   "schema": "iglu:com.snowplowanalytics.sauna.commands/command/jsonschema/1-0-0",
+
   "data": {
     "envelope": {
       "schema": "iglu:com.snowplowanalytics.sauna.commands/envelope/jsonschema/1-0-0",
