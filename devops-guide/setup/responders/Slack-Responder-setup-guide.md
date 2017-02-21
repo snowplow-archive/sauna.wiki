@@ -61,6 +61,7 @@ The responder can be enabled by placing the following Avro config in the configu
         "enabled": true,
         "id": "com.acme.MySlackResponder",
         "parameters": {
+            "sendMessageEnabled": true,
             "webhookUrl": "https://hooks.slack.com/services/Txxx/Byyy/ZZZ"
         }
     }
