@@ -155,8 +155,9 @@ Assuming that the Amazon Kinesis Observer receives the following command:
         "whenCreated": "2017-01-02T19:14:42Z",
         "execution": {
           "semantics": "AT_LEAST_ONCE",
-          "timeToLive": 1200000
-        }
+          "timeToLive": null
+        },
+        "tags": {}
       }
     },
     "command": {
