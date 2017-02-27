@@ -18,5 +18,6 @@ The available responders which you can configure are as follows:
   - [[SendGrid | SendGrid-Responder-setup-guide]]
   - *[[HipChat (WIP) | HipChat-Responder-setup-guide]]*
   - *[[Slack (WIP) | Slack-Responder-setup-guide]]*
+  - *[[PagerDuty (WIP) | PagerDuty-Responder-setup-guide]]*
   - *[[Urban Airship (WIP) | Urban-Airship-Responder-setup-guide]]*
   - *[[MailChimp (WIP) | MailChimp-Responder-setup-guide]]*

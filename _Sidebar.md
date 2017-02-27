@@ -7,6 +7,7 @@
   - [[SendGrid | SendGrid-Responder-user-guide]]
   - *[[HipChat (WIP) | HipChat-Responder-user-guide]]*
   - *[[Slack (WIP) | Slack-Responder-user-guide]]*
+  - *[[PagerDuty (WIP) | PagerDuty-Responder-user-guide]]*
   - *[[Urban Airship (WIP) | Urban-Airship-Responder-user-guide]]*
   - *[[MailChimp (WIP) | MailChimp-Responder-user-guide]]*
 
@@ -21,6 +22,7 @@
   - [[SendGrid | SendGrid-Responder-setup-guide]]
   - *[[HipChat (WIP) | HipChat-Responder-setup-guide]]*
   - *[[Slack (WIP) | Slack-Responder-setup-guide]]*
+  - *[[PagerDuty (WIP) | PagerDuty-Responder-setup-guide]]*
   - *[[Urban Airship (WIP) | Urban-Airship-Responder-setup-guide]]*
   - *[[MailChimp (WIP) | MailChimp-Responder-setup-guide]]*
 - [Loggers](Loggers-setup-guide)

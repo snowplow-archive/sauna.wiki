@@ -18,6 +18,8 @@ Sauna ships with a set of **responders** to make it easy for you to connect your
 
   - [[Optimizely | Optimizely-Responder-user-guide]]
   - [[SendGrid | SendGrid-Responder-user-guide]]
-  - *[[Urban Airship (WIP) | Urban-Airship-Responder-user-guide]]*
   - *[[HipChat (WIP) | HipChat-Responder-user-guide]]*
+  - *[[Slack (WIP) | Slack-Responder-user-guide]]*
+  - *[[PagerDuty (WIP) | PagerDuty-Responder-user-guide]]*
+  - *[[Urban Airship (WIP) | Urban-Airship-Responder-user-guide]]*
   - *[[MailChimp (WIP) | MailChimp-Responder-user-guide]]*
