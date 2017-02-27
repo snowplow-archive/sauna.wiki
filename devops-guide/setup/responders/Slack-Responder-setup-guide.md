@@ -36,7 +36,7 @@ The Slack responder uses [incoming webhooks][incoming-webhooks] - simple integra
 
 - Specify the channel that you want to send messages to (e.g. `#general`), then click on _Add Incoming Webhooks Integration_ to create a new webhook.
 
-- Scroll down to the **Integration Settings** section and copy the Webhook URL to the Sauna config. It should be of the form `https://hooks.slack.com/services/Txxx/Byyy/ZZZ` The responder should now be able to send messages to the Slack channel that you've specified previously.
+- Scroll down to the **Integration Settings** section and copy the Webhook URL to the Sauna config. (It should be of the form `https://hooks.slack.com/services/Txxx/Byyy/ZZZ`.) The responder should now be able to send messages to the Slack channel that you've specified previously.
 
 <a name="sauna-setup" />
 ## Sauna setup
