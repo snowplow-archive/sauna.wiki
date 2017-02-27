@@ -32,13 +32,13 @@ The PagerDuty responder can be used with any "Generic API" integration in PagerD
 
 - In your account, under the Services tab, click _"Add New Service"_.
 
-- Select _"Use our API Directly"_ from the Integration Type menu and enter a name for the service.
+- Select _"Use our API Directly"_ from the _Integration Type_ menu and enter a name for the service.
 
-- Enter a name for the service and select an escalation policy.
+- Enter a name for the service and specify its' _Escalation Policy_, _Notification Urgency_, and _Incident Behaviour_.
 
 - Click the _"Add Service"_ button.
 
-- Once the service is created, you'll be taken to the Integrations tab for that service. On this page, you'll see an _"Integration Key"_ column - use this key within the Sauna config.
+- Once the service is created, you'll be taken to the _Integrations_ tab for that service. On this page, you'll see an _"Integration Key"_ column - use this key within the Sauna config.
 
 <a name="sauna-setup" />
 ## Sauna setup
