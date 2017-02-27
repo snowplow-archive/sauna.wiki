@@ -38,7 +38,7 @@ The PagerDuty responder can be used with any "Generic API" integration in PagerD
 
 - Click the _"Add Service"_ button.
 
-- Once the service is created, you'll be taken to the _Integrations_ tab for that service. On this page, you'll see an _"Integration Key"_ column - use this key within the Sauna config.
+- Once the service is created, you'll be taken to the _Integrations_ tab for that service. On this page, you'll see an _"Integration Key"_ column - use this key (as a `service_key` JSON field) within the events you send to Sauna.
 
 <a name="sauna-setup" />
 ## Sauna setup
@@ -63,8 +63,7 @@ The responder can be enabled by placing the following Avro config in the configu
         "enabled": true,
         "id": "com.acme.PagerDutyResponder",
         "parameters": {
-            "createEventEnabled": true,
-            "serviceKey": "e6Your6b5Integratione679Keyde4d3"
+            "createEventEnabled": true
         }
     }
 }
