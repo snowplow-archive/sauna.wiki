@@ -45,6 +45,7 @@ We can enable this responder by placing the following Avro configurations to the
     "schema": "iglu:com.snowplowanalytics.sauna.responders/SendgridConfig/avro/1-0-0",
 
     "data": {
+        "enabled": true,
         "id": "MySendgridResponder",
         "parameters": {
             "recipientsEnabled": true,
