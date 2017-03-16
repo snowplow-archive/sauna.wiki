@@ -10,27 +10,31 @@ _See also:_ [[MailChimp Responder user guide]]
 
 ## Contents
 
-- 1. [Overview](#overview)
-- 2. [Compatibility](#compatibility)
-- 3. [MailChimp setup](#mailchimp-setup)
-- 4. [Sauna setup](#sauna-setup)
+- 1\. [Overview](#overview)
+- 2\. [Compatibility](#compatibility)
+- 3\. [MailChimp setup](#mailchimp-setup)
+- 4\. [Sauna setup](#sauna-setup)
   - 4.1 [JSON Schema](#sauna-setup-json-schema)
   - 4.2 [Example](#sauna-setup-example)
 
 <a name="overview" />
+
 ## Overview
 
 This responder lets your users export data from your event warehouse and upload this data to [MailChimp] [mailchimp] for use in email marketing.
 
 <a name="compatibility" />
+
 ## Compatibility
 
 This responder will be released in Sauna **version TBC**.
 
 <a name="sauna-setup" />
+
 ## Sauna setup
 
 <a name="sauna-setup-json-schema" />
+
 ### JSON Schema
 
 The MailChimp Responder must be configured using a self-describing JSON which validates against this JSON Schema:
@@ -40,6 +44,7 @@ The MailChimp Responder must be configured using a self-describing JSON which va
 You can get `apiKey` from your MailChimp account.
 
 <a name="sauna-setup-example" />
+
 ### Example
 
 We could enable this logger by running:
