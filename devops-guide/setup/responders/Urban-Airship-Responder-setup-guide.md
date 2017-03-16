@@ -9,27 +9,31 @@ _See also:_ [[Urban Airship Responder user guide]]
 
 ## Contents
 
-- 1. [Overview](#overview)
-- 2. [Compatibility](#compatibility)
-- 3. [Urban Airship setup](#urban-airship-setup)
-- 4. [Sauna setup](#sauna-setup)
+- 1\. [Overview](#overview)
+- 2\. [Compatibility](#compatibility)
+- 3\. [Urban Airship setup](#urban-airship-setup)
+- 4\. [Sauna setup](#sauna-setup)
   - 4.1 [JSON Schema](#sauna-setup-json-schema)
   - 4.2 [Example](#sauna-setup-example)
 
 <a name="overview" />
+
 ## Overview
 
 This responder lets your users export data from your event warehouse and upload this data to [Urban Airship] [urban-airship] for use in mobile engagement.
 
 <a name="compatibility" />
+
 ## Compatibility
 
 This responder was released in Sauna **version 0.2.0**.
 
 <a name="sauna-setup" />
+
 ## Sauna setup
 
 <a name="sauna-setup-json-schema" />
+
 ### JSON Schema
 
 The Urban Airship Responder must be configured using a self-describing JSON which validates against this JSON Schema:
@@ -39,6 +43,7 @@ The Urban Airship Responder must be configured using a self-describing JSON whic
 You can get `masterSecret` from your Urban Airship account.
 
 <a name="sauna-setup-example" />
+
 ### Example
 
 We could enable this logger by running:
