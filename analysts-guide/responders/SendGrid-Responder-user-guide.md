@@ -6,8 +6,8 @@ _**See also:** [[SendGrid Responder setup guide]]._
 
 ## Contents
 
-- 1. [Overview](#overview)
-- 2. [Responder actions](#responder-actions)
+- 1\. [Overview](#overview)
+- 2\. [Responder actions](#responder-actions)
   - 2.1 [Upload recipients (batch)](#upload-recipients)
     - 2.1.1 [Overview](#2-1-overview)
     - 2.1.2 [File landing path](#2-1-file-landing-path)
@@ -25,11 +25,13 @@ _**See also:** [[SendGrid Responder setup guide]]._
       - 2.1.6.4 [Implementation](#2-1-implementation)
 
 <a name="overview" />
+
 ## 1. Overview
 
-This Sauna responder lets you export user-level data from your event warehouse and upload this data to [SendGrid] [sendgrid] for use in email marketing.
+This Sauna responder lets you export user-level data from your event warehouse and upload this data to [SendGrid][sendgrid] for use in email marketing.
 
 <a name="responder-actions" />
+
 ## 2. Responder actions
 
 Currently this responder only supports one action:
@@ -39,14 +41,17 @@ Currently this responder only supports one action:
 | `com.sendgrid.contactdb/recipients` | Upload recipients using the Contacts API (batch) |
 
 <a name="upload-recipients" />
+
 ### 2.1 Upload recipients (batch)
 
 <a name="2-1-overview" />
+
 #### 2.1.1 Overview
 
-This responder path lets you upload email recipients into the SendGrid [Contacts Database] [sendgrid-contacts], which is part of the SendGrid [Marketing Campaigns] [sendgrid-marketing-campaigns] suite. The responder uses the SendGrid [Contacts API] [sendgrid-contacts-api] to do so.
+This responder path lets you upload email recipients into the SendGrid [Contacts Database][sendgrid-contacts], which is part of the SendGrid [Marketing Campaigns][sendgrid-marketing-campaigns] suite. The responder uses the SendGrid [Contacts API][sendgrid-contacts-api] to do so.
 
 <a name="2-1-file-landing-path" />
+
 #### 2.2.1 File landing path
 
 The format for the path where files should land is:
@@ -59,10 +64,11 @@ Notes on this:
 * `com.sendgrid.contactdb/recipients` specifies our responder action.
 * This is `v1`, version 1, of this responder path.
 * Currently `tsv` (for tab-separated values) is the only supported input format.
-* Because the SendGrid [Contacts Database] [sendgrid-contacts], lets you define custom fields, you must list each of the fields you want to upload after the `tsv:` prefix. You must include the `email` field.
+* Because the SendGrid [Contacts Database][sendgrid-contacts], lets you define custom fields, you must list each of the fields you want to upload after the `tsv:` prefix. You must include the `email` field.
 * You can add as many sub-folders as required to prevent clashes with other Sauna users in your organization.
 
 <a name="2-1-file-input-format" />
+
 #### 2.2.3 File input format
 
 At the responder path, you must upload files which contain:
@@ -81,6 +87,7 @@ Where:
 * One of the columns must be for the `email` (it doesn't have to be the first column however).
 
 <a name="2-1-response-algorithm" />
+
 #### 2.1.4 Response algorithm
 
 Sauna will take the file(s) found at the file landing path and:
@@ -93,11 +100,13 @@ Sauna will take the file(s) found at the file landing path and:
 Let's go through each of these steps in turn:
 
 <a name="2-1-grouping" />
+
 ##### 2.1.4.1 Splitting into groups of 1,000
 
 Sauna will split each file into groups of 1,000 email recipients.
 
 <a name="2-1-post" />
+
 ##### 2.1.4.2 Making the POST request
 
 Sauna will make a `POST` request for each group to the `v3/contactdb/recipients` API endpoint.
@@ -107,16 +116,19 @@ To format the fields correctly in the `POST` body, Sauna will first make a `GET`
 In terms of specific type transformations, dates and timestamps will be represented as Unix epoch timestamps.
 
 <a name="2-1-rate-limiting" />
+
 ##### 2.1.4.3 Respecting rate-limiting
 
 According to [documentation](https://sendgrid.com/docs/API_Reference/Web_API_v3/Marketing_Campaigns/contactdb.html#Add-Recipients-POST), SendGrid only allows 3 `POST` requests to the recipients endpoint every 2 seconds, resulting in an effective maximum upload rate of 1,500 recipients per second. Sauna will respect this rate-limit, performing backoff-and-retry for failed `POST`s.
 
 <a name="2-1-failures" />
+
 ##### 2.1.4.4 Handling failed recipients
 
 SendGrid's response to each `POST` request reports on any failures in the group, providing their index in the uploaded group and the associated error message.
 
 <a name="2-1-troubleshooting" />
+
 #### 2.1.5 Troubleshooting
 
 Make sure that your listing of attributes in your file landing path exactly matches the column order of your exported data.
@@ -126,9 +138,11 @@ Don't attempt to reformat your timestamps into the format of the attribute's dat
 Remember that Sauna can only upload 1,500 recipients per second, so a large batch of recipients could take some minutes to complete.
 
 <a name="2-2-usage-examples" />
+
 #### 2.2.6 Usage examples
 
 <a name="2-2-our-custom-fields" />
+
 ##### 2.2.6.1 Our custom fields
 
 Let's imagine that we have configured the following custom fields in SendGrid:
@@ -146,6 +160,7 @@ Note that there are only three datatypes, according to [documentation](https://s
 Let's now populate this datasource using Sauna.
 
 <a name="2-2-local-folder" />
+
 ##### 2.2.6.2 Local folder
 
 Assuming that your Sauna root is set to local folder `/opt/sauna`, and the file lands as:
@@ -167,9 +182,10 @@ Some notes on data formats:
 * Use an empty string `""` to represent a null value.
 
 <a name="2-1-redshift-unload" />
+
 ##### 2.1.6.3 Redshift UNLOAD
 
-[`UNLOAD`] [unload] is a Redshift SQL command which lets you export the contents of a `SELECT` statement to Amazon S3 for further processing.
+[`UNLOAD`][unload] is a Redshift SQL command which lets you export the contents of a `SELECT` statement to Amazon S3 for further processing.
 
 Assuming that your Sauna root is set to S3 folder `s3://my-sauna-bucket/prod` and you run the following SQL:
 
@@ -203,6 +219,7 @@ Again, this will export 3 customer profiles in a TSV to Amazon S3, where Sauna i
 * Note that the column `email_address` must be referred to as `email` in the Sauna landing path (`tsv:email,...`).
 
 <a name="2-1-implementation" />
+
 ##### 2.1.6.4 Implementation
 
 From both of the examples above the following `POST` calls to SendGrid would be made, creating three new recipients in the SendGrid Contacts Database:
