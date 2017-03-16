@@ -6,14 +6,14 @@
 
 ## Contents
 
-- 1. [Overview](#overview)
-- 2. [Compatibility](#compatibility)
-- 3. [Amazon Kinesis setup](#amazon-kinesis-setup)
-- 4. [Sauna setup](#sauna-setup)
+- 1\. [Overview](#overview)
+- 2\. [Compatibility](#compatibility)
+- 3\. [Amazon Kinesis setup](#amazon-kinesis-setup)
+- 4\. [Sauna setup](#sauna-setup)
   - 4.1 [Avro Schema](#sauna-setup-avro-schema)
   - 4.2 [Example](#sauna-setup-example)
-- 5. [Required AWS resources](#required-resources)
-- 6. [Troubleshooting](#troubleshooting)
+- 5\. [Required AWS resources](#required-resources)
+- 6\. [Troubleshooting](#troubleshooting)
   - 6.1 [IAM permissions](#iam-permissions)
   - 6.2 [Preserving checkpoints](#troubleshooting-checkpoints)
 
