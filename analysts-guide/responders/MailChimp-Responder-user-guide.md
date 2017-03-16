@@ -29,7 +29,7 @@ _See also:_ [[MailChimp Responder setup guide]]
 
 ## 1. Overview
 
-This Sauna responder lets you export user-level data from your event warehouse and upload this data to [MailChimp] [mailchimp] for use in email marketing.
+This Sauna responder lets you export user-level data from your event warehouse and upload this data to [MailChimp][mailchimp] for use in email marketing.
 
 <a name="responder-actions" />
 
@@ -49,7 +49,7 @@ Currently this responder only supports one action:
 
 #### 2.1.1 Overview
 
-This responder path lets you upload email subscribers into one or more MailChimp lists. This responder path uses the MailChimp [Lists API] [mailchimp-lists-api], with MailChimp's [batch operations] [mailchimp-batch-operations] capability for improved performance.
+This responder path lets you upload email subscribers into one or more MailChimp lists. This responder path uses the MailChimp [Lists API][mailchimp-lists-api], with MailChimp's [batch operations][mailchimp-batch-operations] capability for improved performance.
 
 <a name="2-1-file-landing-path" />
 
@@ -66,7 +66,7 @@ Notes on this:
 * This is `v1`, version 1, of this responder path
 * Currently `tsv` (for tab-separated values) is the only supported input format
 * You must list each of the fields you want to upload after the `tsv:` prefix. You must include the `list_id`, `email_address` and `status` fields
-* For the full list of supported attributes see "Request body parameters" under ["Add a new list member"] [mailchimp-add-new-list-member]
+* For the full list of supported attributes see "Request body parameters" under ["Add a new list member"][mailchimp-add-new-list-member]
 * The location attributes should be prefixed with `location.`, e.g. `location.latitude`, `location.country_code`
 * Any attribute names which are not recognized will be treated as custom aka "merge" fields
 * You can add as many sub-folders as required to prevent clashes with other Sauna users in your organization
@@ -88,7 +88,7 @@ Where:
 
 * The order of `<attribute>`s exactly matches the order given in your `tsv:` file landing path
 * One of the columns must be for the `list_id`, one for `email_address`, and another must be for the `status`
-* For the full list of supported attributes, and their expected data types, see "Request body parameters" under ["Add a new list member"] [mailchimp-add-new-list-member]
+* For the full list of supported attributes, and their expected data types, see "Request body parameters" under ["Add a new list member"][mailchimp-add-new-list-member]
 * A subscriber's interests should be provided as a comma-separated string, like "9143cf3bd1,3a2a927344,f9c8f5f0ff"
 
 <a name="2-1-response-algorithm" />
@@ -98,7 +98,7 @@ Where:
 Sauna will take the file(s) found at the file landing path and:
 
 1. Read each file and split it into batches of 1,000 subscribers
-2. For each group, make a [Batch Operations Request] [mailchimp-batch-operations] containing `POST` requests to the `/lists/{list_id}/members` API endpoint
+2. For each group, make a [Batch Operations Request][mailchimp-batch-operations] containing `POST` requests to the `/lists/{list_id}/members` API endpoint
 3. Transparently respect MailChimp rate limiting
 4. Parse the MailChimp response to identify any failed rows and record those to the `<sauna_failure_path>` (out of scope for Sauna v1)
 
@@ -167,7 +167,7 @@ Some notes on data formats:
 
 ##### 2.1.6.2 Redshift UNLOAD
 
-[`UNLOAD`] [unload] is a Redshift SQL command which lets you export the contents of a `SELECT` statement to Amazon S3 for further processing.
+[`UNLOAD`][unload] is a Redshift SQL command which lets you export the contents of a `SELECT` statement to Amazon S3 for further processing.
 
 Assuming that your Sauna root is set to S3 folder `s3://my-sauna-bucket/prod` and you run the following SQL:
 
