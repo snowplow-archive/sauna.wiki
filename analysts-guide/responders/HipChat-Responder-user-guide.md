@@ -8,8 +8,8 @@ _See also:_ [[HipChat Responder setup guide]]
 
 ## Contents
 
-- 1. [Overview](#overview)
-- 2. [Responder actions](#responder-actions)
+- 1\. [Overview](#overview)
+- 2\. [Responder actions](#responder-actions)
   - 2.1 [Send room notification (real-time)](#send-room-notification)
     - 2.1.1 [Overview](#2-1-overview)
     - 2.1.2 [Command format](#2-1-command-format)
@@ -19,11 +19,13 @@ _See also:_ [[HipChat Responder setup guide]]
       - 2.1.5.1 [Kinesis stream](#2-1-kinesis-stream)
 
 <a name="overview" />
+
 ## 1. Overview
 
 This responder lets you communicate with your colleagues or partners via the [HipChat] [hipchat] messaging platform.
 
 <a name="responder-actions" />
+
 ## 2. Responder actions
 
 Currently this responder only supports one action:
@@ -33,9 +35,11 @@ Currently this responder only supports one action:
 | Command | `com.hipchat.sauna.commands/send_room_notification` | Sends a notification to a room in HipChat |
 
 <a name="send-room-notification" />
+
 ### 2.1 Send room notification (real-time)
 
 <a name="2-1-overview" />
+
 #### 2.1.1 Overview
 
 This responder command lets you send a notification to a room in HipChat. This responder command uses the [HipChat API version 2] [hipchat-api-v2].
@@ -43,7 +47,8 @@ This responder command lets you send a notification to a room in HipChat. This r
 Like all real-time responder actions, this action is triggered by a well-structured JSON command being received by a compatible observer. 
 
 <a name="2-1-command-format" />
-#### 2.1.3 Command format
+
+#### 2.1.2 Command format
 
 The command must be configured using a self-describing JSON Schema which validates against this Schema:
 
@@ -52,6 +57,7 @@ The command must be configured using a self-describing JSON Schema which validat
 Note to Rostyslav - you can get maxlengths etc from: https://developer.atlassian.com/hipchat/guide/sending-messages and https://www.hipchat.com/docs/apiv2/method/send_room_notification
 
 <a name="2-1-example-command" />
+
 #### 2.1.3 Example command
 
 Here is an example command:
@@ -79,6 +85,7 @@ Where:
 * `messageFormat` is whether HipChat should treat the message as text or HTML
 
 <a name="2-1-response-algorithm" />
+
 #### 2.1.4 Response algorithm
 
 Sauna will take each command and:
@@ -92,9 +99,11 @@ Sauna will take each command and:
 In the case of failure, we do not attempt retry, even in the case of us temporarily exceeding [API rate limits] [api-rate-limits], because this could block other non-HipChat-related commands in the observed stream from executing.
 
 <a name="2-1-usage-examples" />
+
 #### 2.1.5 Usage examples
 
 <a name="2-2-kinesis-stream" />
+
 ##### 2.1.5.1 Kinesis stream
 
 Assuming that the Amazon Kinesis Observer receives the following command:
