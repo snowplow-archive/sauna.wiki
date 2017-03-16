@@ -116,6 +116,7 @@ To keep track of progress in processing these records, the KCL creates and manag
 ## Troubleshooting
 
 <a name="iam-permissions" />
+
 ### IAM permissions
 
 The Kinesis observer implements a stream consumer which, besides retrieving data records, uses an Amazon DynamoDB table to store the application state and uploads metrics to CloudWatch. Therefore, the user whose credentials are provided in the config should have the following permissions:
