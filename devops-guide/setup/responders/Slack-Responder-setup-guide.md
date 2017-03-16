@@ -8,24 +8,27 @@ _See also:_ [[Slack Responder user guide]]
 
 ## Contents
 
-- 1. [Overview](#overview)
-- 2. [Compatibility](#compatibility)
-- 3. [Slack setup](#slack-setup)
-- 4. [Sauna setup](#sauna-setup)
+- 1\. [Overview](#overview)
+- 2\. [Compatibility](#compatibility)
+- 3\. [Slack setup](#slack-setup)
+- 4\. [Sauna setup](#sauna-setup)
   - 4.1 [Avro schema](#sauna-setup-avro-schema)
   - 4.2 [Example](#sauna-setup-example)
 
 <a name="overview" />
+
 ## Overview
 
-This responder lets you communicate with your team via the [Slack] [slack] messaging platform.
+This responder lets you communicate with your team via the [Slack][slack] messaging platform.
 
 <a name="compatibility" />
+
 ## Compatibility
 
 This responder will be released in Sauna **version TBC**.
 
 <a name="slack-setup" />
+
 ## Slack setup
 
 The Slack responder uses [incoming webhooks][incoming-webhooks] - simple integrations that can be used to post messages from external sources into Slack. To set up an incoming webhook in your Slack channel,
@@ -39,16 +42,19 @@ The Slack responder uses [incoming webhooks][incoming-webhooks] - simple integra
 - Scroll down to the **Integration Settings** section and copy the Webhook URL to the Sauna config. (It should be of the form `https://hooks.slack.com/services/Txxx/Byyy/ZZZ`.) The responder should now be able to send messages to the Slack channel that you've specified previously.
 
 <a name="sauna-setup" />
+
 ## Sauna setup
 
 <a name="sauna-setup-avro-schema" />
+
 ### Avro schema
 
 The Slack Responder must be configured using a self-describing Avro which validates against this JSON Schema:
 
-[iglu:com.snowplowanalytics.sauna.responders/SlackConfig/avro/1-0-0] [schema]
+[iglu:com.snowplowanalytics.sauna.responders/SlackConfig/avro/1-0-0][schema]
 
 <a name="sauna-setup-example" />
+
 ### Example
 
 The responder can be enabled by placing the following Avro config in the configuration directory (in an `.avro` or `.json` file):
