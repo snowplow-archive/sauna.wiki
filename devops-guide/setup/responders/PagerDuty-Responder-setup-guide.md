@@ -8,24 +8,27 @@ _See also:_ [[PagerDuty Responder user guide]]
 
 ## Contents
 
-- 1. [Overview](#overview)
-- 2. [Compatibility](#compatibility)
-- 3. [PagerDuty setup](#pagerduty-setup)
-- 4. [Sauna setup](#sauna-setup)
+- 1\. [Overview](#overview)
+- 2\. [Compatibility](#compatibility)
+- 3\. [PagerDuty setup](#pagerduty-setup)
+- 4\. [Sauna setup](#sauna-setup)
   - 4.1 [Avro schema](#sauna-setup-avro-schema)
   - 4.2 [Example](#sauna-setup-example)
 
 <a name="overview" />
+
 ## Overview
 
 This responder lets you send events to the [PagerDuty][pagerduty] incident management platform. These events can either trigger a new incident, forwarding it to various monitoring tools and ticketing systems, or acknowledge and fix existing incidents.
 
 <a name="compatibility" />
+
 ## Compatibility
 
 This responder will be released in Sauna **version TBC**.
 
 <a name="pagerduty-setup" />
+
 ## PagerDuty setup
 
 The PagerDuty responder can be used with any "Generic API" integration in PagerDuty. If you don't already have a "Generic API" integration, you should [create one][generic-api-service]:
@@ -41,16 +44,19 @@ The PagerDuty responder can be used with any "Generic API" integration in PagerD
 - Once the service is created, you'll be taken to the _Integrations_ tab for that service. On this page, you'll see an _"Integration Key"_ column - use this key (as a `service_key` JSON field) within the events you send to Sauna.
 
 <a name="sauna-setup" />
+
 ## Sauna setup
 
 <a name="sauna-setup-avro-schema" />
+
 ### Avro schema
 
 The PagerDuty Responder must be configured using a self-describing Avro which validates against this JSON Schema:
 
-[iglu:com.snowplowanalytics.sauna.responders/PagerDutyConfig/avro/1-0-0] [schema]
+[iglu:com.snowplowanalytics.sauna.responders/PagerDutyConfig/avro/1-0-0][schema]
 
 <a name="sauna-setup-example" />
+
 ### Example
 
 The responder can be enabled by placing the following Avro config in the configuration directory (in an `.avro` or `.json` file):
