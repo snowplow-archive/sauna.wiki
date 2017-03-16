@@ -15,7 +15,7 @@
 
 ## Overview
 
-This observer monitors an [Amazon S3] [amazon-s3] bucket (and, optionally, a sub-path within that bucket) - when a new file is created in the bucket or sub-path, Sauna will trigger a responder action.
+This observer monitors an [Amazon S3][amazon-s3] bucket (and, optionally, a sub-path within that bucket) - when a new file is created in the bucket or sub-path, Sauna will trigger a responder action.
 
 <a name="compatibility" />
 
