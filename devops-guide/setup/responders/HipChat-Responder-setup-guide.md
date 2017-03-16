@@ -19,7 +19,7 @@ _See also:_ [[HipChat Responder user guide]]
 
 ## Overview
 
-This responder lets you communicate with your colleagues or partners via the [HipChat] [hipchat] messaging platform.
+This responder lets you communicate with your colleagues or partners via the [HipChat][hipchat] messaging platform.
 
 <a name="compatibility" />
 
