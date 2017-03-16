@@ -9,8 +9,8 @@ _See also:_ [[MailChimp Responder setup guide]]
 
 ## Contents
 
-- 1. [Overview](#overview)
-- 2. [Responder actions](#responder-actions)
+- 1\. [Overview](#overview)
+- 2\. [Responder actions](#responder-actions)
   - 2.1 [Upload subscribers (batch)](#upload-subscribers)
     - 2.1.1 [Overview](#2-1-overview)
     - 2.1.2 [File landing path](#2-1-file-landing-path)
@@ -26,11 +26,13 @@ _See also:_ [[MailChimp Responder setup guide]]
       - 2.1.6.3 [Implementation](#2-1-implementation)
 
 <a name="overview" />
+
 ## 1. Overview
 
 This Sauna responder lets you export user-level data from your event warehouse and upload this data to [MailChimp] [mailchimp] for use in email marketing.
 
 <a name="responder-actions" />
+
 ## 2. Responder actions
 
 Currently this responder only supports one action:
@@ -40,14 +42,17 @@ Currently this responder only supports one action:
 | `com.mailchimp/lists` | Upload subscribers to a list (batch) |
 
 <a name="upload-subscribers" />
+
 ### 2.1 Upload subscribers (batch)
 
 <a name="2-1-overview" />
+
 #### 2.1.1 Overview
 
 This responder path lets you upload email subscribers into one or more MailChimp lists. This responder path uses the MailChimp [Lists API] [mailchimp-lists-api], with MailChimp's [batch operations] [mailchimp-batch-operations] capability for improved performance.
 
 <a name="2-1-file-landing-path" />
+
 #### 2.1.1 File landing path
 
 The format for the path where files should land is:
@@ -67,6 +72,7 @@ Notes on this:
 * You can add as many sub-folders as required to prevent clashes with other Sauna users in your organization
 
 <a name="2-1-file-input-format" />
+
 #### 2.1.3 File input format
 
 At the responder path, you must upload files which contain:
@@ -86,6 +92,7 @@ Where:
 * A subscriber's interests should be provided as a comma-separated string, like "9143cf3bd1,3a2a927344,f9c8f5f0ff"
 
 <a name="2-1-response-algorithm" />
+
 #### 2.1.4 Response algorithm
 
 Sauna will take the file(s) found at the file landing path and:
@@ -98,11 +105,13 @@ Sauna will take the file(s) found at the file landing path and:
 Let's go through each of these steps in turn:
 
 <a name="2-1-grouping" />
+
 ##### 2.1.4.1 Splitting into groups of 1,000
 
 Sauna will split each file into groups of 1,000 email subscribers. **Manoj we can adjust this 1,000 number - it is arbitrary.**
 
 <a name="2-1-post" />
+
 ##### 2.1.4.2 Making the POST request
 
 For each group of subscribers, Sauna will make a [Batch Operations Request][mailchimp-batch-operations] containing 1,000 `POST` requests to the `/lists/{list_id}/members` API endpoint.
@@ -116,11 +125,13 @@ In terms of specific type transformations:
 Because Batch Operations Requests are asynchronous, Sauna will poll the `/batches/{batch_id}` endpoint until the batch of operations has been completed.
 
 <a name="2-1-failures" />
+
 ##### 2.1.4.3 Handling failed operations
 
 MailChimp's response to each Batch Operations Request reports on a count of failures in the batch and log the failed operations.
 
 <a name="2-1-troubleshooting" />
+
 #### 2.1.5 Troubleshooting
 
 Make sure that your listing of attributes in your file landing path exactly matches the column order of your exported data.
@@ -128,9 +139,11 @@ Make sure that your listing of attributes in your file landing path exactly matc
 Don't attempt to reformat your timestamps into the format of the attribute's datetime; leave it as-is and Sauna will handle the conversion.
 
 <a name="2-2-usage-examples" />
+
 #### 2.2.6 Usage examples
 
 <a name="2-2-local-folder" />
+
 ##### 2.2.6.1 Local folder
 
 Assuming that your Sauna root is set to local folder `/opt/sauna`, and the file lands as:
@@ -151,6 +164,7 @@ Some notes on data formats:
 * Use an empty string `""` for a null value
 
 <a name="2-1-redshift-unload" />
+
 ##### 2.1.6.2 Redshift UNLOAD
 
 [`UNLOAD`] [unload] is a Redshift SQL command which lets you export the contents of a `SELECT` statement to Amazon S3 for further processing.
@@ -192,6 +206,7 @@ Again, this will export 3 customer profiles in a TSV to Amazon S3, where Sauna i
 * Note that the location attributes are prepended with `location.` to identify them as such
 
 <a name="2-1-implementation" />
+
 ##### 2.1.6.3 Implementation
 
 From the example above, Sauna will make the following `POST` call to MailChimp, creating three new subscribers in the MailChimp Contacts Database:
