@@ -8,24 +8,27 @@ _See also:_ [[HipChat Responder user guide]]
 
 ## Contents
 
-- 1. [Overview](#overview)
-- 2. [Compatibility](#compatibility)
-- 3. [HipChat setup](#hipchat-setup)
-- 4. [Sauna setup](#sauna-setup)
+- 1\. [Overview](#overview)
+- 2\. [Compatibility](#compatibility)
+- 3\. [HipChat setup](#hipchat-setup)
+- 4\. [Sauna setup](#sauna-setup)
   - 4.1 [Avro schema](#sauna-setup-avro-schema)
   - 4.2 [Example](#sauna-setup-example)
 
 <a name="overview" />
+
 ## Overview
 
 This responder lets you communicate with your colleagues or partners via the [HipChat] [hipchat] messaging platform.
 
 <a name="compatibility" />
+
 ## Compatibility
 
 This responder will be released in Sauna **version TBC**.
 
 <a name="hipchat-setup" />
+
 ## HipChat setup
 
 * Login to HipChat as an administrator
@@ -38,9 +41,11 @@ This responder will be released in Sauna **version TBC**.
 **Please note that this setup only authenticates the HipChat Responder to a single room. Commands to send notifications to another room, and non-notification-related HipChat commands, will fail.**
 
 <a name="sauna-setup" />
+
 ## Sauna setup
 
 <a name="sauna-setup-avro-schema" />
+
 ### Avro schema
 
 The HipChat Responder must be configured using a self-describing Avro which validates against this JSON Schema:
@@ -50,6 +55,7 @@ The HipChat Responder must be configured using a self-describing Avro which vali
 Where `authToken` is the HipChat authentication token providing access to a specific room.
 
 <a name="sauna-setup-example" />
+
 ### Example
 
 We can enable this responder by placing following Avro configurations in the configuration directory (filename must have extension `.avro` or `.json`):
