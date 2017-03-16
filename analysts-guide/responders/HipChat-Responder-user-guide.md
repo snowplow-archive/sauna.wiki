@@ -22,7 +22,7 @@ _See also:_ [[HipChat Responder setup guide]]
 
 ## 1. Overview
 
-This responder lets you communicate with your colleagues or partners via the [HipChat] [hipchat] messaging platform.
+This responder lets you communicate with your colleagues or partners via the [HipChat][hipchat] messaging platform.
 
 <a name="responder-actions" />
 
@@ -42,7 +42,7 @@ Currently this responder only supports one action:
 
 #### 2.1.1 Overview
 
-This responder command lets you send a notification to a room in HipChat. This responder command uses the [HipChat API version 2] [hipchat-api-v2].
+This responder command lets you send a notification to a room in HipChat. This responder command uses the [HipChat API version 2][hipchat-api-v2].
 
 Like all real-time responder actions, this action is triggered by a well-structured JSON command being received by a compatible observer. 
 
@@ -53,8 +53,6 @@ Like all real-time responder actions, this action is triggered by a well-structu
 The command must be configured using a self-describing JSON Schema which validates against this Schema:
 
 [iglu:com.hipchat.sauna.commands/send_room_notification/jsonschema/1-0-0][schema]
-
-Note to Rostyslav - you can get maxlengths etc from: https://developer.atlassian.com/hipchat/guide/sending-messages and https://www.hipchat.com/docs/apiv2/method/send_room_notification
 
 <a name="2-1-example-command" />
 
@@ -96,7 +94,7 @@ Sauna will take each command and:
 4. If the API reports success, this will be reported to any configured Sauna loggers
 5. If the API reports failure, this will be reported to any configured Sauna loggers but no retry will be attempted
 
-In the case of failure, we do not attempt retry, even in the case of us temporarily exceeding [API rate limits] [api-rate-limits], because this could block other non-HipChat-related commands in the observed stream from executing.
+In the case of failure, we do not attempt retry, even in the case of us temporarily exceeding [API rate limits][api-rate-limits], because this could block other non-HipChat-related commands in the observed stream from executing.
 
 <a name="2-1-usage-examples" />
 
