@@ -35,7 +35,7 @@ The Slack responder uses [incoming webhooks][incoming-webhooks] - simple integra
 
 - Log in to your Slack team as a Team Owner or Administrator.
 
-- Go to _Manage → Custom Integrations → Incoming WebHooks → Add Configuration_, or use [this link] [new-incoming-webhook] to jump to the page immediately.
+- Go to _Manage → Custom Integrations → Incoming WebHooks → Add Configuration_, or use [this link][new-incoming-webhook] to jump to the page immediately.
 
 - Specify the channel that you want to send messages to (e.g. `#general`), then click on _Add Incoming Webhooks Integration_ to create a new webhook.
 
