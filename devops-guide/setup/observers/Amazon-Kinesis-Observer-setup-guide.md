@@ -18,18 +18,21 @@
   - 6.2 [Preserving checkpoints](#troubleshooting-checkpoints)
 
 <a name="overview" />
+
 ## Overview
 
-This observer monitors an [Amazon Kinesis] [kinesis] stream for records arriving; each record will be processed as a [Sauna command](Commands-for-analysts), which will trigger an appropriate responder action.
+This observer monitors an [Amazon Kinesis][kinesis] stream for records arriving; each record will be processed as a [Sauna command](Commands-for-analysts), which will trigger an appropriate responder action.
 
 Note that this Kinesis stream can be homogeneous (all commands trigger a single responder) or heterogeneous (commands trigger different responders).
 
 <a name="compatibility" />
+
 ## Compatibility
 
 This responder will be released in Sauna **version TBC**.
 
 <a name="amazon-kinesis-setup" />
+
 ## Amazon Kinesis setup
 
 Create a new Kinesis stream using the AWS CLI:
@@ -47,9 +50,11 @@ If you need to send more commands, you can increase the number of shards:
 xxx
 
 <a name="sauna-setup" />
+
 ## Sauna setup
 
 <a name="sauna-setup-avro-schema" />
+
 ### Avro Schema
 
 The Amazon Kinesis Observer must be configured using a self-describing Avro which validates against this Schema:
@@ -57,6 +62,7 @@ The Amazon Kinesis Observer must be configured using a self-describing Avro whic
 [iglu:com.snowplowanalytics.sauna.observers/AmazonKinesisConfig/avro/1-0-0][schema]
 
 <a name="sauna-setup-example" />
+
 ### Example
 
 We can enable this observer by placing following Avro configurations to the configuration directory (filename must have extension `.avro` or `.json`):
@@ -98,13 +104,15 @@ Where:
 * `kinesis.initialPositionModifiers` is the timestamp (as the Unix epoch date with precision in milliseconds) used with the `AT_TIMESTAMP` initial position mode. (If `initialPosition` is set to `LATEST` or `TRIM_HORIZON`, `initialPositionModifiers` are ignored and should be set to `null`)
 
 <a name="required-resources" />
+
 ## Required AWS resources
 
-Under the hood, the Amazon Kinesis Observer uses the [Kinesis Client Library] [kcl], which is a Java library from AWS to simplify at-least once processing of all of a Kinesis stream's records across all shards.
+Under the hood, the Amazon Kinesis Observer uses the [Kinesis Client Library][kcl], which is a Java library from AWS to simplify at-least once processing of all of a Kinesis stream's records across all shards.
 
-To keep track of progress in processing these records, the KCL creates and manages a [DynamoDB] [dynamodb] table, in which it stores *checkpoints*. This table is named after the responder's `id` field.
+To keep track of progress in processing these records, the KCL creates and manages a [DynamoDB][dynamodb] table, in which it stores *checkpoints*. This table is named after the responder's `id` field.
 
 <a name="troubleshooting" />
+
 ## Troubleshooting
 
 <a name="iam-permissions" />
@@ -119,6 +127,7 @@ The Kinesis observer implements a stream consumer which, besides retrieving data
 A policy that grants the above permissions can be found in [the IAM section][iam] of the Kinesis Developer Guide.
 
 <a name="troubleshooting-checkpoints" />
+
 ### Preserving checkpoints
 
 It is vitally important that the Amazon Kinesis Observer keep track of which records in the stream it has already executed as actions, and which ones are pending. If the observer loses track, then commands could be actioned twice.
