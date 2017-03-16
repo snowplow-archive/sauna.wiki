@@ -9,8 +9,8 @@ _See also:_ [[Urban Airship Responder setup guide]]
 
 ## Contents
 
-- 1. [Overview](#overview)
-- 2. [Responder actions](#responder-actions)
+- 1\. [Overview](#overview)
+- 2\. [Responder actions](#responder-actions)
   - 2.1 [Upload static lists (batch)](#upload-lists)
     - 2.1.1 [Overview](#2-1-overview)
     - 2.1.2 [File landing path](#2-1-file-landing-path)
@@ -26,11 +26,13 @@ _See also:_ [[Urban Airship Responder setup guide]]
       - 2.1.6.3 [Implementation](#2-1-implementation)
 
 <a name="overview" />
+
 ## 1. Overview
 
-This Sauna responder lets you export device-level data from your event warehouse and upload this data to [Urban Airship] [urban-airship] ready for push notifications and other customer messaging.
+This Sauna responder lets you export device-level data from your event warehouse and upload this data to [Urban Airship][urban-airship] ready for push notifications and other customer messaging.
 
 <a name="responder-actions" />
+
 ## 2. Responder actions
 
 Currently this responder supports one actions:
@@ -40,21 +42,24 @@ Currently this responder supports one actions:
 | `com.urbanairship/static_lists` | Upload one or more static lists (batch)   |
 
 <a name="upload-lists" />
+
 ### 2.1 Upload static lists (batch)
 
 <a name="2-1-overview" />
+
 #### 2.1.1 Overview
 
-This responder path lets you export device-level data from your event warehouse and upload these to Urban Airship as one or more [static lists] [static-list-api] for push notifications.
+This responder path lets you export device-level data from your event warehouse and upload these to Urban Airship as one or more [static lists][static-list-api] for push notifications.
 
 Urban Airship supports lists which identify devices for messaging based on:
 
 1. The type of identifier you wish to upload
 2. The value of identifier you wish to upload
 
-For more information on static lists, see the [Urban Airship tutorial] [static-list-tutorial].
+For more information on static lists, see the [Urban Airship tutorial][static-list-tutorial].
 
 <a name="2-1-file-landing-path" />
+
 #### 2.1.2 File landing path
 
 The format for the path where files should land is:
@@ -67,10 +72,11 @@ Notes on this:
 * `com.urbanairship/static_lists` specifies our responder action
 * This is `v1`, version 1, of this responder path
 * Currently `tsv` (for tab-separated values) is the only supported input format
-* Currently your files must all the fields required by the [static lists API] [static-list-api], hence the `tsv:*`
+* Currently your files must all the fields required by the [static lists API][static-list-api], hence the `tsv:*`
 * You can add as many sub-folders as required to prevent clashes with other Sauna users in your organization
 
 <a name="2-1-file-input-format" />
+
 #### 2.1.3 File input format
 
 At the responder path, you must upload files which contain:
@@ -90,6 +96,7 @@ Where:
 * `<identifier>` is the associated identifier you want to send to
 
 <a name="2-1-response-algorithm" />
+
 #### 2.1.4 Response algorithm
 
 Sauna will take the file(s) found at the file landing path and:
@@ -101,6 +108,7 @@ Sauna will take the file(s) found at the file landing path and:
 Let's go through each of these steps in turn:
 
 <a name="2-1-csvs" />
+
 ##### 2.1.4.1 Generating CSVs
 
 Sauna will generate one or more in-memory CSVs for each `<application_key>`, `<list_name>` pair found in the file(s) in the landing area.
@@ -119,6 +127,7 @@ Where there are more than 10 million recipients for a given `<application_key>`,
 The CSV lines should be gzipped to reduce network traffic.
 
 <a name="2-1-status" />
+
 ##### 2.1.4.2 Making the PUT request
 
 Sauna will make a `PUT` request for each group to the `api/lists/{{list_name}}/csv/` API endpoint, where the list `{{list_name}}` must already exist. The `PUT` request must:
@@ -129,25 +138,29 @@ Sauna will make a `PUT` request for each group to the `api/lists/{{list_name}}/c
 * Have a `Content-Encoding: gzip` header
 
 <a name="2-1-status" />
+
 ##### 2.1.4.3 Checking the upload status
 
 Verification of the upload is done in two phases.
 
-First, the `PUT` request will return a status code recording whether the list was accepted or an error was encountered. For the possible error codes, see the [static lists API documentation] [static-list-api].
+First, the `PUT` request will return a status code recording whether the list was accepted or an error was encountered. For the possible error codes, see the [static lists API documentation][static-list-api].
 
 Second, if the list upload is accepted, Sauna will then check with the API until it learns that the list has finished processing. This is done by checking the `GET /api/lists/<list_name>/` endpoint and checking the `status` property in the returned JSON. Sauna will check this every 30 seconds until the `status` changes from `processing` to either `ready` or `failed`.
 
 The final upload status is reported through the configured Sauna loggers.
 
 <a name="2-1-troubleshooting" />
+
 #### 2.1.5 Troubleshooting
 
 We will populate this section as issues emerge.
 
 <a name="2-1-usage-examples" />
+
 #### 2.1.6 Usage examples
 
 <a name="2-1-local-folder" />
+
 ##### 2.1.6.1 Local folder
 
 Assuming that your Sauna root is set to local folder `/opt/sauna`, and the file lands as:
@@ -163,9 +176,10 @@ The contents of `warehouse.tsv` are as follows:
 Here we can see that Jane in the User Acquisition team wants to upload three recipients to Urban Airship.
 
 <a name="2-1-redshift-unload" />
+
 ##### 2.1.6.2 Redshift UNLOAD
 
-[`UNLOAD`] [unload] is a Redshift SQL command which lets you export the contents of a `SELECT` statement to Amazon S3 for further processing.
+[`UNLOAD`][unload] is a Redshift SQL command which lets you export the contents of a `SELECT` statement to Amazon S3 for further processing.
 
 Assuming that your Sauna root is set to S3 folder `s3://my-sauna-bucket/prod` and you run the following SQL:
 
@@ -195,6 +209,7 @@ Again, this will export 3 recipients in a TSV to Amazon S3, where Sauna is waiti
 * The order of our fields in `UNLOAD ('select` must match the order given in the `tsv:...` file landing path
 
 <a name="2-1-implementation" />
+
 ##### 2.1.6.3 Implementation
 
 From the example above, Sauna will make three `PUT` calls to Urban Airship, populating three pre-created lists.
