@@ -20,7 +20,7 @@ _See also:_ [[Urban Airship Responder user guide]]
 
 ## Overview
 
-This responder lets your users export data from your event warehouse and upload this data to [Urban Airship] [urban-airship] for use in mobile engagement.
+This responder lets your users export data from your event warehouse and upload this data to [Urban Airship][urban-airship] for use in mobile engagement.
 
 <a name="compatibility" />
 
