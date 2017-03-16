@@ -8,8 +8,8 @@ _See also:_ [[PagerDuty Responder setup guide]]
 
 ## Contents
 
-- 1. [Overview](#overview)
-- 2. [Responder actions](#responder-actions)
+- 1\. [Overview](#overview)
+- 2\. [Responder actions](#responder-actions)
   - 2.1 [Create event (real-time)](#create-event)
     - 2.1.1 [Overview](#2-1-overview)
     - 2.1.2 [Command format](#2-1-command-format)
@@ -19,11 +19,13 @@ _See also:_ [[PagerDuty Responder setup guide]]
       - 2.1.5.1 [Kinesis stream](#2-1-kinesis-stream)
 
 <a name="overview" />
+
 ## 1. Overview
 
 This responder lets you send events to the [PagerDuty][pagerduty] incident management platform. These events can either trigger a new incident, forwarding it to various monitoring tools and ticketing systems, or acknowledge and fix existing incidents.
 
 <a name="responder-actions" />
+
 ## 2. Responder actions
 
 Currently this responder only supports one action:
@@ -33,9 +35,11 @@ Currently this responder only supports one action:
 | Command | `com.pagerduty.sauna.commands/create_event` | Creates a PagerDuty event                  |
 
 <a name="send-room-notification" />
+
 ### 2.1 Send message (real-time)
 
 <a name="2-1-overview" />
+
 #### 2.1.1 Overview
 
 This responder command lets you send an event using the [PagerDuty event format][event-format]. PagerDuty events have three different types:
@@ -47,6 +51,7 @@ This responder command lets you send an event using the [PagerDuty event format]
 Like all real-time responder actions, this action is triggered by a well-structured JSON command being received by a compatible observer. 
 
 <a name="2-1-command-format" />
+
 #### 2.1.3 Command format
 
 The command must be configured using a self-describing JSON Schema which validates against this schema:
@@ -54,6 +59,7 @@ The command must be configured using a self-describing JSON Schema which validat
 [iglu:com.pagerduty.sauna.commands/create_event/jsonschema/1-0-0][schema]
 
 <a name="2-1-example-command" />
+
 #### 2.1.3 Example command
 
 A simple PagerDuty command will look as follows:
@@ -93,6 +99,7 @@ Where:
 - `context` is an array of objects to be included in the trigger event, such as links or images.
 
 <a name="2-1-response-algorithm" />
+
 #### 2.1.4 Response algorithm
 
 As with all RT responders, Sauna will take each command and:
@@ -106,9 +113,11 @@ As with all RT responders, Sauna will take each command and:
 In the case of failure, we do not attempt retry, even in the case of us temporarily exceeding API rate limits, because this could block other non-PagerDuty-related commands in the observed stream from executing.
 
 <a name="2-1-usage-examples" />
+
 #### 2.1.5 Usage examples
 
 <a name="2-2-kinesis-stream" />
+
 ##### 2.1.5.1 Kinesis stream
 
 Assuming that the Amazon Kinesis Observer receives the following command:
