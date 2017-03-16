@@ -17,7 +17,7 @@ _**See also:** [[Optimizely Responder user guide]]._
 
 ## Overview
 
-This responder lets you export user-level data from your event warehouse and upload this data to [Optimizely] [optimizely] in various formats for A/B testing.
+This responder lets you export user-level data from your event warehouse and upload this data to [Optimizely][optimizely] in various formats for A/B testing.
 
 It consists of two independent features, which can be enabled using configuration keys (see below):
 
