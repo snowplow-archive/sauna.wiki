@@ -21,7 +21,7 @@ _See also:_ [[MailChimp Responder user guide]]
 
 ## Overview
 
-This responder lets your users export data from your event warehouse and upload this data to [MailChimp] [mailchimp] for use in email marketing.
+This responder lets your users export data from your event warehouse and upload this data to [MailChimp][mailchimp] for use in email marketing.
 
 <a name="compatibility" />
 
