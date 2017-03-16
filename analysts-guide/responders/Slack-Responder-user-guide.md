@@ -8,8 +8,8 @@ _See also:_ [[Slack Responder setup guide]]
 
 ## Contents
 
-- 1. [Overview](#overview)
-- 2. [Responder actions](#responder-actions)
+- 1\. [Overview](#overview)
+- 2\. [Responder actions](#responder-actions)
   - 2.1 [Send message (real-time)](#send-message)
     - 2.1.1 [Overview](#2-1-overview)
     - 2.1.2 [Command format](#2-1-command-format)
@@ -19,11 +19,13 @@ _See also:_ [[Slack Responder setup guide]]
       - 2.1.5.1 [Kinesis stream](#2-1-kinesis-stream)
 
 <a name="overview" />
+
 ## 1. Overview
 
-This responder lets you communicate with your team via the [Slack] [slack] messaging platform.
+This responder lets you communicate with your team via the [Slack][slack] messaging platform.
 
 <a name="responder-actions" />
+
 ## 2. Responder actions
 
 Currently this responder only supports one action:
@@ -33,9 +35,11 @@ Currently this responder only supports one action:
 | Command | `com.slack.sauna.commands/send_message` | Sends a message to a Slack channel or user |
 
 <a name="send-room-notification" />
+
 ### 2.1 Send message (real-time)
 
 <a name="2-1-overview" />
+
 #### 2.1.1 Overview
 
 This responder command lets you send a message to a Slack channel or user. The command uses Slack's [message format for webhooks](https://api.slack.com/incoming-webhooks#sending_messages) and supports optional [message attachments](https://api.slack.com/docs/message-attachments).
@@ -43,6 +47,7 @@ This responder command lets you send a message to a Slack channel or user. The c
 Like all real-time responder actions, this action is triggered by a well-structured JSON command being received by a compatible observer. 
 
 <a name="2-1-command-format" />
+
 #### 2.1.3 Command format
 
 The command must be configured using a self-describing JSON Schema which validates against this schema:
@@ -50,6 +55,7 @@ The command must be configured using a self-describing JSON Schema which validat
 [iglu:com.slack.sauna.commands/send_message/jsonschema/1-0-0][schema]
 
 <a name="2-1-example-commands" />
+
 #### 2.1.3 Example commands
 
 Here is a simple example command:
@@ -123,6 +129,7 @@ This message will look as follows:
 [[/images/slack-responder-attachment-example.png]]
 
 <a name="2-1-response-algorithm" />
+
 #### 2.1.4 Response algorithm
 
 Sauna will take each command and:
@@ -133,12 +140,14 @@ Sauna will take each command and:
 4. If the API reports success, this will be reported to any configured Sauna loggers
 5. If the API reports failure, this will be reported to any configured Sauna loggers but no retry will be attempted
 
-In the case of failure, we do not attempt retry, even in the case of us temporarily exceeding [API rate limits] [api-rate-limits], because this could block other non-Slack-related commands in the observed stream from executing.
+In the case of failure, we do not attempt retry, even in the case of us temporarily exceeding [API rate limits][api-rate-limits], because this could block other non-Slack-related commands in the observed stream from executing.
 
 <a name="2-1-usage-examples" />
+
 #### 2.1.5 Usage examples
 
 <a name="2-2-kinesis-stream" />
+
 ##### 2.1.5.1 Kinesis stream
 
 Assuming that the Amazon Kinesis Observer receives the following command:
