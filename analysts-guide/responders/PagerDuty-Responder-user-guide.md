@@ -1,6 +1,6 @@
 <a name="top" />
 
-[**HOME**](Home) > [**GUIDE FOR ANALYSTS**](Guide-for-analysts) > [**RESPONDERS**](Responders-for-analysts) > [**PAGERDUTY RESPONDER USER GUIDE**](PagerDuty-Responder-user-guide)
+[**HOME**](Home) > [**GUIDE FOR ANALYSTS**](Guide-for-analysts) > [**RESPONDERS**](Responders-for-analysts) > [**PagerDuty Responder user guide**](PagerDuty-Responder-user-guide)
 
 **This responder has not yet been implemented.** 
 
@@ -141,10 +141,10 @@ Assuming that the Amazon Kinesis Observer receives the following command:
     },
     "command": {
       "schema": "iglu:com.pagerduty.sauna.commands/create_event/jsonschema/1-0-0",
-        "data": {
-          "service_key": "e93facc04764012d7bfb002500d5d1a6",
-          "event_type": "acknowledge",
-          "incident_key": "srv01/HTTP"
+      "data": {
+        "service_key": "e93facc04764012d7bfb002500d5d1a6",
+        "event_type": "acknowledge",
+        "incident_key": "srv01/HTTP"
       }
     }
   }
