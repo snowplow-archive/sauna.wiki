@@ -41,7 +41,7 @@ Commands are represented by a self-describing JSON, which itself contains two se
 
 The schema for the overall command is:
 
-[com.snowplowanalytics.sauna.commands/command/jsonschema/1-0-0}(http://iglucentral.com/schemas/com.snowplowanalytics.sauna.commands/command/jsonschema/1-0-0)
+[com.snowplowanalytics.sauna.commands/command/jsonschema/1-0-0](http://iglucentral.com/schemas/com.snowplowanalytics.sauna.commands/command/jsonschema/1-0-0)
 
 This is a very straightforward JSON Schema which simply indicates that a Sauna command must contain a self-describing `envelope` and a self-describing `command`, and no other properties. 
 
@@ -62,7 +62,7 @@ Section to come.
 
 The self-describing JSON under the `command` property could be any valid self-describing JSON which describes a Sauna command; these are typically of the form:
 
-    ${command-vendor}.sauna.commands/
+    <<command-vendor>>.sauna.commands/<<do_action>>/jsonschema/<<version>>
 
 The command is a single instruction to perform a specific action in the command vendor's system. 
 
