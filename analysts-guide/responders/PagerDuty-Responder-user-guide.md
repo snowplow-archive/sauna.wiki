@@ -13,7 +13,7 @@ _See also:_ [[PagerDuty Responder setup guide]]
   - 2.1 [Create event (real-time)](#create-event)
     - 2.1.1 [Overview](#2-1-overview)
     - 2.1.2 [Command format](#2-1-command-format)
-    - 2.1.3 [Example command](#2-2-example-command)
+    - 2.1.3 [Example command](#2-1-example-command)
     - 2.1.4 [Response algorithm](#2-1-response-algorithm)
     - 2.1.5 [Usage examples](#2-1-usage-examples)
       - 2.1.5.1 [Kinesis stream](#2-1-kinesis-stream)
@@ -52,7 +52,7 @@ Like all real-time responder actions, this action is triggered by a well-structu
 
 <a name="2-1-command-format" />
 
-#### 2.1.3 Command format
+#### 2.1.2 Command format
 
 The command must be configured using a self-describing JSON Schema which validates against this schema:
 
@@ -134,7 +134,7 @@ Assuming that the Amazon Kinesis Observer receives the following command:
         "whenCreated": "2017-01-02T19:14:42Z",
         "execution": {
           "semantics": "AT_LEAST_ONCE",
-          "timeToLive": null
+          "timeToLive": 1200000
         },
         "tags": {}
       }
