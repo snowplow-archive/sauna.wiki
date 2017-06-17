@@ -56,7 +56,12 @@ Let's look at each of these in detail:
 
 The relevant schema is:[com.snowplowanalytics.sauna.commands/envelope/jsonschema/1-0-0](http://iglucentral.com/schemas/com.snowplowanalytics.sauna.commands/envelope/jsonschema/1-0-0)
 
-Section to come.
+The properties within the `envelope` are as follows:
+
+* `commandId` is a Type-4 UUID uniquely identifying this command. This is used to track and report on execution of the command
+* `whenCreated` is the ISO 8601 timestamp for when the command was created. This can be used with the `timeToLive` (see below) to control whether the command is executed
+* `execution.semantics` controls how the command should be executed. Currently the only option here is `AT_LEAST_ONCE`, meaning that the command will be actioned at least one time (but possible more)
+* `execution.timeToLive` is a way of giving the command a lifetime; if the time at which Sauna processes the command is greater than the `whenCreated` timestamp plus the `timeToLive` in milliseconds`, then the command is disregarded. This prevents time-sensitive commands (for example, abandoned shopping cart emails) from being wrongly sent late in the case of Sauna command processing delays
 
 ### `command`
 
