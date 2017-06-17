@@ -24,13 +24,13 @@ Commands are represented by a self-describing JSON, which itself contains two se
         "commandId": "9dadfc92-9311-43c7-9cee-61ab590a6e81",
         "whenCreated": "2017-01-02T19:14:42Z",
         "execution": {
-          "semantics": "AT_LEAST_ONCE", // "AT_MOST_ONCE"
+          "semantics": "AT_LEAST_ONCE",
           "timeToLive": 1200000 // null
         }
       }
     },
     "command": {
-      "schema": "iglu:com.acme/send_email/jsonschema/1-0-0",
+      "schema": "iglu:com.acme.sauna.commands/send_email/jsonschema/1-0-0",
       "data": {
         // ...
       }
@@ -39,20 +39,32 @@ Commands are represented by a self-describing JSON, which itself contains two se
 }
 ```
 
+The schema for the overall command is:
+
+[com.snowplowanalytics.sauna.commands/command/jsonschema/1-0-0}(http://iglucentral.com/schemas/com.snowplowanalytics.sauna.commands/command/jsonschema/1-0-0)
+
+This is a very straightforward JSON Schema which simply indicates that a Sauna command must contain a self-describing `envelope` and a self-describing `command`, and no other properties. 
+
 In the command declared above:
 
-* The `envelope` identifies the command and provides instructions on how to execute it.
-* The `command` specifies the exact action to execute. There has to be a responder configured to action this command.
+* The `envelope` identifies the command and provides instructions on how to execute it
+* The `command` specifies the exact action to execute. There has to be a Sauna responder configured to action this command
 
 Let's look at each of these in detail:
 
 ### `envelope`
 
+The relevant schema is:[com.snowplowanalytics.sauna.commands/envelope/jsonschema/1-0-0](http://iglucentral.com/schemas/com.snowplowanalytics.sauna.commands/envelope/jsonschema/1-0-0)
+
 Section to come.
 
 ### `command`
 
-Section to come.
+The self-describing JSON under the `command` property could be any valid self-describing JSON which describes a Sauna command; these are typically of the form:
+
+    ${command-vendor}.sauna.commands/
+
+The command is a single instruction to perform a specific action in the command vendor's system. 
 
 ## Supported observers
 
