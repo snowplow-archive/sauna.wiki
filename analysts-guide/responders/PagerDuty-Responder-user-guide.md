@@ -34,7 +34,7 @@ Currently this responder only supports one action:
 |---------|---------------------------------------------|--------------------------------------------|
 | Command | `com.pagerduty.sauna.commands/create_event` | Creates a PagerDuty event                  |
 
-<a name="send-room-notification" />
+<a name="create-event" />
 
 ### 2.1 Send message (real-time)
 

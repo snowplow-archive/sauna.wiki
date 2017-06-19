@@ -93,7 +93,7 @@ Where:
 
 As with all RT responders, Sauna will take each command and:
 
-1. Validate it as a valid Pusher event command
+1. Validate it as a valid Pusher `trigger_event` command
 2. If it is not valid, this will be reported to any configured Sauna loggers
 3. If it is valid, Sauna will attempt to trigger the event to the [Pusher REST API][publishing-events]
 4. If the API reports success (200), this will be reported to any configured Sauna loggers

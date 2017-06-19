@@ -33,11 +33,11 @@ This responder was released in Sauna **version 0.1.0**.
 
 ### Schema
 
-The Sendgrid responder must be configured using a self-describing Avro which validates against this Schema:
+The SendGrid responder must be configured using a self-describing Avro which validates against this Schema:
 
 [iglu:com.snowplowanalytics.sauna.responders/SendgridConfig/avro/1-0-0][schema]
 
-You can get `token` from your Sendgrid account.
+You can get `apiKeyId` from your SendGrid account.
 
 <a name="sauna-setup-example" />
 
@@ -54,6 +54,24 @@ We can enable this responder by placing the following Avro configurations to the
         "id": "MySendgridResponder",
         "parameters": {
             "recipientsEnabled": true,
+            "apiKeyId": "12348d23faaabcd"
+        }
+    }
+}
+```
+
+**NOTE:** in Sauna v0.3.0, we will release a new configuration file version:
+
+```json
+{
+    "schema": "iglu:com.snowplowanalytics.sauna.responders/SendgridConfig/avro/1-0-0",
+
+    "data": {
+        "enabled": true,
+        "id": "MySendgridResponder",
+        "parameters": {
+            "recipientsEnabled": true,
+            "sendEmailEnabled": true,
             "apiKeyId": "12348d23faaabcd"
         }
     }

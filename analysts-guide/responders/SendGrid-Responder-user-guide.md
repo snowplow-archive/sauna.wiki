@@ -23,12 +23,22 @@ _**See also:** [[SendGrid Responder setup guide]]._
       - 2.1.6.2 [Local folder](#2-1-local-folder)
       - 2.1.6.3 [Redshift UNLOAD](#2-1-redshift-unload)
       - 2.1.6.4 [Implementation](#2-1-implementation)
+  - 2.2 [Send email (real-time)](#send-email)
+    - 2.2.1 [Overview](#2-2-overview)
+    - 2.2.2 [Command format](#2-2-command-format)
+    - 2.2.3 [Example command](#2-2-example-command)
+    - 2.2.4 [Response algorithm](#2-2-response-algorithm)
+    - 2.2.5 [Usage examples](#2-2-usage-examples)
+      - 2.2.5.1 [Kinesis stream](#2-2-kinesis-stream)
 
 <a name="overview" />
 
 ## 1. Overview
 
-This Sauna responder lets you export user-level data from your event warehouse and upload this data to [SendGrid][sendgrid] for use in email marketing.
+This Sauna responder lets you:
+
+1. Export user-level data from your event warehouse and upload this data to [SendGrid][sendgrid] for use in email marketing
+2. Send emails to recipients
 
 <a name="responder-actions" />
 
@@ -36,9 +46,10 @@ This Sauna responder lets you export user-level data from your event warehouse a
 
 Currently this responder only supports one action:
 
-| File landing path for Sauna         | Action performed in SendGrid                     |
-|-------------------------------------|--------------------------------------------------|
-| `com.sendgrid.contactdb/recipients` | Upload recipients using the Contacts API (batch) |
+| Type    | File landing path for Sauna              | Action performed in SendGrid                     | Version |
+|---------|------------------------------------------|--------------------------------------------------|---------|
+| Batch   | `com.sendgrid.contactdb/recipients`      | Upload recipients using the Contacts API (batch) | v0.1.0  |
+| Command | `com.sendgrid.sauna.commands/send_email` | Sends an email                                   | v0.3.0  |
 
 <a name="upload-recipients" />
 
@@ -260,9 +271,159 @@ Here is the JSON pretty-printed:
 ]
 ```
 
+### 2.2 Send email (real-time)
+
+<a name="2-2-overview" />
+
+#### 2.2.1 Overview
+
+This responder command lets you send an email to recipients using SendGrid's Web API v3.
+
+Like all real-time responder actions, this action is triggered by a well-structured JSON command being received by a compatible observer. 
+
+<a name="2-2-command-format" />
+
+#### 2.2.3 Command format
+
+The command must be configured using a self-describing JSON Schema which validates against this schema:
+
+[iglu:com.opsgenie.sauna.commands/send_email/jsonschema/1-0-0][schema]
+
+This is a very feature-rich command. For a full explanation of all of these parameters, please see the excellent SendGrid guide to the available [Request Body Parameters][sendgrid-mail-parameters].
+
+**NOTE TO TREVOR: PLEASE ADD AS MANY OF THE REQUEST BODY PARAMETERS AS YOU CAN TO THIS COMMAND'S JSON SCHEMA**
+
+<a name="2-2-example-command" />
+
+#### 2.2.3 Example commands
+
+##### 2.2.3.1 Simple send email
+
+A simple SendGrid `send_email` command will look as follows:
+
+```json
+{
+  "schema": "iglu:com.opsgenie.sauna.commands/send_email/jsonschema/1-0-0",
+
+  "data": {
+    "personalizations": [
+      {
+        "to": [
+          {
+            "email": "john@example.com"
+          }
+        ],
+        "subject": "Hello, World!"
+      }
+    ],
+    "from": {
+      "email": "from_address@example.com"
+    },
+    "content": [
+      {
+        "type": "text/plain",
+        "value": "Hello, World!"
+      }
+    ]
+  }
+}
+```
+
+Where:
+
+- `personalizations` is a non-empty array of up to 1,000 messages and their metadata, like the "envelope" for your email. See the [SendGrid documentation on Personalizations][sendgrid-mail-personalizations] for more information
+- `from` is an object containing the email address and name of the sender; Unicode is not supported here
+- `content` is the an array in which you may specify the contents of your email, providing the mime type and actual content
+
+This command will send a simple "Hello world" email to a single recipient, john@example.com.
+
+##### 2.2.3.2 Send template to multiple recipients 
+
+Here is a more complex example:
+
+SOMETHING WITH MULTIPLE RECIPIENTS AND A TEMPLATE
+
+<a name="2-2-response-algorithm" />
+
+#### 2.2.4 Response algorithm
+
+As with all RT responders, Sauna will take each command and:
+
+1. Validate it as a valid SendGrid `send_email` command
+2. If it is not valid, this will be reported to any configured Sauna loggers
+3. If it is valid, Sauna will attempt to trigger the event using the [Mail component of the SendGrid Web API v3][sendgrid-mail-api]
+4. If the API reports success (200), this will be reported to any configured Sauna loggers
+5. If the API reports failure (400/403/etc), this will be reported to any configured Sauna loggers but no retry will be attempted
+
+In the case of failure, we do not attempt retry, even in the case of us temporarily exceeding API rate limits, because this could block other non-SendGrid-related commands in the observed stream from executing.
+
+<a name="2-1-usage-examples" />
+
+#### 2.2.5 Usage examples
+
+<a name="2-2-kinesis-stream" />
+
+##### 2.2.5.1 Kinesis stream
+
+Assuming that the Amazon Kinesis Observer receives the following command:
+
+```json
+{
+  "schema": "iglu:com.snowplowanalytics.sauna.commands/command/jsonschema/1-0-0",
+
+  "data": {
+    "envelope": {
+      "schema": "iglu:com.snowplowanalytics.sauna.commands/envelope/jsonschema/1-0-0",
+      "data": {
+        "commandId": "9dadfc92-9311-43c7-9cee-61ab590a6e81",
+        "whenCreated": "2017-01-02T19:14:42Z",
+        "execution": {
+          "semantics": "AT_LEAST_ONCE",
+          "timeToLive": 1200000
+        },
+        "tags": {}
+      }
+    },
+    "command": {
+      "schema": "iglu:com.sendgrid.sauna.commands/send_email/jsonschema/1-0-0",
+      "data": {
+        "personalizations": [
+          {
+            "to": [
+              {
+                "email": "john@example.com"
+              }
+            ],
+            "subject": "Hello, World!"
+          }
+        ],
+        "from": {
+          "email": "from_address@example.com"
+        },
+        "content": [
+          {
+            "type": "text/plain",
+            "value": "Hello, World!"
+          }
+        ]
+      }
+      }
+    }
+  }
+}
+```
+
+And assuming that the current time is within 20 minutes (1,200,000 ms) of 2017-01-02T19:14:42Z, then:
+
+* Sauna will send a simple "Hello world" email to a single recipient, john@example.com
+* Whether or not the event was successfully send will be reported to any configured Sauna loggers.
+
 [sendgrid]: https://sendgrid.com/
 [sendgrid-contacts-api]: https://sendgrid.com/docs/API_Reference/Web_API_v3/Marketing_Campaigns/contactdb.html
 [sendgrid-marketing-campaigns]: https://sendgrid.com/docs/User_Guide/Marketing_Campaigns/index.html
 [sendgrid-contacts]: https://sendgrid.com/docs/User_Guide/Marketing_Campaigns/contacts.html
+[sendgrid-mail-api]: https://sendgrid.com/docs/API_Reference/Web_API_v3/Mail/index.html
+[sendgrid-mail-personalizations]: https://sendgrid.com/docs/Classroom/Send/v3_Mail_Send/personalizations.html
+[sendgrid-mail-parameters]: https://sendgrid.com/docs/API_Reference/Web_API_v3/Mail/index.html#-Request-Body-Parameters
 
 [unload]: http://docs.aws.amazon.com/redshift/latest/dg/r_UNLOAD.html
