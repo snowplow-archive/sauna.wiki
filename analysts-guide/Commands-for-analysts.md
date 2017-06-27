@@ -26,6 +26,9 @@ Commands are represented by a self-describing JSON, which itself contains two se
         "execution": {
           "semantics": "AT_LEAST_ONCE",
           "timeToLive": 1200000 // null
+        },
+        "tags": {
+          // ...
         }
       }
     },
@@ -73,6 +76,10 @@ Controls how the command should be executed. Currently the only option here is `
 #### `execution.timeToLive`
 
 A way of giving the command a lifetime; if the time at which Sauna processes the command is greater than the `whenCreated` timestamp plus the `timeToLive` in milliseconds, then the command is disregarded. This prevents time-sensitive commands (for example, abandoned shopping cart emails) from being wrongly sent late in the case of Sauna command processing delays. Set `timeToLive` to null if the command can be processed at any time (i.e. does not get stale)
+
+#### `tags`
+
+A way of attaching additional freeform metadata to a given command. In future versions of Sauna, you will be able to use command tags to fine-tune the execution of Sauna commands.
 
 ### `command`
 
