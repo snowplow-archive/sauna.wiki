@@ -17,6 +17,7 @@
   - [[Local Filesystem | Local-Filesystem-Observer-setup-guide]]
   - [[Amazon S3 | Amazon-S3-Observer-setup-guide]] 
   - *[[Amazon Kinesis (WIP) | Amazon-Kinesis-Observer-setup-guide]]*
+  - *[[Azure Eventhub (WIP) | Azure-Eventhub-Observer-setup-guide]]*
 - [Responders](Responders-setup-guide)  
   - [[Optimizely | Optimizely-Responder-setup-guide]]
   - [[SendGrid | SendGrid-Responder-setup-guide]]
