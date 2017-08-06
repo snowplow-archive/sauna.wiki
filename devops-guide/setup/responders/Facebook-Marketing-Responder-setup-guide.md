@@ -51,6 +51,8 @@ Where:
 * `appId` is the Facebook application ID as specified in the Credentials section
 * `appSecret` is the Facebook application secret as specified in the Credentials section
 
+IS THIS RIGHT TREVOR - OR SHOULD WE BE SUPPLYING JUST AN "ACCESS TOKEN"?
+
 <a name="sauna-setup-example" />
 
 ### Example
