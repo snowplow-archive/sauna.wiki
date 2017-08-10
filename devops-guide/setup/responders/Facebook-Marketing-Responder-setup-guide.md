@@ -32,7 +32,7 @@ This responder will be released in Sauna **version TBC**.
 ## Facebook Marketing setup
 
 * TREVOR TO ADD THESE INSTRUCTIONS
-* You will need the App ID and App Secret provided in the section below
+* You will need the App ID, App Secret and Access Token as provided in the section below
 
 <a name="sauna-setup" />
 
@@ -50,8 +50,7 @@ Where:
 
 * `appId` is the Facebook application ID as specified in the Credentials section
 * `appSecret` is the Facebook application secret as specified in the Credentials section
-
-IS THIS RIGHT TREVOR - OR SHOULD WE BE SUPPLYING JUST AN "ACCESS TOKEN"?
+* `accessToken` is the Facebook application access token as specified in the Credentials section
 
 <a name="sauna-setup-example" />
 
@@ -68,7 +67,8 @@ We can enable this responder by placing following Avro configurations in the con
         "id": "com.acme.MyFacebookMarketingResponder",
         "parameters": {
             "appId": "512106",
-            "appSecret": "00a481eb2358fcb9566d"
+            "appSecret": "00a481eb2358fcb9566d",
+            "accessToken": "1234567890........"
         }
     }
 }
