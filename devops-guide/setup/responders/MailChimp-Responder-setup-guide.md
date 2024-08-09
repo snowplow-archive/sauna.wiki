@@ -65,7 +65,7 @@ and that file contained the following self-describing JSON:
         "vendor": "com.snowplowanalytics",
         "name": "mailchimp_responder",
         "parameters": {
-            "apiKey": "7de500d3fdcd69a1f210b8023af847d0-us9"
+            "apiKey": "123456789101112-example"
         }
     }
 }
